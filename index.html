@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX SWING — Institutional US Swing Cockpit (Futu HK)</title>
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="APEX SWING" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            canvas: 'var(--canvas)',
+            surface: 'var(--surface)',
+            subtle: 'var(--subtle)',
+            hairline: 'var(--hairline)',
+            ink: 'var(--ink)',
+            muted: 'var(--muted)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --canvas: #f4f6f9;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --hairline: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+    }
+    .dark {
+      --canvas: #0c0f14;
+      --surface: #131820;
+      --subtle: #181e28;
+      --hairline: #232b38;
+      --ink: #f1f5f9;
+      --muted: #8b96a9;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .cockpit-card {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--card-shadow);
+      border-radius: 10px;
+    }
+    .num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-ink">
+  <!-- Persistent Telemetry Header -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-hairline">
+    <div class="max-w-[1680px] mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="flex items-center gap-2">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAYUUlEQVR42o2bf7RdVXXvP3Ptfc6559zfSUhI+NUCEYi0ouRhKTEgoWC1+lrxQoQh5b3qEIfWPtvnq/aV2o7qsNa2ON5AHVotVYkvcH1VEbCCkvJLrKUQwaIEEhKUJOTn/X3uOWevNd8fa/9Ye5+TtmeM5J57zz57r7nWXHN+53d+lzDo9RE1/Jm49BfzS+/70OXW2TehvU3i9Cyw4yAGAFUUBUAABURJ34Gq+g9E/RWq/m/pd4Mf/juaf/ME12TXudJTRdWpRLOgu42pP+LE3PPcbZ99AP7M9dtUvKT6h6kpjaanxQKy4b1LN6D2fajbKFEdXIK4HuD8gBRUXf9dFMCVf/WDRCsXZvfxhmdvxE+kpN90/hPJL1VEXWGCKpJdYWLE1HBJF9Q8jtRufe4ra74MKFMa4W0bPAGZ8RvefWQDcevWyNRfr66DS5ZyS0VEUATxAwPNxuAH4cdf3Ly0gsX13jCCSUl/amWKQo8Ryt6gLn2mpBOuqoriQFWMqbUwUQ1nkx3q5t73/LZXPFOdBKka/8r3zFxppLYdiSZtZ9YiImKMqa6wqiObdC38tuoGgSsHb0W9FenAS1vgBMZrPqHhFtF0PtP7iaIq4KQYpKia2likzh5X7W19ftsZ94WT4A2bujM3XqR+l9repO3MWZE4EhFDZU9ruv9U8nWrOLsW9jpBXWVh/Qp547P9rGWHVBesvJ9l/2y0bLymaw+oE3CO/C8iBkzkunMWTSZF6nedff2+K5kWy9Sdkb/z1J0R09fYc246fE5smo9hk0m1XYdEJnuCFFstH5RoupKlRa64gVMQl660pFc4UJPHCM1mMt8aLt1a2ct4bxvgHZJ+xZHOAi6YQqGIHIA6J1HNINHxRHsX79125rNM3RkZNkwpd2oUa/wFY+JJdd0EMSZ8oEtt0XAZTRi4tWS85Bs83WriJ6L4vh9YscCpJaqp8VIYEXpBfrnDoIhYFOcDorjUaP8v3WvZDCOCcbaTINFkZOULTGnEhikfrs676dg74vrYl237qEVMlLkcUqSiIp2ln6X7rm/re//2KyTFwEvGq6ns+3QCXbiNKIwgyCrq0skVv8bp9hLJgqip+IAGYxXEqTVDKyPXmbth9x1nfkU2TP24LivW/kCixgWut6R+3wQTEBof5F3V/qBFyVW1cm2Y+qQ/zwdur0g5eIaYgiDlOU2DqAkWS4Lnuzx3+hxmQJ2j1hJ1nZ1DSftX4mji1M0qXOCSpTRoUF5hTVc9H4QrxzwpgEkpS0hgXJDD+wzScuor3koJS5QAQxZfyIKpN1zyOCRVh0RUfJYQMSRLiqld0K6NbjbO8GaJGuWn5WkquJf6h0r2sEHGh5Fay0BH03hYBR+q+h9hs3zlTba7bRaQK5kjnGpxqGj+N0VxuYeKk6ghqHtzrGovUdcjAzfZ7KpqGuikD8AU8V4r7kk5bVVRn0i+mBnokfCOJfcl8LjsOvHGD4g8ftHSJTeKJhEkBqIEFVfEGhXACLYLrneJQfRMdT2QNLppmptFBoIRzaN2EFz6VlErsUBLrg8KzvnbSHWiXLF/U6RnQmzAoGe5YJEUOgbXXMKuexlnLCRS8S4n6jqgnBmjbjwDmlluLUMupfx/YFA1C0ixDfoHWXiFN1xIrEVViYwJ7l1ELe+44ldNq8E0MD7LogLai0hOOUBny/dxw8vEB09i6NuXQKcBJrdJ/FzpuMkyemG85Dlai4xaea6U1ngweqvEryCbicDisrL5lyM2n29YWrZEJpxc6yN97pSDjM8mXbzzZlnIQu9Vu3AjS8hineSU/STrX0S6NTTFIqKCURDExNmez1detQJrqeRhrVilJwhm5UFmNxPx+KDXS3jnG1YByj/+yyGglsYEF6C3ciIoReVsfoLhKEokQrw4RC9OkEbiP1hsoOIQl1XmmlebMc5DVQ23ierg/VypzYsBaP+SS4jcPMITDMZAu6Occ6pw4TktRIRzTj3KvkPKUE0pZUYnAfb3nhlWf3kGTD1PjGGh28PuOJea6eJOnqX23AZqu0+DWoJxksOuzJPj0txKEUwlDMr0721JYWrfymsA7SXMkumONkKnl3Dt64cZqvvHv23zMB/bNk+rEZHYAACldYRk0EeLcSphxoLIwNyi8jtvajK3MMQ937sEqVmkU4NaL0ebef2STnIMfvVFNNjbWknWFQAEaKmMLRE6RTpKZzxLUyJCJ1FOnoC3bR4veIjLxrntO3PML6XGWXIWSfKS16NcCVcwW3kR2svKmSc7br5xHUONmKj2Av/3vi4To4q1AcJUDe6RZxjN95CGKeWEaa6PtwgAkEM0ZX9ytOIvNgLzi5bXX9BgzYoG1oF1yskrh9jymiazi9bDVQnqEKQCdoo0mo3LGOhYy/+6biVDjZjdLy3xT090aA1FOFvEByTNKpJtM8Ug/07wQgfk9P6AF3qHSAg4yunXKbTqlrdvGUXxbhsZn3GuuWyMRpyU+cI84wYxKk/BBlEhMjC7YLly4xBved0qVJVP3L6flw4r9bhAkXn1qZrXUwoYLWHsSsDrq0RlgPFFZM5gcmi85hFbWGo7Np9fY+MrhgF4YtcsO5+fA4GN54yw6fwG7WWLESmVstlAJKtvnOTMknUwFCd8cOsqjDE8+OQM33q0zcQIJNbliTwsq0NOw5T5G815vIz80BCuVouWNNp7J3XB9+jDCQL0EsvUpaOIGAT49NeP8fm7jqdVtuHtW8ZJrAum0+RlrQTFU57yImF20XHjr4/xqvWjLHV6fOL2w0RSK6XGfBG0YKmz6GT6i5P+1KYnQHdaKmeDgtAE6SD1huWOsn4dXP6aEVTh4LFlHvu3Hg/9qMOhYx1UYcuFo5y1FtqdBCPVEtoDmKyqE3Esd5Wz1hreP7UGEL509yF++EyX4aZ4ZqyUxRVX8SgfAygzuP30k5bIjGrqk5zTq6LDAvoZgXY34ZrLhhlu1hCBbzw8y3xbmFkU7n5sBhEYbtaYumyU5a7DZJR4GrCMEyIhR30mEpaWOrz/reOsHG+w/3Cbz/zDDKOtGOtsTuWJaKmcFtHCE/wEFIzMoEIjXPjwvVCwsaqSIeignvEbVgS6ibJ6XLl68ziq0O70mN6xSC0y1GNh+wMLLHcSnMJbL5vgpAnoJP5+kQixMbR7yvFFS6KWKDLMLwmve1WTqS0eTd6y/RAHZ4RG3Y9JUuCgFCSuZ419WZxnkNzFXbl+Vf4d/F2EpTzghdMY3sgYmG9btry6wbpVQ4jAjifmeWZfj0YNGnXD0y9YHtw5hxE4bXWTqy8dpt31kPjYnGVm3nLO6TE3XDXEL65RlrtKI7b87xvWUK9FPPb0DF+9f5bxYUkDXzF+jxMUMVqA3CC4x6qVlFVCNP2kRIjF1WVNER1IZSiepW7WleuvGMupiTt3zGMCtl3EMP3gPL/6SyN87/F5dj7Xo92xTA4rb9vc4KqLhllYSvjGo21+ftSw2O5w41XDbDx3lF5i+cTth3BqMGlW8GOSvJiTNC37RdYcxgsQo4MaEidibCQgSQfVDeWXyaq+82M2njMCwNN7Fnn4qQ4jrRrOKZERRpsRD+7s8dp3v8CBo10uOHuIT//eSVz+mhb7Dnb4zNePcf/jHSSqUa8Z1q00fODa1QBMf+8I3/9xl8mRAkbnQVuK350ryuYclzglljwhaD+BWQl2GnBsSFgLDtojHvcnScI1l63I6cbt352h3RUmG0K7o8wtJESRY/2pEZt/eYTrrpzk3NOb7D2wxJ9/6QjffGSJbiKMj0TEkXJkJuEjN6zklNUtDh1r81dffZmhRuxXvpTzi2AXFm/l0h1iDYCPVt0gM1SrTct+EqTqMcbAcsdy1lr4tQtHATg+3+XeH7SxTjg622HdSuG/XtLkqouGueLCceI44vDxDh/4Pz/ntnuPY0yNlRN1mml+nVmwbFwPb79iBQC3fu1l9h0UVk4YrHUlyCsaeCrV3qL6no0IcbacWu26hAyzSFFySk5Kp1geGjFYpejSptF7edny1k0jjLQ8MLnt3iMcnk1440VN3vDaCTa/aoS1q4YAODLT4TNfP8BXv7dAksAtv3sye/Yv89m7lpgcjdNCpseHbziZoUbMU8/P85XvLDAxWsO6sL2qeXveVVEq4LKslYKXuEp7oP1tyrxbkwU8A71EGB2yjLXgxcPCcEOxLmNWlSRRThpXrr18AvCw9OxTanz3b07n3DNa+ZDml3rcft8Rvnj3HM/vV35xjXDPp05n3aome/Yvsu3+edCImYWE668Y5tJXT2Kd5eNfOkC7I4y1FOscTsvslXNa4JRgz6tK2kny4dH0N3K1WgeXWtuKEImw2O7xoa1j3P7hNYw1eySWHL1lVd/lr25y2uomTiGKDG/ZdBLnnjEMCNZa7nzgCL/xh3u5+YuzHJmNOHlFjSNzjhf2d7EWzlzX4tc2Njk622PteMIfbD0JEL754BHuf7zN2LAhCarCwsVdfyGWG18ma3PEKW5AqyuFYSIFRI4jODrnuHpTnbdvmeQX1rb45LtXMr/URUgf4CA2CVsvHyse7opJ3fHEDFf/8Qu8/1NH2bNfWDlWI459pO70DF+4+xhR5L3uxjeuYmk54abfnOT0NS1mF3r8zfajNBsxzmrY+/N725V5Cs28wQ3OWCaLklpN5E6L7kv6QSTQXlbWr3X8+X9bnUf2X3/tCj5w9SjH53rUY2Gpo1x0XoPXvnIE5yCOBGPgyV3z/PZHX+AdHz3AD59VxkcihuqQWD8G62CkKex4comf7l1AFV79imF+f2qU66/yae9zXz/Isy9amnWwgUpEg/GGVGRB1GYttbJewVSLnrCdVP3AIQgJf33TKlZNNPjJ3kXueOAQAP9z68n8xq/UObbgcGq5/opxIhOBKPsOLvHBT/+Mq29+ie88ntAaqjHaEJKUEMkGqOqII1hYFL62YxYRP3kffffpTIzW2PXiPJ/7xlFGWz7nS3mn9nHYzmXNUvGBPKuyg9RlCBqVkvfcikuywcWRcGwu4X+8dZiLzx8jsY4//dIh3nPLEX7w4xkiY/iLm9ayboVj5ShcdZFHfsfnukzdvJfbvr1IFNeYGI5QCz0XFl4u37fOKiPNmG89usTsQjclTCIA/nLby8wtGSLjKtm6YLEyhBcCV9/vlXSL5rIqXw1q1vKWguT0moWiuokimF10vOHCmPf+1ioAPvvNQzz8dMLk2BC/d+sh9h9us2q8wSffcxK/86ZhRlo1BLj3sVn2HITVK3yuTBLFDiJgUN+3UKVRg90vdfnmQ8cQEaII7v/hEe5+dInxkSgFPeReU3TuJd29zlNm6edZtyuzK2vDqRoKqVsYTYNxGYHlLqxbYfnke1ZTi2Me3DnDJ7fPMdqKaNSEl45GvPdT+1nuJlx6wQS/e/U6nEJiLV97cJ7mUIzt+VV22KCVJUWPUIsaxKmjXjNs/+4MoCx3LB/9uwOYEurSPNUVME8LhUyBC4sqVyTXEKgTDIKRvhq/QgeLsNxJ+Nh/X8G6lUMcnunwoc8dRogQhSRxDNUNDz3t+NhXDgLQ7fmJ+/7Tc/zrT7sM1w3OSanVkhGnkkldgijsHAw3DU/s6vGjXfPc8d0j/Gi3ZaRVEB2l0jzrY7oMsAqayhyKZq0PlOJ8j8KkzHbs04YE85VVT0otFo7NJ7z/N1tcddEEzjn+5AsH+dkhYbTlo3ccCaesUupxxN/ds8h5px3iuit9xL7jgTkS64UMhRMW7ZyQ8i5XnN5F48jwx59/iYNHLWPDcRowKclrRAJvcJLv+VzFhpQFHCqhugejle5mJiuJDcwsOF73yogPXusByOfvOsT/e7jH+HCMdT6wLHcdG04XlpcTRpoxH/7bIzy9Z4Fjcx12/GubkaHIDzzMNiFZWiapSvzfUA2e3NXj0IxSi71nZKBMpIDl3u2l34PTsC+k6jEnSJYVUlI07nN5wIjQSWC8afn4u9ZSr8U8+dwcf7l9jrHhOl2rGCMstS1vubjGjW+YYGbhGA8/1UOkxh99/mVeeUbM8QUYaWmO1UNlgWjYei08QjWg4VQZqpu8VZYz0GEp3se+arCU5PA92/OByCdjhLToBgVKD+ssH3/XJOtPbXF8vssHP3sYR40oUowo9chhVbn4/Cb/ZcM4G36hQbvrGB02/Hivsu3+NsNNCYzXnNU1GpSRkklHQjxQ6JKcposXQljJavxAliTF3HjvD5Rnllz9USIApQSEvILDCMy3HRdviPit1/my8+YvvsyPnofhIVjuKSvGLGeucyy0odvz+6/b8zk4sUosjkZdUmAmpXJDKjC1qhPSgLEh7z+WkVlGd0kgagk7Wb4i9LOnVkrXqYQqIiUuz4uf1ZEh4fGfWv7obw9w9rqIbzzSYcVYTLfnMDjefHGL01bXePwnx1juFm0vUVDr8pKzJIHTzAVdoAUr68z7dYQVBloKhJelzUKDKf0B1RUBr5DhBHylCnHYF5fgBgbD3397CWOU0VaEMUovMUTieMeVqzhtTYNP3XGMyIAxQqMmeXGi1fa6kiIurez5UEhVpt4KJiebNCl6FqUAL6UuVlG4SgUYp53h4DEu2wI+D2swIB8PRlsRo62Y4wvKeacrEyNKYmGx7bBOaTQidj7f4V+emeHJXcvUawarkhpb9HREQw1hZrwrVCkVZYmGjVUt1FvaJ5iQfgI3a5+VJAoFVW7CRfZZIABAUpSN2f7sdIXV48rUpaP85MWEv793ARFPeQ0PGe795y4RR3nkqS7NVg3nXFolejc2WRkq5Z8aFCxFPtD+LlQokXdV28tMtWd9pVQnuHT6fI0guVZP00xhUkl52jQoU9wisNyznLUu4totq7n60jGcS6jVMkrMEwpP73E0m3Ee9LIwI06DyFdRi2lYyFCqRXIhmvENlxDeliYlND5rnUGlrVaox1VcBSeoi0WiWYRJ56x6sXUZF0i6SolVFpcdicIt04dYu0J44UCCEcO+w4Yoyk5xpP27/EiL9ul7NCRh8+rN0Sc1VOcl8P0SxDzX54ocJ7lyJNR4ZvWDSonBVREjYqLZGNiDxBdirRZyK8qngNK6fLgR4Zzwg3/rMDEsdJKY4YZvVIpKrsBQrXYJM5d3BWYPopYGilIJwUupiyNVAXwhuUul8n6HmQENPsFJJq8XVFVNVBfU7jFOzaNoLegilispIz7ovfjyErv3L9GIDbNzEXv2C606WOdSOs3L2BnUXO0TWFXkNirBaZLg8ENF+OwqVbSoBpMpJxDcZtvRgEp6osCoSA3EPCrrr9t9hUp0Hy6pMv557l1YtrzxImHXPse+g4Z6PYXeLjy3Y4oTIDBAU6AFqKl81g+OKIkfqVSqmgOdqoqN/DDbYK1L5h+qInUUvdLUeu2HVN1OiVuUJd9FVG7Ehqeeh6PzEaaWPTcTGmTByw48PiOVg04p91LmHijOHpUcSBioExLX50SFjK6qKg8kC6nxzkQtFLvzxZY+ZJ6ZPr8L5hYTNUQruvUsKscGDs9Au+u3hGqYMcqUtJRaEeGqa/9JkWyCTFawBBlZKhEvWxBHHu2L2BDyfjpwS2jhdUrUEMTcwvT5XeEjaqaeQZ6s7fsnEzc32e58AhKHupyscCg3RTNSwwULVlY/6wDBRSnVZW2UtFVFpcbXUDGa5nnJtAhBcNQK1w+DtoEALjHxWIxdfmRv67zL2IAanpmW6Wmxibh3qtrjEtViNG01uoIjDGG0psZnqU4k6MBoyNWVT5CEmqOsI+MqxucVXdX49NCDhO06kf/UeYNUf+yMqceiyXESeSfTYnlmWgzT11im7oz2bjvzWXW9rUYaHWPqRpy1uTxNPZWUzatxReksFTV4WVMUNF5doEnORYvlDHBCdZ7ztYTkRK2cSJQ8+DNVK1HdaFTvqCZb937nvGez03LF1elhwnOv33elJdouGk0mvTl/cJIiufrY507QGPcT46oHooKuTMHcpmjQSQ7DRQaoUpx6FkcGn8tUUvgSbMUgBznUH5wEe9y6ZOvP7t4w4OAkwLTYqSmNfrrtjPu0u7RJVXfEjclIak2j5FDNSXFWs+/Ul6rLlVgZ2UlOYQXkZWm/y4k12qnAeuCCZ/MmEuJCTTW8DhQTtUxUn4wQ3eG63U1V4wdvmOICWX/9z29wLnmfUTYiDXBd1PVQtamQuXKaW8udpBOfBR5wLig/kJxJYatcZXjdCU7qiiCmDqYGtoOKeVyIb937rbP/c4en81fl+Pz66951uVPzJuzyJtSdBb3xwnv6OYAsc4TZgKDBKgxQnkpxEqc4lyxlBYZWUFM5SDox0SzIbkzjEcHc88JdX/4Pj8//f2pwxZuFlwnpAAAAAElFTkSuQmCC" alt="APEX SWING" class="w-7 h-7 rounded-md shadow-sm shrink-0" />
+          <div>
+            <h1 class="text-sm font-bold tracking-tight text-ink leading-none">APEX SWING</h1>
+            <span class="num text-[10px] text-muted tracking-wide">HK · FUTU US ENGINE</span>
+          </div>
+        </div>
+        <div class="hidden lg:flex items-center gap-2.5 pl-3 border-l border-hairline text-xs">
+          <span class="text-muted">HKT</span>
+          <span id="clock-hkt" class="num font-semibold text-ink">--:--:--</span>
+          <span class="text-hairline">|</span>
+          <span class="text-muted">EST</span>
+          <span id="clock-est" class="num font-semibold text-ink">--:--:--</span>
+          <span class="text-hairline">|</span>
+          <span id="session-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <span id="session-label" class="num text-[11px] font-medium text-amber-700 dark:text-amber-300">US EXTENDED</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button id="btn-futu" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-subtle border border-hairline hover:border-blue-400 transition cursor-pointer" title="Toggle FutuOpenD Online vs Offline Fallback">
+          <span id="futu-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-muted">FutuOpenD</span>
+          <span id="futu-label" class="num font-semibold text-emerald-700 dark:text-emerald-300">SIMULATE :11111</span>
+        </button>
+
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-subtle border border-hairline">
+          <span class="num px-1.5 py-0.5 rounded border text-[11px] font-bold bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30">RISK_ON 1.0x</span>
+          <span class="num text-ink hidden sm:inline">SPY 740.23 <span class="text-emerald-600 dark:text-emerald-400 font-semibold">(+1.0%)</span></span>
+          <span class="text-hairline hidden sm:inline">·</span>
+          <span class="num text-ink">VIX <span class="text-emerald-600 dark:text-emerald-400 font-semibold">14.82</span></span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-subtle border border-hairline">
+          <span class="text-muted">WK DD</span>
+          <div class="w-14 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div id="wk-dd-bar" class="h-full rounded-full bg-emerald-500" style="width: 17%;"></div>
+          </div>
+          <span id="wk-dd-text" class="num font-medium text-ink">-0.42% <span class="text-muted">/ -2.5%</span></span>
+        </div>
+
+        <button id="btn-theme" type="button" class="px-2.5 py-1 rounded-md bg-subtle border border-hairline text-muted hover:text-ink text-xs font-medium transition cursor-pointer" title="Switch Light / Carbon Dark">
+          <span id="theme-label">Night Desk</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Sub-Bar -->
+    <div class="max-w-[1680px] mx-auto px-4 border-t border-hairline/70 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
+      <nav id="view-nav" class="flex items-center gap-1 py-1.5 text-xs font-medium"></nav>
+      <div class="hidden xl:flex items-center gap-3 text-[11px] text-muted">
+        <span>Strategy: <strong class="text-ink font-medium">Stage 2 Pullback (Minervini + Connors)</strong></span>
+        <span>·</span>
+        <span>Zero-Token Core: <strong class="num text-emerald-700 dark:text-emerald-400">0 LLM tokens on scan</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 max-w-md hidden"></div>
+
+  <!-- Main Workspace -->
+  <main class="max-w-[1680px] w-full mx-auto px-4 py-4 space-y-4">
+    <!-- Row 1: Insight Pop KPI Strip -->
+    <section id="kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></section>
+
+    <!-- Row 2: Command Cockpit (Chart + Confluence | AI Gatekeeper Queue) -->
+    <section id="sec-cockpit" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+      <div class="xl:col-span-8 flex flex-col gap-4">
+        <!-- Interactive Chart Card -->
+        <div class="cockpit-card overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div id="ticker-pills" class="flex items-center gap-1"></div>
+              <span class="text-hairline mx-1">|</span>
+              <span id="chart-name" class="text-xs font-medium text-muted hidden sm:inline"></span>
+              <span id="chart-price" class="num text-base font-bold text-ink ml-1"></span>
+              <span id="chart-chg" class="num text-xs font-semibold px-1.5 py-0.5 rounded"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <label class="flex items-center gap-1 cursor-pointer select-none">
+                <input id="chk-ema20" type="checkbox" checked class="accent-amber-600" />
+                <span class="num font-semibold text-amber-600 dark:text-amber-400">20 EMA</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer select-none">
+                <input id="chk-sma50" type="checkbox" checked class="accent-sky-600" />
+                <span class="num font-semibold text-sky-600 dark:text-sky-400">50 SMA</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer select-none">
+                <input id="chk-sma200" type="checkbox" checked class="accent-slate-600" />
+                <span class="num font-semibold text-slate-600 dark:text-slate-300">200 SMA</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer select-none">
+                <input id="chk-levels" type="checkbox" checked class="accent-emerald-600" />
+                <span class="num font-semibold text-emerald-700 dark:text-emerald-400">Trade Plan</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="px-4 py-1.5 bg-subtle border-b border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div id="chart-levels-bar" class="num flex flex-wrap items-center gap-3"></div>
+            <div id="chart-hover-bar" class="num text-[11px] text-muted">Hover chart to inspect OHLCV</div>
+          </div>
+
+          <div class="relative w-full" style="height: 330px;">
+            <canvas id="main-chart" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+        </div>
+
+        <!-- Multi-Source Confluence + Top 3 Headlines -->
+        <div id="confluence-card" class="cockpit-card p-3.5 space-y-3"></div>
+      </div>
+
+      <!-- AI Gatekeeper Queue -->
+      <div class="xl:col-span-4">
+        <div id="gatekeeper-card" class="cockpit-card p-3.5 flex flex-col gap-3 h-full"></div>
+      </div>
+    </section>
+
+    <!-- Row 3: Screener Matrix (7 col) | Portfolio & Futu Fee Ledger (5 col) -->
+    <section id="sec-mid" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+      <div id="wrap-screener" class="xl:col-span-7">
+        <div class="cockpit-card overflow-hidden flex flex-col h-full">
+          <div class="px-4 py-3 border-b border-hairline flex flex-wrap items-center justify-between gap-2.5">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-ink">Cross-Model Screener Matrix</h2>
+              <p class="text-[11px] text-muted">Minervini Stage 2 + Connors Pullback · Click qualified row to inspect chart</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="screener-search" type="text" placeholder="Filter ticker..." class="px-2.5 py-1 text-xs rounded-md bg-subtle border border-hairline text-ink placeholder:text-muted focus:outline-none focus:border-blue-500 w-32" />
+              <div id="screener-filters" class="flex items-center gap-1 bg-subtle p-0.5 rounded-md border border-hairline text-[11px]"></div>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-[360px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 z-10 bg-subtle border-b border-hairline text-[11px] text-muted uppercase tracking-wide">
+                <tr>
+                  <th data-sort="ticker" class="py-2 px-3 font-semibold cursor-pointer hover:text-ink">Ticker</th>
+                  <th data-sort="price" class="py-2 px-2.5 font-semibold text-right cursor-pointer hover:text-ink">Last</th>
+                  <th data-sort="stage2Score" class="py-2 px-2.5 font-semibold text-right cursor-pointer hover:text-ink">Stage 2</th>
+                  <th data-sort="rsi14" class="py-2 px-2.5 font-semibold text-right cursor-pointer hover:text-ink">RSI(14/2)</th>
+                  <th class="py-2 px-2.5 font-semibold">Pullback</th>
+                  <th class="py-2 px-2.5 font-semibold">Cross-Feed</th>
+                  <th data-sort="earningsDays" class="py-2 px-2.5 font-semibold text-right cursor-pointer hover:text-ink">Earn</th>
+                  <th data-sort="status" class="py-2 px-3 font-semibold text-right cursor-pointer hover:text-ink">Gate</th>
+                </tr>
+              </thead>
+              <tbody id="screener-tbody" class="divide-y divide-hairline"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="wrap-portfolio" class="xl:col-span-5">
+        <div class="cockpit-card overflow-hidden flex flex-col h-full">
+          <div class="px-4 py-3 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-ink">Portfolio &amp; Futu HK Fee Ledger</h2>
+              <p id="port-subline" class="text-[11px] text-muted"></p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <div class="text-right">
+                <div id="heat-label" class="num text-[11px] font-semibold text-ink"></div>
+                <div class="w-24 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mt-0.5">
+                  <div id="heat-bar" class="h-full rounded-full bg-blue-600"></div>
+                </div>
+              </div>
+              <span id="slots-badge" class="num text-[11px] px-2 py-1 rounded bg-subtle border border-hairline font-semibold text-ink"></span>
+            </div>
+          </div>
+
+          <div class="px-3 pt-2 pb-1 border-b border-hairline">
+            <div class="flex items-center justify-between text-[11px] mb-1 px-1">
+              <span class="text-muted font-medium">Live Paper Equity Curve (Futu SIMULATE)</span>
+              <span id="eq-curve-val" class="num font-bold text-ink"></span>
+            </div>
+            <div class="relative w-full" style="height: 120px;">
+              <canvas id="paper-eq-chart" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <div class="px-3 py-2 bg-subtle/60 border-b border-hairline flex items-center justify-between">
+            <div class="flex items-center gap-1 text-xs">
+              <button id="tab-pos" type="button" class="px-2.5 py-1 rounded font-semibold transition cursor-pointer"></button>
+              <button id="tab-fees" type="button" class="px-2.5 py-1 rounded font-semibold transition cursor-pointer"></button>
+            </div>
+            <span id="heat-usd-label" class="num text-[10px] text-muted"></span>
+          </div>
+
+          <div id="port-table-wrap" class="max-h-[210px] overflow-y-auto overflow-x-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 4: 2-Year Backtest & Regime Lab -->
+    <section id="sec-backtest" class="cockpit-card overflow-hidden">
+      <div class="px-4 py-3 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-ink">Backtest &amp; Regime Lab (2-Year Conservative Simulation)</h2>
+          <p class="text-[11px] text-muted">Includes Futu HK US Stock fee model ($1.99 min + $0.003/sh) · 0.65% Risk · +1.2R Breakeven · 2.5R TP</p>
+        </div>
+        <span class="num text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30 font-semibold">Gate 3 Visual Prototype · Live Replay in Gate 4</span>
+      </div>
+
+      <div id="bt-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-hairline border-b border-hairline bg-subtle/50"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+        <div class="lg:col-span-7 p-3.5 space-y-3">
+          <div>
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              <span class="font-semibold text-ink">2-Year Equity Curve vs. SPY ($100k Base)</span>
+              <div class="num flex items-center gap-3 text-[10px]">
+                <span class="text-blue-600 dark:text-blue-400 font-semibold">● Strategy (+36.3%)</span>
+                <span class="text-slate-500 dark:text-slate-400">--- SPY (+26.4%)</span>
+              </div>
+            </div>
+            <div class="relative w-full" style="height: 185px;">
+              <canvas id="bt-eq-chart" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-hairline">
+            <div class="flex items-center justify-between text-[11px] mb-1">
+              <span class="font-semibold text-ink">Underwater Drawdown Profile (%)</span>
+              <span class="num text-[10px] text-rose-600 dark:text-rose-400 font-medium">Weekly Halt Guard: -2.50%</span>
+            </div>
+            <div class="relative w-full" style="height: 115px;">
+              <canvas id="bt-dd-chart" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-3.5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wide text-ink mb-2">Macro Regime Attribution</div>
+            <div id="regime-cards" class="space-y-2.5"></div>
+          </div>
+          <div class="px-3 py-2 rounded-md bg-blue-50/70 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 text-[11px] text-blue-900 dark:text-blue-200 leading-relaxed">
+            <strong>Conservative Edge:</strong> Cutting risk 50% when VIX is 20–24 and rotating to 100% cash when SPY &le; 200 SMA or VIX &ge; 24 keeps max drawdown at -3.8% (less than one-third of SPY).
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Exact Futu HK Fee Calculator (matching core/risk_guard.py) ---
+    function calcFutuFee(shares, price) {
+      const notional = shares * price;
+      const commission = Math.max(0.99, shares * 0.0049);
+      const platform = Math.max(1.0, shares * 0.005);
+      const settlement = shares * 0.003;
+      const total = commission + platform + settlement;
+      return { notional, commission, platform, settlement, total, dragPct: notional > 0 ? total / notional : 0 };
+    }
+
+    function genDates(count) {
+      const out = [];
+      const d = new Date('2026-12-24T00:00:00Z');
+      while (out.length < count) {
+        if (d.getUTCDay() !== 0 && d.getUTCDay() !== 6) out.push(d.toISOString().slice(0, 10));
+        d.setUTCDate(d.getUTCDate() - 1);
+      }
+      return out.reverse();
+    }
+
+    function genBars(targetClose, slope, atr, avgVol, seed) {
+      let s = seed;
+      const rand = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+      const dates = genDates(90);
+      const bars = [];
+      let p = targetClose * 0.78;
+      for (let i = 0; i < dates.length; i++) {
+        const wave = Math.sin(i / 8) * atr * 0.85;
+        let drift = slope + (rand() - 0.46) * atr * 0.72;
+        if (i >= dates.length - 6 && i < dates.length - 1) drift = -atr * 0.42;
+        if (i === dates.length - 1) drift = atr * 0.30;
+        const open = p;
+        let close = Math.max(25, open + drift + wave * 0.06);
+        if (i === dates.length - 1) close = targetClose;
+        const high = Math.max(open, close) + rand() * atr * 0.55;
+        const low = Math.min(open, close) - rand() * atr * 0.55;
+        const volume = i === dates.length - 1 ? Math.round(avgVol * 0.71) : Math.round(avgVol * (0.72 + rand() * 0.58));
+        bars.push({ time: dates[i], open: +open.toFixed(2), high: +high.toFixed(2), low: +low.toFixed(2), close: +close.toFixed(2), volume, ema20: 0, sma50: 0, sma200: 0 });
+        p = close;
+      }
+      let ema = bars[0].close;
+      const k = 2 / 21;
+      for (let i = 0; i < bars.length; i++) {
+        ema = i === 0 ? bars[i].close : bars[i].close * k + ema * (1 - k);
+        const w = Math.min(i + 1, 25);
+        const sm = bars.slice(i - w + 1, i + 1).reduce((a, b) => a + b.close, 0) / w;
+        bars[i].ema20 = +ema.toFixed(2);
+        bars[i].sma50 = +(sm * 0.986).toFixed(2);
+        bars[i].sma200 = +(bars[i].sma50 * 0.935 + i * 0.04).toFixed(2);
+      }
+      return bars;
+    }
+
+    const STOCKS = {
+      MSFT: {
+        ticker: 'MSFT', name: 'Microsoft Corp.', sector: 'Technology', price: 462.40, changePct: 0.84, stage2Score: 100,
+        rsi14: 43.4, rsi2: 11.8, atr14: 7.20, pullbackTrigger: 'EMA20_RSI2',
+        entry: 462.40, stopLoss: 451.60, breakevenTrigger: 475.36, takeProfit: 489.40,
+        shares: 60, notionalUsd: 27744, riskUsd: 648, riskPct: 0.64,
+        futuPrice: 462.65, discrepancyPct: 0.054, earningsDays: 34, sec8k: 0, secF4: 1, vel24h: 3, tokens: 318,
+        headlines: [
+          { source: 'Reuters', title: 'Microsoft Azure AI enterprise backlog climbs on multi-year sovereign cloud wins', age: '3h ago' },
+          { source: 'Finnhub', title: 'Morgan Stanley reiterates Overweight on MSFT citing expanding Copilot seat attach rates', age: '9h ago' },
+          { source: 'YahooRSS', title: 'Enterprise software spending survey points to resilient Q1 cloud infrastructure budgets', age: '18h ago' },
+        ],
+        bars: genBars(462.40, 1.0, 6.8, 21400000, 101),
+      },
+      LLY: {
+        ticker: 'LLY', name: 'Eli Lilly & Co.', sector: 'Healthcare', price: 1318.50, changePct: 1.12, stage2Score: 100,
+        rsi14: 41.2, rsi2: 14.1, atr14: 26.40, pullbackTrigger: 'EMA20_RSI14',
+        entry: 1318.50, stopLoss: 1278.90, breakevenTrigger: 1366.02, takeProfit: 1417.50,
+        shares: 16, notionalUsd: 21096, riskUsd: 633.6, riskPct: 0.62,
+        futuPrice: 1318.10, discrepancyPct: 0.030, earningsDays: 41, sec8k: 0, secF4: 0, vel24h: 2, tokens: 294,
+        headlines: [
+          { source: 'Finnhub', title: 'Eli Lilly expands US sterile injectable manufacturing capacity ahead of 2027 demand', age: '5h ago' },
+          { source: 'Reuters', title: 'Phase 3 oral GLP-1 adherence data supports commercial runway across primary care', age: '14h ago' },
+          { source: 'YahooRSS', title: 'Healthcare large-cap leaders attract defensive institutional rotation into year-end', age: '22h ago' },
+        ],
+        bars: genBars(1318.50, 2.8, 22.0, 4820000, 202),
+      },
+      AVGO: {
+        ticker: 'AVGO', name: 'Broadcom Inc.', sector: 'Semiconductors', price: 404.80, changePct: 0.62, stage2Score: 100,
+        rsi14: 45.6, rsi2: 19.4, atr14: 11.40, pullbackTrigger: 'SMA50_RSI14',
+        entry: 404.80, stopLoss: 387.70, breakevenTrigger: 425.32, takeProfit: 447.55,
+        shares: 37, notionalUsd: 14977.6, riskUsd: 632.7, riskPct: 0.62,
+        futuPrice: 404.55, discrepancyPct: 0.062, earningsDays: 68, sec8k: 1, secF4: 3, vel24h: 5, tokens: 342,
+        headlines: [
+          { source: 'Reuters', title: 'Broadcom files Form 8-K detailing senior debt refinancing terms for networking unit', age: '4h ago' },
+          { source: 'Finnhub', title: 'Custom AI ASIC orders from hyperscalers sustain high-margin semiconductor visibility', age: '11h ago' },
+          { source: 'YahooRSS', title: 'Executive Form 4 scheduled 10b5-1 sales reported following quarterly vest', age: '19h ago' },
+        ],
+        bars: genBars(404.80, 1.1, 9.5, 28900000, 303),
+      },
+      COST: {
+        ticker: 'COST', name: 'Costco Wholesale', sector: 'Consumer Staples', price: 1038.20, changePct: 0.48, stage2Score: 100,
+        rsi14: 44.1, rsi2: 13.2, atr14: 15.80, pullbackTrigger: 'EMA20_RSI2',
+        entry: 1038.20, stopLoss: 1014.50, breakevenTrigger: 1066.64, takeProfit: 1097.45,
+        shares: 27, notionalUsd: 28031.4, riskUsd: 639.9, riskPct: 0.63,
+        futuPrice: 1038.80, discrepancyPct: 0.058, earningsDays: 55, sec8k: 0, secF4: 0, vel24h: 1, tokens: 276,
+        headlines: [
+          { source: 'Finnhub', title: 'Costco US comparable sales growth holds steady on traffic and membership renewal rate', age: '6h ago' },
+          { source: 'YahooRSS', title: 'Kirkland Signature private-label mix lifts gross margin resilience in consumer staples', age: '16h ago' },
+          { source: 'Reuters', title: 'Retail analysts highlight warehouse club outperformance versus discretionary peers', age: '28h ago' },
+        ],
+        bars: genBars(1038.20, 2.0, 14.2, 3450000, 404),
+      },
+    };
+
+    const SCREENER = [
+      { ticker: 'MSFT', sector: 'Tech', price: 462.40, stage2Score: 100, rsi14: 43.4, rsi2: 11.8, pullback: 'EMA20_RSI2', crossFeed: 'VERIFIED', spread: '0.05%', earningsDays: 34, status: 'QUALIFIED' },
+      { ticker: 'LLY', sector: 'Health', price: 1318.50, stage2Score: 100, rsi14: 41.2, rsi2: 14.1, pullback: 'EMA20_RSI14', crossFeed: 'VERIFIED', spread: '0.03%', earningsDays: 41, status: 'QUALIFIED' },
+      { ticker: 'AVGO', sector: 'Semi', price: 404.80, stage2Score: 100, rsi14: 45.6, rsi2: 19.4, pullback: 'SMA50_RSI14', crossFeed: 'VERIFIED', spread: '0.06%', earningsDays: 68, status: 'QUALIFIED' },
+      { ticker: 'COST', sector: 'Staples', price: 1038.20, stage2Score: 100, rsi14: 44.1, rsi2: 13.2, pullback: 'EMA20_RSI2', crossFeed: 'VERIFIED', spread: '0.06%', earningsDays: 55, status: 'QUALIFIED' },
+      { ticker: 'AAPL', sector: 'Tech', price: 349.40, stage2Score: 100, rsi14: 56.2, rsi2: 68.4, pullback: 'EXTENDED', crossFeed: 'VERIFIED', spread: '0.02%', earningsDays: 31, status: 'STAGE2' },
+      { ticker: 'WMT', sector: 'Staples', price: 96.80, stage2Score: 100, rsi14: 42.8, rsi2: 14.0, pullback: 'EMA20_RSI14', crossFeed: 'VERIFIED', spread: '0.04%', earningsDays: 4, status: 'BLOCKED_EARN' },
+      { ticker: 'AMZN', sector: 'Tech', price: 274.10, stage2Score: 100, rsi14: 44.5, rsi2: 12.6, pullback: 'EMA20_RSI2', crossFeed: 'HALTED', spread: '0.74%', earningsDays: 39, status: 'BLOCKED_FEED' },
+      { ticker: 'V', sector: 'Fintech', price: 433.60, stage2Score: 100, rsi14: 59.8, rsi2: 74.1, pullback: 'EXTENDED', crossFeed: 'VERIFIED', spread: '0.03%', earningsDays: 29, status: 'STAGE2' },
+      { ticker: 'JPM', sector: 'Banks', price: 308.40, stage2Score: 80, rsi14: 47.1, rsi2: 33.0, pullback: 'NONE', crossFeed: 'VERIFIED', spread: '0.05%', earningsDays: 18, status: 'STAGE2' },
+      { ticker: 'NVDA', sector: 'Semi', price: 144.20, stage2Score: 40, rsi14: 37.8, rsi2: 24.5, pullback: 'BELOW_200', crossFeed: 'VERIFIED', spread: '0.04%', earningsDays: 58, status: 'BLOCKED_TREND' },
+    ];
+
+    const state = {
+      view: 'all',
+      ticker: 'MSFT',
+      futuOnline: true,
+      dark: false,
+      portTab: 'positions',
+      filter: 'ALL',
+      search: '',
+      sortKey: 'stage2Score',
+      sortDir: 'desc',
+      hoverIdx: -1,
+      cash: 71364.20,
+      queue: [
+        { id: 'Q-101', ticker: 'MSFT', decision: 'APPROVE', confidence: 0.86, catalyst: 'SECTOR_TAILWIND', status: 'READY', thesis: 'Clean EMA20 pullback with Connors RSI(2)=11.8 on dry-up volume backed by enterprise AI cloud backlog. Zero adverse 8-K filings and 34-day earnings clearance.' },
+        { id: 'Q-102', ticker: 'LLY', decision: 'APPROVE', confidence: 0.82, catalyst: 'PRODUCT_CYCLE', status: 'READY', thesis: 'Stage 2 healthcare leader pulling back into EMA20 with RSI(14)=41.2 and expanding US capacity catalyst. Clean SEC docket supports conservative 0.62% equity risk.' },
+        { id: 'Q-103', ticker: 'AVGO', decision: 'WATCH', confidence: 0.64, catalyst: 'INSIDER_SELLING', status: 'READY', thesis: 'Strong Stage 2 semiconductor trend and SMA50 pullback, but a fresh 8-K refinancing filing and 3 Form 4 insider sales warrant next-session volume confirmation.' },
+      ],
+      positions: [
+        { id: 'POS-1', ticker: 'BRK-B', shares: 26, entryPrice: 574.20, lastPrice: 584.90, initialStop: 550.20, currentStop: 550.20, takeProfit: 634.20, beArmed: false },
+        { id: 'POS-2', ticker: 'XLV', shares: 84, entryPrice: 176.40, lastPrice: 182.35, initialStop: 169.20, currentStop: 176.40, takeProfit: 194.40, beArmed: true },
+      ],
+      feeLedger: [
+        { id: 'F-4', date: '2026-12-19', ticker: 'ORCL', side: 'SELL', shares: 95, price: 184.60 },
+        { id: 'F-3', date: '2026-12-18', ticker: 'XLV', side: 'BUY', shares: 84, price: 176.40 },
+        { id: 'F-2', date: '2026-12-16', ticker: 'BRK-B', side: 'BUY', shares: 26, price: 574.20 },
+        { id: 'F-1', date: '2026-12-12', ticker: 'ORCL', side: 'BUY', shares: 95, price: 171.80 },
+      ],
+      paperEq: [100000, 100180, 100510, 100340, 100790, 101140, 100960, 101520, 102270, 101910, 101842.6],
+    };
+
+    const btSeries = (() => {
+      const pts = [];
+      let s = 100000, b = 100000, peak = 100000;
+      for (let i = 0; i < 104; i++) {
+        const dip = (i > 26 && i < 34) || (i > 74 && i < 82);
+        s *= 1 + (dip ? -0.0022 : 0.0038 + Math.sin(i / 4.2) * 0.0036);
+        b *= 1 + (dip ? -0.0155 : 0.0041 + Math.cos(i / 5.0) * 0.0078);
+        peak = Math.max(peak, s);
+        pts.push({ s, b, dd: ((s / peak) - 1) * 100 });
+      }
+      return pts;
+    })();
+
+    function toast(kind, msg) {
+      const box = document.getElementById('toast-box');
+      box.className = `fixed bottom-4 right-4 z-50 max-w-md px-3.5 py-2.5 rounded-lg border shadow-lg text-xs font-medium flex items-center gap-2 ${
+        kind === 'ok'
+          ? 'bg-emerald-50 border-emerald-300 text-emerald-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-100'
+          : 'bg-amber-50 border-amber-300 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-100'
+      }`;
+      box.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0 ${kind === 'ok' ? 'bg-emerald-500' : 'bg-amber-500'}"></span><span>${msg}</span>`;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 4000);
+    }
+
+    function computeStats() {
+      const mktVal = state.positions.reduce((a, p) => a + p.lastPrice * p.shares, 0);
+      const uPnl = state.positions.reduce((a, p) => a + (p.lastPrice - p.entryPrice) * p.shares, 0);
+      const equity = state.cash + mktVal;
+      const heatUsd = state.positions.reduce((a, p) => a + Math.max(0, (p.entryPrice - p.currentStop) * p.shares), 0);
+      const heatPct = equity > 0 ? (heatUsd / equity) * 100 : 0;
+      const fees = state.feeLedger.reduce((a, f) => a + calcFutuFee(f.shares, f.price).total, 0);
+      const ready = state.queue.filter(q => q.status === 'READY').length;
+      const peak = Math.max(...state.paperEq, equity);
+      const wkDd = Math.min(0, ((equity / peak) - 1) * 100);
+      return { mktVal, uPnl, equity, heatUsd, heatPct, fees, ready, wkDd };
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const fmt = tz => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+      document.getElementById('clock-hkt').textContent = fmt('Asia/Hong_Kong');
+      document.getElementById('clock-est').textContent = fmt('America/New_York');
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now).map(p => [p.type, p.value]));
+      const mins = parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10);
+      const wknd = parts.weekday === 'Sat' || parts.weekday === 'Sun';
+      const live = !wknd && mins >= 570 && mins < 960;
+      document.getElementById('session-dot').className = `w-1.5 h-1.5 rounded-full ${live ? 'bg-emerald-500' : 'bg-amber-500'}`;
+      document.getElementById('session-label').textContent = live
+        ? `US REGULAR · ${Math.floor((960 - mins)/60)}h ${(960 - mins)%60}m LEFT`
+        : (wknd ? 'US CLOSED · NEXT MON 22:30 HKT' : 'US EXTENDED · NEXT OPEN 22:30 HKT');
+    }
+
+    function renderNav(stats) {
+      const items = [
+        { id: 'all', label: 'All-In-One Terminal' },
+        { id: 'cockpit', label: 'Command Cockpit', badge: String(stats.ready) },
+        { id: 'screener', label: 'Screener Matrix' },
+        { id: 'portfolio', label: 'Portfolio & Futu', badge: `${state.positions.length}/4` },
+        { id: 'backtest', label: 'Backtest & Regime Lab' },
+      ];
+      document.getElementById('view-nav').innerHTML = items.map(it => {
+        const active = state.view === it.id;
+        return `<button type="button" onclick="setView('${it.id}')" class="px-3 py-1.5 rounded-md flex items-center gap-1.5 transition cursor-pointer ${
+          active ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-muted hover:text-ink hover:bg-subtle'
+        }"><span>${it.label}</span>${it.badge ? `<span class="num text-[10px] px-1.5 py-0.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-slate-700/80 text-ink'}">${it.badge}</span>` : ''}</button>`;
+      }).join('');
+
+      document.getElementById('kpi-strip').style.display = state.view === 'all' ? '' : 'none';
+      document.getElementById('sec-cockpit').style.display = (state.view === 'all' || state.view === 'cockpit') ? '' : 'none';
+      document.getElementById('sec-mid').style.display = (state.view === 'all' || state.view === 'screener' || state.view === 'portfolio') ? '' : 'none';
+      document.getElementById('wrap-screener').style.display = (state.view === 'all' || state.view === 'screener') ? '' : 'none';
+      document.getElementById('wrap-portfolio').style.display = (state.view === 'all' || state.view === 'portfolio') ? '' : 'none';
+      document.getElementById('wrap-screener').className = state.view === 'screener' ? 'xl:col-span-12' : 'xl:col-span-7';
+      document.getElementById('wrap-portfolio').className = state.view === 'portfolio' ? 'xl:col-span-12' : 'xl:col-span-5';
+      document.getElementById('sec-backtest').style.display = (state.view === 'all' || state.view === 'backtest') ? '' : 'none';
+    }
+
+    function renderKpis(stats) {
+      const cards = [
+        { label: 'Paper Equity (SIMULATE)', val: `$${stats.equity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, sub: `Open P&L ${stats.uPnl >= 0 ? '+' : ''}$${stats.uPnl.toFixed(0)} · Deployed $${(stats.mktVal/1000).toFixed(1)}k`, accent: 'text-ink', bar: 'bg-blue-600' },
+        { label: 'Portfolio Heat & Slots', val: `${stats.heatPct.toFixed(2)}% / 2.60%`, sub: `${state.positions.length} of 4 slots · $${stats.heatUsd.toFixed(0)} open risk`, accent: stats.heatPct > 2 ? 'text-amber-700 dark:text-amber-300' : 'text-emerald-700 dark:text-emerald-400', bar: 'bg-emerald-500' },
+        { label: 'AI Gatekeeper Ready', val: `${stats.ready} Qualified`, sub: 'Passed 100% deterministic gates · <500 tok', accent: 'text-blue-700 dark:text-blue-400', bar: 'bg-blue-500' },
+        { label: 'Futu HK Cumulative Fees', val: `$${stats.fees.toFixed(2)}`, sub: `${state.feeLedger.length} legs · Avg drag <0.04% (>=$2.5k rule)`, accent: 'text-amber-700 dark:text-amber-300', bar: 'bg-amber-500' },
+        { label: '2Y Backtest Edge (Net)', val: '+16.8% CAGR', sub: 'Sharpe 1.94 · Max DD -3.8% vs SPY -11.2%', accent: 'text-emerald-700 dark:text-emerald-400', bar: 'bg-emerald-600' },
+      ];
+      document.getElementById('kpi-strip').innerHTML = cards.map(c => `
+        <div class="cockpit-card px-3.5 py-2.5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-0.5 ${c.bar}"></div>
+          <div class="text-[11px] font-medium text-muted">${c.label}</div>
+          <div class="num text-lg font-bold tracking-tight mt-0.5 ${c.accent}">${c.val}</div>
+          <div class="num text-[11px] text-muted truncate mt-0.5">${c.sub}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('wk-dd-text').innerHTML = `${stats.wkDd.toFixed(2)}% <span class="text-muted">/ -2.5%</span>`;
+      document.getElementById('wk-dd-bar').style.width = `${Math.min(100, (Math.abs(stats.wkDd) / 2.5) * 100)}%`;
+    }
+
+    function renderChartMeta() {
+      const s = STOCKS[state.ticker];
+      document.getElementById('ticker-pills').innerHTML = Object.keys(STOCKS).map(t => `
+        <button type="button" onclick="selectTicker('${t}')" class="num text-xs px-2.5 py-1 rounded-md border transition cursor-pointer ${
+          t === state.ticker ? 'bg-blue-600 border-blue-600 text-white font-semibold' : 'bg-subtle border-hairline text-muted hover:text-ink'
+        }">${t}</button>
+      `).join('');
+      document.getElementById('chart-name').textContent = s.name;
+      document.getElementById('chart-price').textContent = `$${s.price.toFixed(2)}`;
+      const chgEl = document.getElementById('chart-chg');
+      chgEl.textContent = `${s.changePct >= 0 ? '+' : ''}${s.changePct.toFixed(2)}%`;
+      chgEl.className = `num text-xs font-semibold px-1.5 py-0.5 rounded ${s.changePct >= 0 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'}`;
+
+      const stopPct = (((s.entry - s.stopLoss) / s.entry) * 100).toFixed(1);
+      document.getElementById('chart-levels-bar').innerHTML = `
+        <span class="text-blue-700 dark:text-blue-300 font-semibold">ENTRY $${s.entry.toFixed(2)}</span>
+        <span class="text-rose-700 dark:text-rose-400 font-semibold">STOP $${s.stopLoss.toFixed(2)} (-${stopPct}%)</span>
+        <span class="text-sky-700 dark:text-sky-400 font-medium">BE +1.2R $${s.breakevenTrigger.toFixed(2)}</span>
+        <span class="text-emerald-700 dark:text-emerald-400 font-semibold">TP 2.5R $${s.takeProfit.toFixed(2)}</span>
+      `;
+    }
+
+    function drawMainChart() {
+      const canvas = document.getElementById('main-chart');
+      if (!canvas || canvas.offsetParent === null) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const s = STOCKS[state.ticker];
+      const bars = s.bars;
+      const dark = state.dark;
+      const bg = dark ? '#131820' : '#ffffff';
+      const grid = dark ? '#1e2633' : '#f1f5f9';
+      const axisText = dark ? '#94a3b8' : '#475569';
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 12, r: 66, t: 14, b: 22 };
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+      const priceH = plotH * 0.80;
+      const volH = plotH * 0.17;
+
+      const showEma20 = document.getElementById('chk-ema20').checked;
+      const showSma50 = document.getElementById('chk-sma50').checked;
+      const showSma200 = document.getElementById('chk-sma200').checked;
+      const showLevels = document.getElementById('chk-levels').checked;
+
+      let minP = Math.min(...bars.map(b => Math.min(b.low, b.sma200)));
+      let maxP = Math.max(...bars.map(b => b.high));
+      if (showLevels) { minP = Math.min(minP, s.stopLoss * 0.992); maxP = Math.max(maxP, s.takeProfit * 1.008); }
+      const range = Math.max(1, maxP - minP);
+      const yOf = p => pad.t + (1 - (p - minP) / range) * priceH;
+      const stepX = plotW / bars.length;
+      const xOf = i => pad.l + i * stepX + stepX / 2;
+
+      // Grid
+      ctx.strokeStyle = grid; ctx.lineWidth = 1;
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = axisText;
+      for (let g = 0; g <= 5; g++) {
+        const y = pad.t + (priceH / 5) * g;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        const val = maxP - (range / 5) * g;
+        ctx.fillText(val.toFixed(1), w - pad.r + 6, y + 3);
+      }
+
+      // Volume
+      const maxVol = Math.max(...bars.map(b => b.volume));
+      const volBaseY = pad.t + plotH;
+      bars.forEach((b, i) => {
+        const vh = (b.volume / maxVol) * volH;
+        const bw = Math.max(2, stepX * 0.62);
+        ctx.fillStyle = b.close >= b.open ? (dark ? 'rgba(16,185,129,0.28)' : 'rgba(5,150,105,0.22)') : (dark ? 'rgba(244,63,94,0.26)' : 'rgba(225,29,72,0.20)');
+        ctx.fillRect(xOf(i) - bw / 2, volBaseY - vh, bw, vh);
+      });
+
+      // Candles
+      bars.forEach((b, i) => {
+        const cx = xOf(i);
+        const up = b.close >= b.open;
+        const col = up ? '#059669' : '#e11d48';
+        ctx.strokeStyle = col; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx, yOf(b.high)); ctx.lineTo(cx, yOf(b.low)); ctx.stroke();
+        const bw = Math.max(2.5, stepX * 0.62);
+        const y1 = yOf(b.open), y2 = yOf(b.close);
+        ctx.fillStyle = col;
+        ctx.fillRect(cx - bw / 2, Math.min(y1, y2), bw, Math.max(1.5, Math.abs(y2 - y1)));
+      });
+
+      // Moving Averages
+      const drawLine = (key, col) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.beginPath();
+        bars.forEach((b, i) => { const x = xOf(i), y = yOf(b[key]); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+        ctx.stroke();
+      };
+      if (showSma200) drawLine('sma200', dark ? '#94a3b8' : '#334155');
+      if (showSma50) drawLine('sma50', '#0284c7');
+      if (showEma20) drawLine('ema20', '#d97706');
+
+      // Trade plan price lines
+      if (showLevels) {
+        const lvls = [
+          { p: s.takeProfit, col: '#059669', dash: [4, 3], lbl: 'TP 2.5R' },
+          { p: s.breakevenTrigger, col: '#0284c7', dash: [2, 3], lbl: 'BE +1.2R' },
+          { p: s.entry, col: '#2563eb', dash: [], lbl: 'ENTRY' },
+          { p: s.stopLoss, col: '#e11d48', dash: [4, 3], lbl: 'STOP' },
+        ];
+        lvls.forEach(lv => {
+          const y = yOf(lv.p);
+          ctx.save(); ctx.strokeStyle = lv.col; ctx.lineWidth = lv.dash.length ? 1.2 : 1.8; ctx.setLineDash(lv.dash);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.restore();
+          ctx.fillStyle = lv.col;
+          ctx.fillRect(w - pad.r + 2, y - 8, 62, 16);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9px "JetBrains Mono", monospace';
+          ctx.fillText(lv.lbl, w - pad.r + 5, y + 3);
+        });
+      }
+
+      // Date ticks
+      ctx.fillStyle = axisText; ctx.font = '9px "JetBrains Mono", monospace';
+      for (let i = 0; i < bars.length; i += Math.floor(bars.length / 5)) {
+        ctx.fillText(bars[i].time.slice(5), xOf(i) - 14, h - 6);
+      }
+
+      // Crosshair
+      if (state.hoverIdx >= 0 && state.hoverIdx < bars.length) {
+        const b = bars[state.hoverIdx];
+        const cx = xOf(state.hoverIdx), cy = yOf(b.close);
+        ctx.save(); ctx.strokeStyle = dark ? '#475569' : '#94a3b8'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + plotH); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad.l, cy); ctx.lineTo(w - pad.r, cy); ctx.stroke(); ctx.restore();
+        document.getElementById('chart-hover-bar').innerHTML = `${b.time} · O:${b.open.toFixed(2)} H:${b.high.toFixed(2)} L:${b.low.toFixed(2)} C:<strong class="text-ink">${b.close.toFixed(2)}</strong> · Vol ${(b.volume/1e6).toFixed(1)}M`;
+      } else {
+        document.getElementById('chart-hover-bar').textContent = `ATR(14) $${s.atr14.toFixed(2)} · Trigger: ${s.pullbackTrigger}`;
+      }
+    }
+
+    function renderConfluence() {
+      const s = STOCKS[state.ticker];
+      document.getElementById('confluence-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-ink">Multi-Source Confluence</h2>
+            <span class="num text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30 font-semibold">${s.ticker}</span>
+          </div>
+          <span class="num text-[11px] text-muted">24h Velocity: ${s.vel24h} · AI Packet: ${s.tokens} tok (&lt;500)</span>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div class="bg-subtle border border-hairline rounded-md p-2.5">
+            <div class="text-muted text-[11px]">Stage 2 &amp; Pullback</div>
+            <div class="num font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">${s.stage2Score}/100 · ${s.pullbackTrigger}</div>
+            <div class="num text-[11px] text-muted mt-0.5">RSI14 ${s.rsi14} · RSI2 ${s.rsi2}</div>
+          </div>
+          <div class="bg-subtle border border-hairline rounded-md p-2.5">
+            <div class="text-muted text-[11px]">Cross-Feed (&le;0.5%)</div>
+            <div class="num font-bold mt-0.5 ${state.futuOnline ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}">${state.futuOnline ? `VERIFIED (${s.discrepancyPct.toFixed(3)}%)` : 'FALLBACK (Primary)'}</div>
+            <div class="num text-[11px] text-muted mt-0.5">${state.futuOnline ? `Futu $${s.futuPrice.toFixed(2)} vs $${s.price.toFixed(2)}` : 'FutuOpenD offline · Primary bars'}</div>
+          </div>
+          <div class="bg-subtle border border-hairline rounded-md p-2.5">
+            <div class="text-muted text-[11px]">7-Day Earnings Gate</div>
+            <div class="num font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">CLEARED (+${s.earningsDays}d)</div>
+            <div class="num text-[11px] text-muted mt-0.5">Finnhub + Yahoo synced</div>
+          </div>
+          <div class="bg-subtle border border-hairline rounded-md p-2.5">
+            <div class="text-muted text-[11px]">SEC EDGAR Filings</div>
+            <div class="num font-bold mt-0.5 ${s.sec8k > 0 ? 'text-amber-700 dark:text-amber-300' : 'text-ink'}">8-K(10d): ${s.sec8k} · F4(14d): ${s.secF4}</div>
+            <div class="num text-[11px] text-muted mt-0.5">data.sec.gov CIK verified</div>
+          </div>
+        </div>
+        <div class="space-y-1.5 pt-1 border-t border-hairline">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-muted">Top 3 Cosine-Deduplicated Headlines (Fed to Exception-Only AI Gatekeeper)</div>
+          <ul class="space-y-1 text-xs">
+            ${s.headlines.map((h, i) => `
+              <li class="flex items-baseline justify-between gap-3 px-2.5 py-1.5 rounded bg-subtle border border-hairline/80">
+                <div class="min-w-0 truncate"><span class="num text-blue-600 dark:text-blue-400 font-semibold mr-1.5">#${i+1}</span><span class="num text-muted mr-1.5">[${h.source}]</span><span class="text-ink">${h.title}</span></div>
+                <span class="num text-[11px] text-muted shrink-0">${h.age}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderGatekeeper() {
+      const pending = state.queue.filter(q => q.status === 'READY').length;
+      document.getElementById('gatekeeper-card').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-ink">AI Gatekeeper Queue</h2>
+            <p class="text-[11px] text-muted">Exception-only catalyst-reviewer.md · Max 0.65% Risk</p>
+          </div>
+          <span class="num text-[11px] px-2 py-0.5 rounded bg-subtle border border-hairline font-semibold text-ink">${pending} Pending</span>
+        </div>
+        <div class="space-y-2.5 flex-1">
+          ${state.queue.map(q => {
+            const st = STOCKS[q.ticker];
+            const fee = calcFutuFee(st.shares, st.entry);
+            const sel = state.ticker === q.ticker;
+            const badge = q.decision === 'APPROVE'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
+              : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30';
+            return `
+              <div onclick="selectTicker('${q.ticker}')" class="rounded-lg p-3 border transition cursor-pointer space-y-2 ${sel ? 'bg-blue-50/40 dark:bg-blue-500/10 border-blue-500' : 'bg-subtle border-hairline hover:border-slate-300 dark:hover:border-slate-600'}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="num text-sm font-bold text-ink">${q.ticker}</span>
+                    <span class="num text-[11px] px-1.5 py-0.5 rounded border font-bold ${badge}">${q.decision} ${Math.round(q.confidence * 100)}%</span>
+                  </div>
+                  <span class="num text-[10px] text-muted">${q.catalyst}</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${q.thesis}</p>
+                <div class="grid grid-cols-3 gap-1.5 num text-[11px] bg-surface border border-hairline rounded p-2">
+                  <div><div class="text-muted text-[10px]">Position</div><div class="font-semibold text-ink">${st.shares}sh ($${(st.notionalUsd/1000).toFixed(1)}k)</div></div>
+                  <div><div class="text-muted text-[10px]">Risk / Stop</div><div class="font-semibold text-rose-600 dark:text-rose-400">${st.riskPct.toFixed(2)}% ($${st.stopLoss.toFixed(1)})</div></div>
+                  <div><div class="text-muted text-[10px]">Futu Fee</div><div class="font-semibold text-amber-700 dark:text-amber-300">$${fee.total.toFixed(2)} (${(fee.dragPct*100).toFixed(3)}%)</div></div>
+                </div>
+                <div onclick="event.stopPropagation()">
+                  ${q.status === 'EXECUTED'
+                    ? `<div class="num text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 rounded py-1.5 text-center">EXECUTED · ${st.shares} SH @ $${st.entry.toFixed(2)}</div>`
+                    : q.status === 'REJECTED'
+                      ? `<div class="num text-[11px] text-muted bg-surface border border-hairline rounded py-1.5 text-center">REJECTED BY OPERATOR</div>`
+                      : `<div class="grid grid-cols-2 gap-2 pt-0.5">
+                          <button type="button" onclick="paperExec('${q.id}')" class="py-1.5 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">Paper Execute</button>
+                          <button type="button" onclick="rejectQ('${q.id}')" class="py-1.5 px-3 rounded-md bg-surface hover:bg-rose-50 dark:hover:bg-rose-500/15 border border-hairline hover:border-rose-300 text-ink hover:text-rose-700 dark:hover:text-rose-300 text-xs font-semibold transition cursor-pointer">Reject</button>
+                        </div>`}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderScreener() {
+      const filters = ['ALL', 'QUALIFIED', 'STAGE2', 'BLOCKED'];
+      document.getElementById('screener-filters').innerHTML = filters.map(f => `
+        <button type="button" onclick="setFilter('${f}')" class="px-2 py-0.5 rounded font-medium transition cursor-pointer ${state.filter === f ? 'bg-blue-600 text-white' : 'text-muted hover:text-ink'}">${f}</button>
+      `).join('');
+
+      const q = state.search.trim().toLowerCase();
+      const rows = SCREENER.filter(r => {
+        if (state.filter === 'QUALIFIED' && r.status !== 'QUALIFIED') return false;
+        if (state.filter === 'STAGE2' && r.stage2Score < 80) return false;
+        if (state.filter === 'BLOCKED' && !r.status.startsWith('BLOCKED')) return false;
+        if (q && !r.ticker.toLowerCase().includes(q) && !r.sector.toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => {
+        const av = a[state.sortKey], bv = b[state.sortKey];
+        const cmp = typeof av === 'number' ? av - bv : String(av).localeCompare(String(bv));
+        return state.sortDir === 'asc' ? cmp : -cmp;
+      });
+
+      const pill = st => {
+        if (st === 'QUALIFIED') return ['QUALIFIED', 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'];
+        if (st === 'STAGE2') return ['STAGE 2', 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30'];
+        if (st === 'BLOCKED_EARN') return ['EARN <7D', 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30'];
+        if (st === 'BLOCKED_FEED') return ['FEED HALT', 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30'];
+        return ['NO TREND', 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'];
+      };
+
+      document.getElementById('screener-tbody').innerHTML = rows.map(r => {
+        const hasChart = Boolean(STOCKS[r.ticker]);
+        const sel = state.ticker === r.ticker;
+        const [lbl, cls] = pill(r.status);
+        return `
+          <tr ${hasChart ? `onclick="selectTicker('${r.ticker}')"` : ''} class="transition ${hasChart ? 'cursor-pointer' : ''} ${sel ? 'bg-blue-50/70 dark:bg-blue-500/15' : 'hover:bg-subtle'}">
+            <td class="py-2 px-3 whitespace-nowrap"><div class="flex items-center gap-1.5"><span class="num font-bold text-ink">${r.ticker}</span><span class="text-[10px] text-muted">${r.sector}</span>${hasChart ? '<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>' : ''}</div></td>
+            <td class="py-2 px-2.5 text-right num font-medium text-ink">$${r.price.toFixed(2)}</td>
+            <td class="py-2 px-2.5 text-right num font-semibold ${r.stage2Score === 100 ? 'text-emerald-700 dark:text-emerald-400' : r.stage2Score >= 80 ? 'text-blue-600 dark:text-blue-400' : 'text-rose-600 dark:text-rose-400'}">${r.stage2Score}</td>
+            <td class="py-2 px-2.5 text-right num whitespace-nowrap"><span class="${r.rsi14 >= 38 && r.rsi14 <= 48 ? 'font-semibold text-blue-700 dark:text-blue-300' : 'text-muted'}">${r.rsi14.toFixed(1)}</span><span class="text-muted mx-0.5">/</span><span class="${r.rsi2 < 15 ? 'font-semibold text-emerald-700 dark:text-emerald-400' : 'text-muted'}">${r.rsi2.toFixed(1)}</span></td>
+            <td class="py-2 px-2.5 num text-[11px] ${r.pullback.startsWith('EMA') || r.pullback.startsWith('SMA') ? 'font-semibold text-ink' : 'text-muted'}">${r.pullback}</td>
+            <td class="py-2 px-2.5 num text-[11px] ${r.crossFeed === 'VERIFIED' ? 'text-emerald-700 dark:text-emerald-400 font-medium' : 'text-rose-600 dark:text-rose-400 font-bold'}">${r.crossFeed === 'VERIFIED' ? 'OK ' + r.spread : 'HALT ' + r.spread}</td>
+            <td class="py-2 px-2.5 text-right num ${r.earningsDays <= 7 ? 'font-bold text-rose-600 dark:text-rose-400' : 'text-muted'}">+${r.earningsDays}d</td>
+            <td class="py-2 px-3 text-right whitespace-nowrap"><span class="num text-[10px] px-1.5 py-0.5 rounded border font-bold ${cls}">${lbl}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderPortfolio(stats) {
+      document.getElementById('port-subline').innerHTML = `Cash <span class="num font-semibold text-ink">$${state.cash.toLocaleString('en-US', { maximumFractionDigits: 0 })}</span> · Cumul. Fees <span class="num font-semibold text-amber-700 dark:text-amber-300">$${stats.fees.toFixed(2)}</span>`;
+      document.getElementById('heat-label').innerHTML = `Heat ${stats.heatPct.toFixed(2)}% <span class="text-muted">/ 2.60%</span>`;
+      document.getElementById('heat-bar').style.width = `${Math.min(100, (stats.heatPct / 2.6) * 100)}%`;
+      document.getElementById('slots-badge').textContent = `${state.positions.length}/4 Slots`;
+      document.getElementById('eq-curve-val').innerHTML = `$${stats.equity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-emerald-700 dark:text-emerald-400">(+${(((stats.equity / 100000) - 1) * 100).toFixed(2)}%)</span>`;
+      document.getElementById('heat-usd-label').textContent = `Risk $${stats.heatUsd.toFixed(0)} · Min $2.5k notional`;
+
+      const tabPos = document.getElementById('tab-pos'), tabFees = document.getElementById('tab-fees');
+      tabPos.textContent = `Open Positions (${state.positions.length})`;
+      tabFees.textContent = `Futu Fee Ledger (${state.feeLedger.length})`;
+      tabPos.className = `px-2.5 py-1 rounded font-semibold transition cursor-pointer ${state.portTab === 'positions' ? 'bg-blue-600 text-white' : 'text-muted hover:text-ink'}`;
+      tabFees.className = `px-2.5 py-1 rounded font-semibold transition cursor-pointer ${state.portTab === 'fees' ? 'bg-blue-600 text-white' : 'text-muted hover:text-ink'}`;
+
+      const wrap = document.getElementById('port-table-wrap');
+      if (state.portTab === 'positions') {
+        wrap.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-subtle border-b border-hairline text-[11px] text-muted uppercase tracking-wide">
+              <tr><th class="py-2 px-3">Ticker</th><th class="py-2 px-2 text-right">Entry/Last</th><th class="py-2 px-2 text-right">P&amp;L / R</th><th class="py-2 px-2 text-right">Stop / Heat</th><th class="py-2 px-3 text-right">Actions</th></tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              ${state.positions.map(p => {
+                const r = (p.lastPrice - p.entryPrice) / Math.max(0.01, p.entryPrice - p.initialStop);
+                const pnl = (p.lastPrice - p.entryPrice) * p.shares;
+                const hUsd = Math.max(0, (p.entryPrice - p.currentStop) * p.shares);
+                const hPct = stats.equity > 0 ? (hUsd / stats.equity) * 100 : 0;
+                return `
+                  <tr class="hover:bg-subtle">
+                    <td class="py-2 px-3 whitespace-nowrap"><div class="num font-bold text-ink">${p.ticker} <span class="text-[10px] font-normal text-muted">${p.shares}sh</span></div><div class="num text-[10px] text-muted">TP $${p.takeProfit.toFixed(1)}</div></td>
+                    <td class="py-2 px-2 text-right num"><div class="font-semibold text-ink">$${p.lastPrice.toFixed(2)}</div><div class="text-[10px] text-muted">in $${p.entryPrice.toFixed(2)}</div></td>
+                    <td class="py-2 px-2 text-right num"><div class="font-semibold ${pnl >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(0)}</div><div class="text-[10px] ${r >= 1.2 ? 'text-blue-600 dark:text-blue-400 font-semibold' : 'text-muted'}">${r >= 0 ? '+' : ''}${r.toFixed(2)}R</div></td>
+                    <td class="py-2 px-2 text-right num"><div class="flex items-center justify-end gap-1">${p.beArmed ? '<span class="text-[9px] px-1 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30 font-bold">BE</span>' : ''}<span>$${p.currentStop.toFixed(2)}</span></div><div class="text-[10px] text-muted">${hPct === 0 ? '0.00% heat' : `${hPct.toFixed(2)}% ($${hUsd.toFixed(0)})`}</div></td>
+                    <td class="py-2 px-3 text-right whitespace-nowrap"><div class="inline-flex gap-1">${!p.beArmed ? `<button type="button" onclick="moveBE('${p.id}')" class="px-2 py-1 rounded bg-subtle hover:bg-emerald-50 dark:hover:bg-emerald-500/15 border border-hairline text-[11px] font-medium cursor-pointer">BE</button>` : ''}<button type="button" onclick="closePos('${p.id}')" class="px-2 py-1 rounded bg-subtle hover:bg-rose-50 dark:hover:bg-rose-500/15 border border-hairline text-[11px] font-medium text-muted hover:text-rose-700 cursor-pointer">Close</button></div></td>
+                  </tr>
+                `;
+              }).join('') || '<tr><td colspan="5" class="py-6 text-center text-muted">No open swing positions.</td></tr>'}
+            </tbody>
+          </table>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-subtle border-b border-hairline text-[11px] text-muted uppercase tracking-wide">
+              <tr><th class="py-2 px-3">Date / Ticker</th><th class="py-2 px-2 text-right">Notional</th><th class="py-2 px-2 text-right">Comm / Plat</th><th class="py-2 px-2 text-right">Settle</th><th class="py-2 px-3 text-right">Total / Drag</th></tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              ${state.feeLedger.map(e => {
+                const f = calcFutuFee(e.shares, e.price);
+                return `
+                  <tr class="hover:bg-subtle">
+                    <td class="py-2 px-3 whitespace-nowrap"><span class="num text-[10px] px-1.5 py-0.5 rounded font-bold mr-1 ${e.side === 'BUY' ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300' : 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'}">${e.side}</span><span class="num font-bold text-ink">${e.ticker}</span> <span class="num text-[10px] text-muted">${e.shares}sh</span><div class="num text-[10px] text-muted">${e.date}</div></td>
+                    <td class="py-2 px-2 text-right num">$${f.notional.toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
+                    <td class="py-2 px-2 text-right num text-muted">$${f.commission.toFixed(2)} / $${f.platform.toFixed(2)}</td>
+                    <td class="py-2 px-2 text-right num text-muted">$${f.settlement.toFixed(2)}</td>
+                    <td class="py-2 px-3 text-right num"><div class="font-semibold text-amber-700 dark:text-amber-300">$${f.total.toFixed(2)}</div><div class="text-[10px] text-emerald-700 dark:text-emerald-400">${(f.dragPct*100).toFixed(3)}%</div></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+      drawAreaChart('paper-eq-chart', state.paperEq, '#2563eb', false);
+    }
+
+    function drawAreaChart(id, values, color, isNeg, compareValues = null) {
+      const canvas = document.getElementById(id);
+      if (!canvas || canvas.offsetParent === null) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const dark = state.dark;
+      ctx.fillStyle = dark ? '#131820' : '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 8, r: 52, t: 10, b: 12 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const all = compareValues ? [...values, ...compareValues] : values;
+      let mn = Math.min(...all), mx = Math.max(...all);
+      if (isNeg) mx = 0;
+      const rng = Math.max(0.01, mx - mn);
+      const yOf = v => pad.t + (1 - (v - mn) / rng) * ph;
+      const xOf = i => pad.l + (i / Math.max(1, values.length - 1)) * pw;
+
+      ctx.strokeStyle = dark ? '#1e2633' : '#f1f5f9'; ctx.lineWidth = 1;
+      ctx.font = '9px "JetBrains Mono", monospace'; ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
+      for (let g = 0; g <= 3; g++) {
+        const y = pad.t + (ph / 3) * g;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        const v = mx - (rng / 3) * g;
+        ctx.fillText(isNeg ? `${v.toFixed(1)}%` : `$${(v/1000).toFixed(1)}k`, w - pad.r + 5, y + 3);
+      }
+
+      if (compareValues) {
+        ctx.save(); ctx.strokeStyle = dark ? '#64748b' : '#94a3b8'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        compareValues.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
+        ctx.stroke(); ctx.restore();
+      }
+
+      const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
+      if (isNeg) {
+        grad.addColorStop(0, 'rgba(225,29,72,0.03)');
+        grad.addColorStop(1, dark ? 'rgba(225,29,72,0.32)' : 'rgba(225,29,72,0.18)');
+      } else {
+        grad.addColorStop(0, dark ? 'rgba(37,99,235,0.30)' : 'rgba(37,99,235,0.16)');
+        grad.addColorStop(1, 'rgba(37,99,235,0.01)');
+      }
+
+      ctx.beginPath();
+      values.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
+      ctx.lineTo(xOf(values.length - 1), isNeg ? pad.t : pad.t + ph);
+      ctx.lineTo(xOf(0), isNeg ? pad.t : pad.t + ph);
+      ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+
+      ctx.beginPath();
+      values.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    function renderBacktest() {
+      const kpis = [
+        { l: '2Y Net CAGR', v: '+16.8%', s: 'vs SPY +12.4%', c: 'text-emerald-700 dark:text-emerald-400' },
+        { l: 'Sharpe Ratio', v: '1.94', s: 'Risk-adjusted', c: 'text-blue-700 dark:text-blue-400' },
+        { l: 'Max Drawdown', v: '-3.8%', s: 'vs SPY -11.2%', c: 'text-emerald-700 dark:text-emerald-400' },
+        { l: 'Win Rate / Exp.', v: '54.8%', s: '+0.62R / trade', c: 'text-ink' },
+        { l: 'Profit Factor', v: '2.31', s: '73 trades (2Y)', c: 'text-ink' },
+        { l: '2Y Futu Fee Drag', v: '$312.40', s: '0.06% avg/leg', c: 'text-amber-700 dark:text-amber-300' },
+      ];
+      document.getElementById('bt-kpis').innerHTML = kpis.map(m => `
+        <div class="px-3.5 py-2.5"><div class="text-[11px] text-muted font-medium">${m.l}</div><div class="num text-base font-bold mt-0.5 ${m.c}">${m.v}</div><div class="num text-[10px] text-muted">${m.s}</div></div>
+      `).join('');
+
+      const regimes = [
+        { r: 'RISK_ON', lbl: 'SPY > 200 SMA & VIX < 20', mult: '1.0x (0.65%)', tr: 58, wr: '56.9%', pnl: '+$31,420', note: 'Primary alpha capture window; +1.2R breakeven locks gains', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30' },
+        { r: 'CAUTION', lbl: 'SPY > 200 SMA & VIX 20–24', mult: '0.5x (0.325%)', tr: 15, wr: '46.7%', pnl: '+$4,890', note: 'Half-sized entries buffer choppy swings without missing rebounds', cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30' },
+        { r: 'HALTED', lbl: 'SPY <= 200 SMA or VIX >= 24', mult: '0.0x (Cash)', tr: 0, wr: 'N/A', pnl: '$0 (Cash)', note: '68 days sidelined; avoided -9.4% SPY drawdown cluster', cls: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30' },
+      ];
+      document.getElementById('regime-cards').innerHTML = regimes.map(g => `
+        <div class="p-3 rounded-lg bg-subtle border border-hairline space-y-1.5">
+          <div class="flex items-center justify-between"><span class="num text-[11px] px-1.5 py-0.5 rounded border font-bold ${g.cls}">${g.r}</span><span class="num text-xs font-bold text-ink">${g.pnl}</span></div>
+          <div class="flex items-center justify-between text-[11px] text-muted num"><span>${g.lbl}</span><span>Risk ${g.mult}</span></div>
+          <div class="flex items-center justify-between text-[11px] num pt-1 border-t border-hairline/70"><span class="text-muted">Trades: <strong class="text-ink">${g.tr}</strong></span><span class="text-muted">Win Rate: <strong class="text-emerald-700 dark:text-emerald-400">${g.wr}</strong></span></div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${g.note}</p>
+        </div>
+      `).join('');
+
+      drawAreaChart('bt-eq-chart', btSeries.map(p => p.s), '#2563eb', false, btSeries.map(p => p.b));
+      drawAreaChart('bt-dd-chart', btSeries.map(p => p.dd), '#e11d48', true);
+    }
+
+    function renderAll() {
+      const stats = computeStats();
+      renderNav(stats);
+      renderKpis(stats);
+      renderChartMeta();
+      renderConfluence();
+      renderGatekeeper();
+      renderScreener();
+      renderPortfolio(stats);
+      renderBacktest();
+      requestAnimationFrame(() => {
+        drawMainChart();
+        drawAreaChart('paper-eq-chart', state.paperEq, '#2563eb', false);
+        drawAreaChart('bt-eq-chart', btSeries.map(p => p.s), '#2563eb', false, btSeries.map(p => p.b));
+        drawAreaChart('bt-dd-chart', btSeries.map(p => p.dd), '#e11d48', true);
+      });
+    }
+
+    // --- Interactive Actions ---
+    window.setView = v => { state.view = v; renderAll(); };
+    window.selectTicker = t => { if (STOCKS[t]) { state.ticker = t; state.hoverIdx = -1; renderAll(); } };
+    window.setFilter = f => { state.filter = f; renderScreener(); };
+
+    window.paperExec = id => {
+      const q = state.queue.find(x => x.id === id);
+      if (!q || q.status !== 'READY') return;
+      const st = STOCKS[q.ticker];
+      const stats = computeStats();
+      if (state.positions.length >= 4) return toast('warn', 'Circuit breaker: Max 4 concurrent swing positions reached.');
+      if (stats.heatPct + st.riskPct > 2.60) return toast('warn', `Circuit breaker: Adding ${st.ticker} exceeds 2.60% portfolio heat cap.`);
+      const fee = calcFutuFee(st.shares, st.entry);
+      if (st.notionalUsd + fee.total > state.cash) return toast('warn', 'Insufficient paper cash balance.');
+      state.cash = +(state.cash - st.notionalUsd - fee.total).toFixed(2);
+      state.positions.unshift({ id: 'POS-' + Date.now(), ticker: st.ticker, shares: st.shares, entryPrice: st.entry, lastPrice: st.entry, initialStop: st.stopLoss, currentStop: st.stopLoss, takeProfit: st.takeProfit, beArmed: false });
+      state.feeLedger.unshift({ id: 'F-' + Date.now(), date: '2026-12-26', ticker: st.ticker, side: 'BUY', shares: st.shares, price: st.entry });
+      q.status = 'EXECUTED';
+      state.paperEq.push(+(stats.equity - fee.total).toFixed(2));
+      toast('ok', `Paper BUY ${st.shares} ${st.ticker} @ $${st.entry.toFixed(2)} (${state.futuOnline ? 'Futu SIMULATE' : 'Local Paper'}) · Fee $${fee.total.toFixed(2)}`);
+      renderAll();
+    };
+
+    window.rejectQ = id => {
+      const q = state.queue.find(x => x.id === id);
+      if (q) { q.status = 'REJECTED'; toast('warn', `Rejected ${q.ticker} from AI Gatekeeper Queue.`); renderAll(); }
+    };
+
+    window.moveBE = id => {
+      const p = state.positions.find(x => x.id === id);
+      if (p && !p.beArmed) {
+        p.currentStop = p.entryPrice; p.beArmed = true;
+        toast('ok', `${p.ticker} stop moved to breakeven ($${p.entryPrice.toFixed(2)}) · Downside heat reduced to 0.00%.`);
+        renderAll();
+      }
+    };
+
+    window.closePos = id => {
+      const idx = state.positions.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const p = state.positions[idx];
+      const fee = calcFutuFee(p.shares, p.lastPrice);
+      const realized = (p.lastPrice - p.entryPrice) * p.shares - fee.total;
+      state.cash = +(state.cash + p.shares * p.lastPrice - fee.total).toFixed(2);
+      state.positions.splice(idx, 1);
+      state.feeLedger.unshift({ id: 'F-' + Date.now(), date: '2026-12-26', ticker: p.ticker, side: 'SELL', shares: p.shares, price: p.lastPrice });
+      state.paperEq.push(+(computeStats().equity).toFixed(2));
+      toast('ok', `Closed ${p.shares} ${p.ticker} @ $${p.lastPrice.toFixed(2)} · Net P&L ${realized >= 0 ? '+' : ''}$${realized.toFixed(2)} (Fee $${fee.total.toFixed(2)})`);
+      renderAll();
+    };
+
+    // Event bindings
+    document.getElementById('btn-futu').addEventListener('click', () => {
+      state.futuOnline = !state.futuOnline;
+      document.getElementById('futu-dot').className = `w-2 h-2 rounded-full ${state.futuOnline ? 'bg-emerald-500' : 'bg-amber-500'}`;
+      const lbl = document.getElementById('futu-label');
+      lbl.textContent = state.futuOnline ? 'SIMULATE :11111' : 'OFFLINE FALLBACK';
+      lbl.className = `num font-semibold ${state.futuOnline ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}`;
+      toast(state.futuOnline ? 'ok' : 'warn', state.futuOnline ? 'FutuOpenD SIMULATE (:11111) connected · Cross-feed verification active.' : 'FutuOpenD toggled to OFFLINE FALLBACK · Primary market bars active.');
+      renderConfluence();
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      state.dark = !state.dark;
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('theme-label').textContent = state.dark ? 'Porcelain Light' : 'Night Desk';
+      renderAll();
+    });
+
+    document.getElementById('tab-pos').addEventListener('click', () => { state.portTab = 'positions'; renderPortfolio(computeStats()); });
+    document.getElementById('tab-fees').addEventListener('click', () => { state.portTab = 'fees'; renderPortfolio(computeStats()); });
+    document.getElementById('screener-search').addEventListener('input', e => { state.search = e.target.value; renderScreener(); });
+    ['chk-ema20', 'chk-sma50', 'chk-sma200', 'chk-levels'].forEach(id => document.getElementById(id).addEventListener('change', drawMainChart));
+
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const k = th.getAttribute('data-sort');
+        if (state.sortKey === k) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        else { state.sortKey = k; state.sortDir = k === 'ticker' ? 'asc' : 'desc'; }
+        renderScreener();
+      });
+    });
+
+    const mainCanvas = document.getElementById('main-chart');
+    mainCanvas.addEventListener('mousemove', e => {
+      const rect = mainCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const plotW = rect.width - 78;
+      const bars = STOCKS[state.ticker].bars;
+      const idx = Math.floor(((x - 12) / plotW) * bars.length);
+      state.hoverIdx = (idx >= 0 && idx < bars.length) ? idx : -1;
+      drawMainChart();
+    });
+    mainCanvas.addEventListener('mouseleave', () => { state.hoverIdx = -1; drawMainChart(); });
+
+    window.addEventListener('resize', () => {
+      drawMainChart();
+      drawAreaChart('paper-eq-chart', state.paperEq, '#2563eb', false);
+      drawAreaChart('bt-eq-chart', btSeries.map(p => p.s), '#2563eb', false, btSeries.map(p => p.b));
+      drawAreaChart('bt-dd-chart', btSeries.map(p => p.dd), '#e11d48', true);
+    });
+
+    updateClocks();
+    setInterval(updateClocks, 1000);
+    renderAll();
+  </script>
+
+<script>
+(function() {
+  const badge = document.createElement('a');
+  badge.href = 'http://127.0.0.1:8000';
+  badge.target = '_blank';
+  badge.rel = 'noopener';
+  badge.className = 'fixed bottom-3 right-3 z-50 px-3 py-1.5 rounded-full text-[11px] font-semibold border shadow-sm transition-colors bg-surface/95 border-hairline text-muted hover:text-ink';
+  badge.textContent = 'CLOUD PWA · 0 TOKENS';
+  document.body.appendChild(badge);
+  fetch('http://127.0.0.1:8000/api/health', { mode: 'cors' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && d.status === 'ok') {
+        badge.textContent = '● LOCAL ENGINE LIVE — Open Web App (127.0.0.1:8000) ↗';
+        badge.className = 'fixed bottom-3 right-3 z-50 px-3 py-1.5 rounded-full text-[11px] font-semibold border shadow-sm transition-colors bg-emerald-600 border-emerald-700 text-white hover:bg-emerald-700';
+      }
+    })
+    .catch(() => {});
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
