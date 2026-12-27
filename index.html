@@ -1165,192 +1165,80 @@
 
 <script>
 (function() {
-  const PERF_DAILY = [
-    { d:'2026-12-25', real:0, unreal:1231, net:0, pct:0.00, r:0.00, spy:0.00, fee:0.00, t:0, w:0, l:0, reg:'RISK_ON', dd:-0.38 },
-    { d:'2026-12-24', real:558, unreal:1231, net:550, pct:0.53, r:0.83, spy:0.21, fee:4.19, t:1, w:1, l:0, reg:'RISK_ON', dd:-0.38 },
-    { d:'2026-12-23', real:-234, unreal:1239, net:-240, pct:-0.23, r:-0.36, spy:-0.31, fee:4.04, t:1, w:0, l:1, reg:'RISK_ON', dd:-0.38 },
-    { d:'2026-12-22', real:830, unreal:1245, net:820, pct:0.79, r:1.24, spy:0.42, fee:4.56, t:1, w:1, l:0, reg:'RISK_ON', dd:-0.15 },
-    { d:'2026-12-21', real:0, unreal:1255, net:330, pct:0.32, r:0.50, spy:0.19, fee:2.15, t:0, w:0, l:0, reg:'RISK_ON', dd:-0.15 },
-    { d:'2026-12-18', real:0, unreal:925, net:270, pct:0.26, r:0.41, spy:0.16, fee:0.00, t:0, w:0, l:0, reg:'RISK_ON', dd:-0.42 },
-    { d:'2026-12-17', real:588, unreal:655, net:580, pct:0.57, r:0.89, spy:0.25, fee:4.22, t:1, w:1, l:0, reg:'RISK_ON', dd:-0.42 },
-    { d:'2026-12-16', real:-298, unreal:663, net:-305, pct:-0.30, r:-0.47, spy:-0.52, fee:4.08, t:1, w:0, l:1, reg:'RISK_ON', dd:-0.42 },
-    { d:'2026-12-15', real:684, unreal:670, net:675, pct:0.66, r:1.04, spy:0.28, fee:4.44, t:1, w:1, l:0, reg:'RISK_ON', dd:-0.12 },
-    { d:'2026-12-14', real:0, unreal:679, net:280, pct:0.27, r:0.43, spy:0.20, fee:2.11, t:0, w:0, l:0, reg:'RISK_ON', dd:-0.12 },
-    { d:'2026-12-11', real:628, unreal:399, net:620, pct:0.61, r:0.96, spy:0.34, fee:4.30, t:1, w:1, l:0, reg:'RISK_ON', dd:-0.69 },
-    { d:'2026-12-10', real:0, unreal:407, net:215, pct:0.21, r:0.33, spy:0.09, fee:0.00, t:0, w:0, l:0, reg:'RISK_ON', dd:-0.69 },
-    { d:'2026-12-09', real:392, unreal:192, net:385, pct:0.38, r:0.60, spy:0.18, fee:4.15, t:1, w:1, l:0, reg:'CAUTION', dd:-0.69 },
-    { d:'2026-12-08', real:-264, unreal:199, net:-270, pct:-0.27, r:-0.41, spy:-0.62, fee:4.12, t:1, w:0, l:1, reg:'CAUTION', dd:-0.69 },
-    { d:'2026-12-07', real:0, unreal:205, net:-170, pct:-0.17, r:-0.26, spy:-0.58, fee:2.08, t:0, w:0, l:0, reg:'CAUTION', dd:-0.42 },
-    { d:'2026-12-04', real:0, unreal:375, net:190, pct:0.19, r:0.29, spy:0.12, fee:0.00, t:0, w:0, l:0, reg:'RISK_ON', dd:-0.32 },
-    { d:'2026-12-03', real:578, unreal:185, net:570, pct:0.57, r:0.89, spy:0.31, fee:4.26, t:1, w:1, l:0, reg:'RISK_ON', dd:-0.32 },
-    { d:'2026-12-02', real:-220, unreal:193, net:-225, pct:-0.22, r:-0.35, spy:-0.45, fee:4.02, t:1, w:0, l:1, reg:'RISK_ON', dd:-0.32 },
-    { d:'2026-12-01', real:442, unreal:198, net:435, pct:0.43, r:0.68, spy:0.22, fee:4.18, t:1, w:1, l:0, reg:'RISK_ON', dd:-0.10 },
-    { d:'2026-11-30', real:0, unreal:210, net:210, pct:0.21, r:0.32, spy:0.14, fee:2.04, t:0, w:0, l:0, reg:'RISK_ON', dd:-0.10 },
-  ];
-  const PERF_WEEKLY = [
-    { wk:'2026-W52', rng:'12-21 → 12-25', w:2, l:1, net:1460, pct:1.41, r:2.21, alpha:0.90, fee:14.94, dd:-0.38, reg:'RISK_ON' },
-    { wk:'2026-W51', rng:'12-14 → 12-18', w:2, l:1, net:1500, pct:1.46, r:2.30, alpha:1.09, fee:14.85, dd:-0.42, reg:'RISK_ON' },
-    { wk:'2026-W50', rng:'12-07 → 12-11', w:2, l:1, net:780, pct:0.76, r:1.22, alpha:1.35, fee:14.65, dd:-0.69, reg:'CAUTION' },
-    { wk:'2026-W49', rng:'11-30 → 12-04', w:2, l:1, net:1180, pct:1.18, r:1.83, alpha:0.84, fee:14.50, dd:-0.32, reg:'RISK_ON' },
-  ];
+  const el = document.getElementById('sec-perf');
+  if (!el) return;
+  let perfData = {
+    source: 'day0_live',
+    kpis: { net_pnl_usd:0, realized_pnl_usd:0, net_pct:0, spy_pct:0, alpha_pct:0, total_r:0, futu_fees_usd:0, fee_drag_pct_of_gross:0, wins:0, losses:0, win_rate_pct:0, expectancy_r:0, profit_factor:0, current_week_dd_pct:0, weekly_dd_headroom_pct:2.5, rule_compliance_pct:100 },
+    daily: [], weekly: [], calendar: []
+  };
   let perfTab = 'daily';
-  let selDay = null;
-  let previewSample = false;
   const fUsd = (v) => `${v>0?'+':v<0?'-':''}$${Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
   const fPct = (v) => `${v>0?'+':''}${v.toFixed(2)}%`;
   const fR = (v) => `${v>0?'+':''}${v.toFixed(2)}R`;
-  const tone = (v) => v>0.001 ? 'bg-emerald-50/75 border-emerald-200/90 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-300'
-    : v<-0.001 ? 'bg-rose-50/75 border-rose-200/90 text-rose-800 dark:bg-rose-500/10 dark:border-rose-500/30 dark:text-rose-300'
-    : 'bg-subtle border-hairline text-muted';
-  const regBadge = (r) => r==='RISK_ON' ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
-    : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30';
-
   window.__setPerfTab = (t) => { perfTab = t; renderPerf(); };
-  window.__togglePerfSample = () => { previewSample = !previewSample; renderPerf(); };
-  window.__selPerfDay = (d) => { selDay = (selDay === d ? null : d); renderPerf(); };
   window.__exportPerfCsv = () => {
+    if (!perfData.daily.length) return;
     const hdr = 'Date,Realized_USD,Unrealized_USD,Net_USD,Net_Pct,R_Multiple,SPY_Pct,Alpha_Pct,Futu_Fees_USD,Regime';
-    const rows = PERF_DAILY.map(x => [x.d,x.real,x.unreal,x.net,x.pct,x.r,x.spy,(x.pct-x.spy).toFixed(2),x.fee,x.reg].join(','));
+    const rows = perfData.daily.map(x => [x.trade_date,x.realized_pnl_usd,x.unrealized_pnl_usd,x.net_pnl_usd,x.net_pct,x.r_multiple,x.spy_pct,x.alpha_pct,x.futu_fees_usd,x.regime].join(','));
     const blob = new Blob([[hdr,...rows].join('\n')],{type:'text/csv;charset=utf-8;'});
     const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=u; a.download='apex_swing_performance.csv'; a.click(); URL.revokeObjectURL(u);
   };
-
   function renderPerf() {
-    const el = document.getElementById('sec-perf');
-    if (!el) return;
-    const latest5 = PERF_DAILY.slice(0,5).reverse();
-    const wk0 = PERF_WEEKLY[0];
-
-    let body = '';
-    if (perfTab === 'daily') {
-      const tiles = latest5.map(x => `
-        <button onclick="window.__selPerfDay('${x.d}')" class="text-left rounded-lg border px-2.5 py-2 transition-all ${tone(x.pct)} ${selDay===x.d?'ring-2 ring-blue-500':''}">
-          <div class="flex items-center justify-between text-[10px] font-semibold opacity-80"><span>${x.d.slice(5)}</span><span class="num">${x.t>0?x.t+'T':'MTM'}</span></div>
-          <div class="num text-sm font-bold mt-0.5">${fPct(x.pct)}</div>
-          <div class="num text-[10px] opacity-85 flex justify-between mt-0.5"><span>${fR(x.r)}</span><span>Fee $${x.fee.toFixed(2)}</span></div>
-        </button>`).join('');
-      const rows = PERF_DAILY.slice(0,10).map(x => {
-        const a = x.pct - x.spy;
-        return `<tr onclick="window.__selPerfDay('${x.d}')" class="cursor-pointer hover:bg-subtle/80 ${selDay===x.d?'bg-blue-50/50 dark:bg-blue-500/10':''}">
-          <td class="num py-1.5 pr-2 font-semibold text-ink">${x.d}</td>
-          <td class="num py-1.5 px-2 text-right text-muted">${x.real===0?'—':fUsd(x.real)}</td>
-          <td class="num py-1.5 px-2 text-right text-muted">${fUsd(x.unreal)}</td>
-          <td class="num py-1.5 px-2 text-right font-semibold ${x.net>=0?'text-emerald-600 dark:text-emerald-400':'text-rose-600 dark:text-rose-400'}">${fUsd(x.net)}</td>
-          <td class="num py-1.5 px-2 text-right font-semibold ${x.pct>=0?'text-emerald-600 dark:text-emerald-400':'text-rose-600 dark:text-rose-400'}">${fPct(x.pct)}</td>
-          <td class="num py-1.5 px-2 text-right font-semibold text-ink">${fR(x.r)}</td>
-          <td class="num py-1.5 px-2 text-right font-semibold ${a>=0?'text-blue-600 dark:text-blue-400':'text-rose-600 dark:text-rose-400'}">${fPct(a)}</td>
-          <td class="num py-1.5 px-2 text-right text-amber-600 dark:text-amber-400">$${x.fee.toFixed(2)}</td>
-          <td class="py-1.5 pl-2 text-center"><span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded border ${regBadge(x.reg)}">${x.reg}</span></td>
-        </tr>`;
-      }).join('');
-      body = `
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">${tiles}
-          <div class="rounded-lg border-2 border-blue-500/30 bg-blue-50/60 dark:bg-blue-500/10 px-2.5 py-2">
-            <div class="flex justify-between text-[10px] font-bold text-blue-700 dark:text-blue-300"><span>WEEK TOTAL</span><span class="num">${wk0.wk}</span></div>
-            <div class="num text-sm font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">${fPct(wk0.pct)}</div>
-            <div class="num text-[10px] text-muted flex justify-between mt-0.5"><span>${fR(wk0.r)}</span><span>α ${fPct(wk0.alpha)}</span></div>
-          </div>
-        </div>
-        <div class="overflow-x-auto"><table class="w-full text-xs">
-          <thead><tr class="border-b border-hairline text-[10px] uppercase tracking-wider text-muted">
-            <th class="text-left py-2 pr-2">Date</th><th class="text-right py-2 px-2">Realized</th><th class="text-right py-2 px-2">Unrealized</th>
-            <th class="text-right py-2 px-2">Net P&amp;L</th><th class="text-right py-2 px-2">Net %</th><th class="text-right py-2 px-2">R</th>
-            <th class="text-right py-2 px-2">vs SPY</th><th class="text-right py-2 px-2">Futu Fees</th><th class="text-center py-2 pl-2">Regime</th>
-          </tr></thead>
-          <tbody class="divide-y divide-hairline">${rows}</tbody>
-        </table></div>`;
-    } else if (perfTab === 'weekly') {
-      const strip = [...PERF_WEEKLY].reverse().map(w => `
-        <div class="rounded-lg border px-3 py-2 ${tone(w.pct)}">
-          <div class="flex justify-between text-[10px] font-semibold opacity-80"><span class="num">${w.wk}</span><span class="num">${w.w}W/${w.l}L</span></div>
-          <div class="num text-base font-bold mt-0.5">${fPct(w.pct)}</div>
-          <div class="num text-[10px] opacity-90 flex justify-between mt-0.5"><span>${fR(w.r)}</span><span>α ${fPct(w.alpha)}</span></div>
-        </div>`).join('');
-      const rows = PERF_WEEKLY.map(w => `<tr class="hover:bg-subtle/80">
-        <td class="num py-2 pr-2 font-bold text-ink">${w.wk}</td>
-        <td class="num py-2 px-2 text-muted">${w.rng}</td>
-        <td class="num py-2 px-2 text-center font-semibold text-ink">${w.w}W / ${w.l}L</td>
-        <td class="num py-2 px-2 text-right font-semibold text-emerald-600 dark:text-emerald-400">${fUsd(w.net)}</td>
-        <td class="num py-2 px-2 text-right font-semibold text-emerald-600 dark:text-emerald-400">${fPct(w.pct)}</td>
-        <td class="num py-2 px-2 text-right font-semibold text-ink">${fR(w.r)}</td>
-        <td class="num py-2 px-2 text-right font-semibold text-blue-600 dark:text-blue-400">${fPct(w.alpha)}</td>
-        <td class="num py-2 px-2 text-right text-amber-600 dark:text-amber-400">$${w.fee.toFixed(2)}</td>
-        <td class="num py-2 px-2 text-right text-muted">${w.dd.toFixed(2)}%</td>
-        <td class="py-2 pl-2 text-center"><span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded border ${regBadge(w.reg)}">${w.reg}</span></td>
-      </tr>`).join('');
-      body = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${strip}</div>
-        <div class="overflow-x-auto"><table class="w-full text-xs">
-          <thead><tr class="border-b border-hairline text-[10px] uppercase tracking-wider text-muted">
-            <th class="text-left py-2 pr-2">Week</th><th class="text-left py-2 px-2">Range</th><th class="text-center py-2 px-2">W/L</th>
-            <th class="text-right py-2 px-2">Net P&amp;L</th><th class="text-right py-2 px-2">Net %</th><th class="text-right py-2 px-2">Total R</th>
-            <th class="text-right py-2 px-2">Alpha vs SPY</th><th class="text-right py-2 px-2">Futu Fees</th><th class="text-right py-2 px-2">Peak DD</th><th class="text-center py-2 pl-2">Regime</th>
-          </tr></thead><tbody class="divide-y divide-hairline">${rows}</tbody>
-        </table></div>`;
-    } else {
-      const chrono = [...PERF_DAILY].reverse();
-      const chunks = [];
-      for (let i=0;i<chrono.length;i+=5) chunks.push(chrono.slice(i,i+5));
-      const grid = chunks.map((wk, idx) => {
-        const wNet = wk.reduce((a,b)=>a+b.net,0), wPct = wk.reduce((a,b)=>a+b.pct,0), wR = wk.reduce((a,b)=>a+b.r,0);
-        const cells = wk.map(c => `
-          <button onclick="window.__selPerfDay('${c.d}')" class="text-left rounded-lg border p-2 transition-all ${tone(c.pct)} ${selDay===c.d?'ring-2 ring-blue-500':''}">
-            <div class="flex justify-between text-[10px] opacity-75"><span class="num font-semibold">${c.d.slice(5)}</span><span class="num">${c.t>0?c.t+'T':'·'}</span></div>
-            <div class="num text-xs font-bold mt-1">${fPct(c.pct)}</div>
-            <div class="num text-[10px] opacity-85">${fR(c.r)}</div>
-          </button>`).join('');
-        return `<div class="grid grid-cols-6 gap-2">${cells}
-          <div class="rounded-lg border-2 border-blue-500/25 bg-blue-50/50 dark:bg-blue-500/10 p-2">
-            <div class="text-[10px] font-bold text-blue-700 dark:text-blue-300">Wk ${wk[0].d.slice(5)}</div>
-            <div class="num text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-1">${fPct(wPct)}</div>
-            <div class="num text-[10px] text-muted">${fUsd(wNet)} · ${fR(wR)}</div>
-          </div></div>`;
-      }).join('');
-      const selObj = selDay ? PERF_DAILY.find(x=>x.d===selDay) : null;
-      const detail = selObj ? `<div class="rounded-lg border border-blue-500/30 bg-blue-50/40 dark:bg-blue-500/10 px-3 py-2 flex flex-wrap justify-between gap-2 text-xs">
-        <span class="num font-bold text-ink">${selObj.d} (${selObj.reg})</span>
-        <span class="num text-[11px]">Realized <b>${fUsd(selObj.real)}</b> · Unrealized <b>${fUsd(selObj.unreal)}</b> · Net <b>${fUsd(selObj.net)} (${fR(selObj.r)})</b> · vs SPY <b>${fPct(selObj.pct-selObj.spy)}</b> · Fee <b>$${selObj.fee.toFixed(2)}</b></span>
-      </div>` : '';
-      body = `<div class="grid grid-cols-6 gap-2 text-[10px] font-bold uppercase tracking-wider text-muted px-1">
-        <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="text-blue-600 dark:text-blue-400">Week Total</div>
-      </div><div class="space-y-2">${grid}</div>${detail}`;
-    }
-
-    const day0Card = `<div class="rounded-lg border border-dashed border-hairline bg-subtle/50 px-4 py-6 text-center space-y-2">
+    const k = perfData.kpis;
+    const hasLive = perfData.daily.length > 0;
+    const emptyCard = `<div class="rounded-lg border border-dashed border-hairline bg-subtle/50 px-4 py-5 text-center space-y-1.5">
       <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Paper Simulation · Day 0 (Clean Slate)</div>
-      <p class="text-xs text-muted max-w-xl mx-auto">No closed sessions logged yet. Your first daily &amp; weekly attribution snapshot will record automatically after <span class="num font-semibold text-ink">Session 1 (Mon 2026-12-28 · 03:45 HKT close)</span> or when you close a paper trade in Futu <span class="num">SIMULATE</span>.</p>
-      <div class="pt-1"><button onclick="window.__togglePerfSample()" class="text-xs font-semibold px-3 py-1.5 rounded-md border border-hairline bg-surface hover:bg-subtle text-ink">Preview 4-Week Sample Layout</button></div>
+      <p class="text-xs text-muted max-w-2xl mx-auto">No closed sessions yet. Daily &amp; weekly attribution logs automatically after <span class="num font-semibold text-ink">Session 1 (Mon 2026-12-28 · 03:45 HKT close)</span> or whenever a Futu <span class="num">SIMULATE</span> position closes. Low-risk <span class="num font-semibold text-emerald-700 dark:text-emerald-400">RISK_ON</span> setups auto-execute without manual permission.</p>
     </div>`;
-    const kpisHtml = previewSample ? `
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Net P&amp;L (After Fees)</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">+$4,920.00 <span class="text-[11px]">(+4.81%)</span></div><div class="num text-[10px] text-muted mt-0.5">Realized +$3,684.00</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Alpha vs SPY</div><div class="num text-sm font-bold text-blue-600 dark:text-blue-400 mt-0.5">+4.18%</div><div class="num text-[10px] text-muted mt-0.5">SPY +0.63% · +7.56R</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Expectancy / Win Rate</div><div class="num text-sm font-bold text-ink mt-0.5">+0.63R <span class="text-[11px] text-muted">· 66.7%</span></div><div class="num text-[10px] text-muted mt-0.5">8W / 4L · PF 5.07</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Futu HK Fee Drag</div><div class="num text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5">$58.94</div><div class="num text-[10px] text-muted mt-0.5">0.95% of gross wins</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Weekly DD Headroom</div><div class="num text-sm font-bold text-ink mt-0.5">2.12% left</div><div class="num text-[10px] text-muted mt-0.5">Peak -0.38% / -2.50% halt</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Rule Compliance</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">100.0%</div><div class="num text-[10px] text-muted mt-0.5">0 guardrail overrides</div></div>` : `
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Net P&amp;L (After Fees)</div><div class="num text-sm font-bold text-ink mt-0.5">$0.00 <span class="text-[11px] text-muted">(0.00%)</span></div><div class="num text-[10px] text-muted mt-0.5">Realized $0.00</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Alpha vs SPY</div><div class="num text-sm font-bold text-ink mt-0.5">0.00%</div><div class="num text-[10px] text-muted mt-0.5">SPY 0.00% · 0.00R</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Expectancy / Win Rate</div><div class="num text-sm font-bold text-ink mt-0.5">0.00R <span class="text-[11px] text-muted">· 0.0%</span></div><div class="num text-[10px] text-muted mt-0.5">0W / 0L · PF 0.00</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Futu HK Fee Drag</div><div class="num text-sm font-bold text-ink mt-0.5">$0.00</div><div class="num text-[10px] text-muted mt-0.5">0.00% of gross wins</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Weekly DD Headroom</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">2.50% left</div><div class="num text-[10px] text-muted mt-0.5">Peak 0.00% / -2.50% halt</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Rule Compliance</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">100.0%</div><div class="num text-[10px] text-muted mt-0.5">0 guardrail overrides</div></div>`;
+    let body = emptyCard;
+    if (hasLive) {
+      const rows = perfData.daily.slice(0,10).map(x => `<tr class="hover:bg-subtle/80">
+        <td class="num py-1.5 pr-2 font-semibold text-ink">${x.trade_date}</td>
+        <td class="num py-1.5 px-2 text-right text-muted">${fUsd(x.realized_pnl_usd)}</td>
+        <td class="num py-1.5 px-2 text-right text-muted">${fUsd(x.unrealized_pnl_usd)}</td>
+        <td class="num py-1.5 px-2 text-right font-semibold ${x.net_pnl_usd>=0?'text-emerald-600':'text-rose-600'}">${fUsd(x.net_pnl_usd)}</td>
+        <td class="num py-1.5 px-2 text-right font-semibold">${fPct(x.net_pct)}</td>
+        <td class="num py-1.5 px-2 text-right font-semibold">${fR(x.r_multiple)}</td>
+        <td class="num py-1.5 px-2 text-right text-blue-600">${fPct(x.alpha_pct)}</td>
+        <td class="num py-1.5 px-2 text-right text-amber-600">$${x.futu_fees_usd.toFixed(2)}</td>
+        <td class="py-1.5 pl-2 text-center"><span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border border-hairline">${x.regime}</span></td>
+      </tr>`).join('');
+      body = `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="border-b border-hairline text-[10px] uppercase text-muted">
+        <th class="text-left py-2 pr-2">Date</th><th class="text-right py-2 px-2">Realized</th><th class="text-right py-2 px-2">Unrealized</th>
+        <th class="text-right py-2 px-2">Net P&amp;L</th><th class="text-right py-2 px-2">Net %</th><th class="text-right py-2 px-2">R</th>
+        <th class="text-right py-2 px-2">vs SPY</th><th class="text-right py-2 px-2">Futu Fees</th><th class="text-center py-2 pl-2">Regime</th>
+      </tr></thead><tbody class="divide-y divide-hairline">${rows}</tbody></table></div>`;
+    }
     el.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-hairline">
-        <div class="flex items-center gap-2.5">
-          <h2 class="text-sm font-bold text-ink tracking-tight">Daily &amp; Weekly Performance Attribution</h2>
-          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded border ${previewSample?'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30':'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30'}">${previewSample?'SAMPLE PREVIEW (DEMO)':'DAY 0 · READY FOR SESSION 1'}</span>
-        </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="window.__togglePerfSample()" class="text-xs font-semibold px-2.5 py-1.5 rounded-md border ${previewSample?'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300':'border-hairline bg-subtle hover:bg-surface text-muted hover:text-ink'}">${previewSample?'Back to Day 0':'Preview Sample'}</button>
+          <h2 class="text-sm font-bold text-ink tracking-tight">Daily &amp; Weekly Performance Attribution</h2>
+          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded border ${hasLive?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30'}">${hasLive?'LIVE SQLITE':'DAY 0 · READY FOR SESSION 1'}</span>
+          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded border bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30">AUTO-EXEC LOW-RISK: ON</span>
+        </div>
+        <div class="flex items-center gap-2">
           <div class="inline-flex rounded-md border border-hairline bg-subtle p-0.5 text-xs">
-            ${[['daily','Daily'],['weekly','Weekly'],['calendar','Calendar']].map(([id,lbl])=>`<button onclick="window.__setPerfTab('${id}')" class="px-2.5 py-1 rounded font-semibold transition-colors ${perfTab===id?'bg-surface text-blue-600 dark:text-blue-400 shadow-sm':'text-muted hover:text-ink'}">${lbl}</button>`).join('')}
+            ${[['daily','Daily'],['weekly','Weekly'],['calendar','Calendar']].map(([id,lbl])=>`<button onclick="window.__setPerfTab('${id}')" class="px-2.5 py-1 rounded font-semibold ${perfTab===id?'bg-surface text-blue-600 shadow-sm':'text-muted'}">${lbl}</button>`).join('')}
           </div>
-          <button onclick="window.__exportPerfCsv()" ${previewSample?'':'disabled'} class="text-xs font-semibold px-2.5 py-1.5 rounded-md border border-hairline bg-subtle hover:bg-surface text-ink disabled:opacity-40">Export CSV</button>
+          <button onclick="window.__exportPerfCsv()" ${hasLive?'':'disabled'} class="text-xs font-semibold px-2.5 py-1.5 rounded-md border border-hairline bg-subtle text-ink disabled:opacity-40">Export CSV</button>
         </div>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">${kpisHtml}</div>
-      ${previewSample ? body : day0Card}`;
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Net P&amp;L (After Fees)</div><div class="num text-sm font-bold text-ink mt-0.5">${fUsd(k.net_pnl_usd)} <span class="text-[11px] text-muted">(${fPct(k.net_pct)})</span></div><div class="num text-[10px] text-muted mt-0.5">Realized ${fUsd(k.realized_pnl_usd)}</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Alpha vs SPY</div><div class="num text-sm font-bold text-ink mt-0.5">${fPct(k.alpha_pct)}</div><div class="num text-[10px] text-muted mt-0.5">SPY ${fPct(k.spy_pct)} · ${fR(k.total_r)}</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Expectancy / Win Rate</div><div class="num text-sm font-bold text-ink mt-0.5">${fR(k.expectancy_r)} <span class="text-[11px] text-muted">· ${k.win_rate_pct.toFixed(1)}%</span></div><div class="num text-[10px] text-muted mt-0.5">${k.wins}W / ${k.losses}L · PF ${k.profit_factor.toFixed(2)}</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Futu HK Fee Drag</div><div class="num text-sm font-bold text-ink mt-0.5">$${k.futu_fees_usd.toFixed(2)}</div><div class="num text-[10px] text-muted mt-0.5">${k.fee_drag_pct_of_gross.toFixed(2)}% of gross wins</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Weekly DD Headroom</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">${k.weekly_dd_headroom_pct.toFixed(2)}% left</div><div class="num text-[10px] text-muted mt-0.5">Peak ${k.current_week_dd_pct.toFixed(2)}% / -2.50% halt</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Rule Compliance</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">${k.rule_compliance_pct.toFixed(1)}%</div><div class="num text-[10px] text-muted mt-0.5">0 guardrail overrides</div></div>
+      </div>
+      ${body}`;
   }
   renderPerf();
+  fetch('http://127.0.0.1:8000/api/performance/summary', { mode: 'cors' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.kpis) { perfData = d; renderPerf(); } })
+    .catch(() => {});
 })();
 </script>
 
