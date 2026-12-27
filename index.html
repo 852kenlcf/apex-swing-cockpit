@@ -1195,6 +1195,7 @@
   ];
   let perfTab = 'daily';
   let selDay = null;
+  let previewSample = false;
   const fUsd = (v) => `${v>0?'+':v<0?'-':''}$${Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
   const fPct = (v) => `${v>0?'+':''}${v.toFixed(2)}%`;
   const fR = (v) => `${v>0?'+':''}${v.toFixed(2)}R`;
@@ -1205,6 +1206,7 @@
     : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30';
 
   window.__setPerfTab = (t) => { perfTab = t; renderPerf(); };
+  window.__togglePerfSample = () => { previewSample = !previewSample; renderPerf(); };
   window.__selPerfDay = (d) => { selDay = (selDay === d ? null : d); renderPerf(); };
   window.__exportPerfCsv = () => {
     const hdr = 'Date,Realized_USD,Unrealized_USD,Net_USD,Net_Pct,R_Multiple,SPY_Pct,Alpha_Pct,Futu_Fees_USD,Regime';
@@ -1313,28 +1315,40 @@
       </div><div class="space-y-2">${grid}</div>${detail}`;
     }
 
-    el.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-hairline">
-        <div class="flex items-center gap-2.5">
-          <h2 class="text-sm font-bold text-ink tracking-tight">Daily &amp; Weekly Performance Attribution</h2>
-          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded bg-subtle border border-hairline text-muted">SIMULATE PAPER LEDGER</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="inline-flex rounded-md border border-hairline bg-subtle p-0.5 text-xs">
-            ${[['daily','Daily'],['weekly','Weekly'],['calendar','Calendar']].map(([id,lbl])=>`<button onclick="window.__setPerfTab('${id}')" class="px-2.5 py-1 rounded font-semibold transition-colors ${perfTab===id?'bg-surface text-blue-600 dark:text-blue-400 shadow-sm':'text-muted hover:text-ink'}">${lbl}</button>`).join('')}
-          </div>
-          <button onclick="window.__exportPerfCsv()" class="text-xs font-semibold px-2.5 py-1.5 rounded-md border border-hairline bg-subtle hover:bg-surface text-ink">Export CSV</button>
-        </div>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+    const day0Card = `<div class="rounded-lg border border-dashed border-hairline bg-subtle/50 px-4 py-6 text-center space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Paper Simulation · Day 0 (Clean Slate)</div>
+      <p class="text-xs text-muted max-w-xl mx-auto">No closed sessions logged yet. Your first daily &amp; weekly attribution snapshot will record automatically after <span class="num font-semibold text-ink">Session 1 (Mon 2026-12-28 · 03:45 HKT close)</span> or when you close a paper trade in Futu <span class="num">SIMULATE</span>.</p>
+      <div class="pt-1"><button onclick="window.__togglePerfSample()" class="text-xs font-semibold px-3 py-1.5 rounded-md border border-hairline bg-surface hover:bg-subtle text-ink">Preview 4-Week Sample Layout</button></div>
+    </div>`;
+    const kpisHtml = previewSample ? `
         <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Net P&amp;L (After Fees)</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">+$4,920.00 <span class="text-[11px]">(+4.81%)</span></div><div class="num text-[10px] text-muted mt-0.5">Realized +$3,684.00</div></div>
         <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Alpha vs SPY</div><div class="num text-sm font-bold text-blue-600 dark:text-blue-400 mt-0.5">+4.18%</div><div class="num text-[10px] text-muted mt-0.5">SPY +0.63% · +7.56R</div></div>
         <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Expectancy / Win Rate</div><div class="num text-sm font-bold text-ink mt-0.5">+0.63R <span class="text-[11px] text-muted">· 66.7%</span></div><div class="num text-[10px] text-muted mt-0.5">8W / 4L · PF 5.07</div></div>
         <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Futu HK Fee Drag</div><div class="num text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5">$58.94</div><div class="num text-[10px] text-muted mt-0.5">0.95% of gross wins</div></div>
         <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Weekly DD Headroom</div><div class="num text-sm font-bold text-ink mt-0.5">2.12% left</div><div class="num text-[10px] text-muted mt-0.5">Peak -0.38% / -2.50% halt</div></div>
-        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Rule Compliance</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">100.0%</div><div class="num text-[10px] text-muted mt-0.5">0 guardrail overrides</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Rule Compliance</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">100.0%</div><div class="num text-[10px] text-muted mt-0.5">0 guardrail overrides</div></div>` : `
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Net P&amp;L (After Fees)</div><div class="num text-sm font-bold text-ink mt-0.5">$0.00 <span class="text-[11px] text-muted">(0.00%)</span></div><div class="num text-[10px] text-muted mt-0.5">Realized $0.00</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Alpha vs SPY</div><div class="num text-sm font-bold text-ink mt-0.5">0.00%</div><div class="num text-[10px] text-muted mt-0.5">SPY 0.00% · 0.00R</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Expectancy / Win Rate</div><div class="num text-sm font-bold text-ink mt-0.5">0.00R <span class="text-[11px] text-muted">· 0.0%</span></div><div class="num text-[10px] text-muted mt-0.5">0W / 0L · PF 0.00</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Futu HK Fee Drag</div><div class="num text-sm font-bold text-ink mt-0.5">$0.00</div><div class="num text-[10px] text-muted mt-0.5">0.00% of gross wins</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Weekly DD Headroom</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">2.50% left</div><div class="num text-[10px] text-muted mt-0.5">Peak 0.00% / -2.50% halt</div></div>
+        <div class="rounded-lg border border-hairline bg-subtle/60 px-3 py-2"><div class="text-[10px] font-semibold uppercase text-muted">Rule Compliance</div><div class="num text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">100.0%</div><div class="num text-[10px] text-muted mt-0.5">0 guardrail overrides</div></div>`;
+    el.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-hairline">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-sm font-bold text-ink tracking-tight">Daily &amp; Weekly Performance Attribution</h2>
+          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded border ${previewSample?'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30':'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30'}">${previewSample?'SAMPLE PREVIEW (DEMO)':'DAY 0 · READY FOR SESSION 1'}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="window.__togglePerfSample()" class="text-xs font-semibold px-2.5 py-1.5 rounded-md border ${previewSample?'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300':'border-hairline bg-subtle hover:bg-surface text-muted hover:text-ink'}">${previewSample?'Back to Day 0':'Preview Sample'}</button>
+          <div class="inline-flex rounded-md border border-hairline bg-subtle p-0.5 text-xs">
+            ${[['daily','Daily'],['weekly','Weekly'],['calendar','Calendar']].map(([id,lbl])=>`<button onclick="window.__setPerfTab('${id}')" class="px-2.5 py-1 rounded font-semibold transition-colors ${perfTab===id?'bg-surface text-blue-600 dark:text-blue-400 shadow-sm':'text-muted hover:text-ink'}">${lbl}</button>`).join('')}
+          </div>
+          <button onclick="window.__exportPerfCsv()" ${previewSample?'':'disabled'} class="text-xs font-semibold px-2.5 py-1.5 rounded-md border border-hairline bg-subtle hover:bg-surface text-ink disabled:opacity-40">Export CSV</button>
+        </div>
       </div>
-      ${body}`;
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">${kpisHtml}</div>
+      ${previewSample ? body : day0Card}`;
   }
   renderPerf();
 })();
