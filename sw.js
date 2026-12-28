@@ -1,4 +1,4 @@
-const CACHE = 'apex-swing-ghp-v4';
+const CACHE = 'apex-swing-ghp-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.ico', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -13,6 +13,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
   if (u.origin !== self.location.origin) return;
+  if (u.pathname.endsWith('live_state.json')) return;
   e.respondWith(
     fetch(e.request).then((r) => {
       if (r && r.status === 200) {
