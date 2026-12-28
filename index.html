@@ -29,100 +29,112 @@
   <style>
     :root {
       --bg-canvas: #f6f8fa;
-      --bg-mesh-1: rgba(9, 105, 218, 0.08);
-      --bg-mesh-2: rgba(26, 127, 55, 0.06);
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-subtle: rgba(246, 248, 250, 0.72);
+      --mesh-1: rgba(9, 105, 218, 0.08);
+      --mesh-2: rgba(26, 127, 55, 0.06);
+      --glass-bg: rgba(255, 255, 255, 0.80);
+      --glass-inset: rgba(246, 248, 250, 0.78);
       --glass-border: rgba(31, 35, 40, 0.12);
-      --glass-border-strong: rgba(31, 35, 40, 0.18);
-      --text-primary: #1f2328;
-      --text-muted: #656d76;
-      --accent-blue: #0969da;
-      --accent-green: #1a7f37;
-      --accent-red: #cf222e;
-      --accent-amber: #9a6700;
-      --glass-shadow: 0 1px 2px rgba(31, 35, 40, 0.04), 0 8px 24px rgba(31, 35, 40, 0.05);
+      --glass-border-hi: rgba(31, 35, 40, 0.20);
+      --ink: #1f2328;
+      --muted: #656d76;
+      --blue: #0969da;
+      --green: #1a7f37;
+      --red: #cf222e;
+      --amber: #9a6700;
+      --shadow: 0 1px 2px rgba(31, 35, 40, 0.04), 0 8px 24px rgba(31, 35, 40, 0.05);
     }
     .dark {
       --bg-canvas: #0d1117;
-      --bg-mesh-1: rgba(56, 139, 253, 0.12);
-      --bg-mesh-2: rgba(46, 160, 67, 0.09);
+      --mesh-1: rgba(56, 139, 253, 0.13);
+      --mesh-2: rgba(46, 160, 67, 0.09);
       --glass-bg: rgba(22, 27, 34, 0.72);
-      --glass-subtle: rgba(13, 17, 23, 0.58);
+      --glass-inset: rgba(13, 17, 23, 0.62);
       --glass-border: rgba(240, 246, 252, 0.10);
-      --glass-border-strong: rgba(240, 246, 252, 0.16);
-      --text-primary: #e6edf3;
-      --text-muted: #8b949e;
-      --accent-blue: #58a6ff;
-      --accent-green: #3fb950;
-      --accent-red: #f85149;
-      --accent-amber: #d29922;
-      --glass-shadow: 0 1px 0 rgba(240, 246, 252, 0.04) inset, 0 10px 30px rgba(1, 4, 9, 0.45);
+      --glass-border-hi: rgba(240, 246, 252, 0.18);
+      --ink: #e6edf3;
+      --muted: #8b949e;
+      --blue: #58a6ff;
+      --green: #3fb950;
+      --red: #f85149;
+      --amber: #d29922;
+      --shadow: 0 1px 0 rgba(240, 246, 252, 0.05) inset, 0 12px 32px rgba(1, 4, 9, 0.48);
     }
     html, body {
       background-color: var(--bg-canvas);
-      color: var(--text-primary);
+      color: var(--ink);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
     body {
       background-image:
-        radial-gradient(ellipse 70% 45% at 15% -5%, var(--bg-mesh-1), transparent 70%),
-        radial-gradient(ellipse 60% 40% at 88% 0%, var(--bg-mesh-2), transparent 65%);
+        radial-gradient(ellipse 68% 44% at 14% -6%, var(--mesh-1), transparent 70%),
+        radial-gradient(ellipse 58% 38% at 88% -2%, var(--mesh-2), transparent 65%);
       background-attachment: fixed;
     }
     .gh-glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
       border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+      box-shadow: var(--shadow);
       border-radius: 12px;
     }
     .gh-inset {
-      background: var(--glass-subtle);
+      background: var(--glass-inset);
       border: 1px solid var(--glass-border);
       border-radius: 8px;
     }
     .gh-header {
       background: var(--glass-bg);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
       border-bottom: 1px solid var(--glass-border);
     }
     .gh-btn {
-      background: var(--glass-subtle);
-      border: 1px solid var(--glass-border-strong);
-      color: var(--text-primary);
+      background: var(--glass-inset);
+      border: 1px solid var(--glass-border-hi);
+      color: var(--ink);
       border-radius: 6px;
-      transition: background 120ms ease, border-color 120ms ease;
+      transition: all 120ms ease;
     }
-    .gh-btn:hover {
-      background: var(--glass-bg);
-      border-color: var(--accent-blue);
+    .gh-btn:hover { border-color: var(--blue); }
+    .gh-tab {
+      position: relative;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: color 120ms ease, border-color 120ms ease;
+      white-space: nowrap;
+    }
+    .gh-tab:hover { color: var(--ink); }
+    .gh-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: #f78166;
     }
     .num {
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
       font-variant-numeric: tabular-nums;
     }
-    .text-p { color: var(--text-primary); }
-    .text-m { color: var(--text-muted); }
+    .text-p { color: var(--ink); }
+    .text-m { color: var(--muted); }
     .border-gh { border-color: var(--glass-border); }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(139, 148, 158, 0.35); border-radius: 999px; }
   </style>
 </head>
 <body class="font-sans">
-  <!-- Persistent GitHub-Style Frosted Glass Header -->
+  <!-- GitHub Primer Frosted-Glass Header + Repo Navigation Tabs -->
   <header class="gh-header sticky top-0 z-40">
-    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1400px] mx-auto px-4 pt-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <img src="./icons/icon-192.png" alt="APEX SWING" class="w-8 h-8 rounded-lg shadow-sm shrink-0 border border-gh" />
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm font-semibold tracking-tight text-p truncate">apex-swing / 80-20-barbell</h1>
-            <span class="num text-[10px] font-medium px-2 py-0.5 rounded-full border border-gh text-m">CLOUD PAPER</span>
+            <h1 class="text-sm font-semibold tracking-tight text-p truncate">852kenlcf / apex-80-20-barbell</h1>
+            <span class="num text-[10px] font-medium px-2 py-0.5 rounded-full border border-gh text-m">$5K CLOUD PAPER</span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[11px] text-m mt-0.5">
             <span>HKT <strong id="clk-hkt" class="num text-p">--:--:--</strong></span>
@@ -134,266 +146,234 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
         <span id="hdr-regime" class="num text-[11px] font-semibold px-2.5 py-1 rounded-full border border-gh text-m">LOADING…</span>
-        <span id="hdr-sync" class="hidden md:inline-flex items-center gap-1.5 num text-[11px] text-m px-2.5 py-1 rounded-full border border-gh">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          <span>Syncing…</span>
-        </span>
-        <button id="btn-refresh" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium flex items-center gap-1.5">
-          <span>↻</span><span>Refresh</span>
-        </button>
-        <button id="btn-theme" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium" title="Toggle GitHub Dark / Light Glass">
-          ☀ Light
-        </button>
+        <span id="hdr-sync" class="hidden md:inline-flex items-center gap-1.5 num text-[11px] text-m px-2.5 py-1 rounded-full border border-gh"></span>
+        <button id="btn-ccy" type="button" class="gh-btn px-2.5 py-1 text-xs font-semibold num" title="Switch display between USD and HKD">USD</button>
+        <button id="btn-refresh" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">↻ Sync</button>
+        <button id="btn-theme" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">☀ Light</button>
       </div>
+    </div>
+
+    <!-- GitHub-Style Underline Navigation Tabs -->
+    <div class="max-w-[1400px] mx-auto px-4 mt-1 flex items-center gap-1 overflow-x-auto">
+      <button type="button" data-tab="overview" class="gh-tab active">
+        Overview <span id="badge-holdings" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">5</span>
+      </button>
+      <button type="button" data-tab="performance" class="gh-tab">
+        Performance &amp; Heatmap <span id="badge-sessions" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">1</span>
+      </button>
+      <button type="button" data-tab="ledger" class="gh-tab">
+        Ledger &amp; Audit <span id="badge-fills" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">5</span>
+      </button>
     </div>
   </header>
 
-  <main class="max-w-[1440px] mx-auto px-4 py-5 space-y-4">
-    <!-- Row 1: 4 Real Institutional KPI Tiles (100% Live from live_state.json) -->
-    <section id="sec-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></section>
+  <main class="max-w-[1400px] mx-auto px-4 py-5 space-y-4">
+    <!-- TAB 1: OVERVIEW (Bento Grid — Zero Scroll Clutter on Desktop & iPad Pro) -->
+    <div id="view-overview" class="space-y-4">
+      <section id="sec-hero" class="gh-glass p-5"></section>
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div id="sec-core" class="lg:col-span-7 gh-glass p-4 space-y-3"></div>
+        <div class="lg:col-span-5 space-y-4">
+          <div id="sec-booster" class="gh-glass p-4 space-y-3"></div>
+          <div id="sec-milestone" class="gh-glass p-4 space-y-2.5"></div>
+        </div>
+      </section>
+    </div>
 
-    <!-- Row 2: 80% Safe Core & Equity Deck (7 cols) | 20% Convex Booster & Hard Firewall (5 cols) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-7 space-y-4">
-        <!-- Allocation Bar + Live Equity Curve -->
-        <div id="sec-allocation" class="gh-glass p-4 space-y-3.5"></div>
-        <!-- 80% Safe All-Weather Core Holdings -->
-        <div id="sec-core" class="gh-glass p-4 space-y-3"></div>
-      </div>
+    <!-- TAB 2: PERFORMANCE & GITHUB CONTRIBUTION HEATMAP -->
+    <div id="view-performance" class="space-y-4 hidden">
+      <section id="sec-heatmap" class="gh-glass p-4 space-y-3"></section>
+      <section id="sec-perf-table" class="gh-glass p-4 space-y-3"></section>
+    </div>
 
-      <div class="lg:col-span-5 space-y-4">
-        <!-- 20% Convex Booster (Hard Firewall) -->
-        <div id="sec-booster" class="gh-glass p-4 space-y-3"></div>
-        <!-- Enforced Guardrails & Automated HKT Schedule -->
-        <div id="sec-guardrails" class="gh-glass p-4 space-y-2.5"></div>
-      </div>
-    </section>
-
-    <!-- Row 3: Daily / Weekly / Calendar Performance Attribution (100% Real daily_history) -->
-    <section id="sec-perf" class="gh-glass p-4 space-y-3.5"></section>
-
-    <!-- Row 4: Live Futu HK Paper Trade Ledger (7 cols) | Verified 2Y Historical Reference (5 cols) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div id="sec-trades" class="lg:col-span-7 gh-glass p-4 space-y-3"></div>
-      <div id="sec-backtest-ref" class="lg:col-span-5 gh-glass p-4 space-y-3"></div>
-    </section>
+    <!-- TAB 3: LEDGER, GUARDRAILS & 2Y AUDIT -->
+    <div id="view-ledger" class="space-y-4 hidden">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div id="sec-trades" class="lg:col-span-7 gh-glass p-4 space-y-3"></div>
+        <div class="lg:col-span-5 space-y-4">
+          <div id="sec-guardrails" class="gh-glass p-4 space-y-2.5"></div>
+          <div id="sec-backtest-ref" class="gh-glass p-4 space-y-3"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="max-w-[1440px] mx-auto px-4 py-4 text-[11px] text-m flex flex-wrap items-center justify-between gap-2 border-t border-gh mt-6">
-    <span>APEX SWING · 80/20 Hard-Firewall Barbell · Exact Futu HK Fee Model ($1.99+ min/leg) · 0 LLM Tokens</span>
+  <footer class="max-w-[1400px] mx-auto px-4 py-4 text-[11px] text-m flex flex-wrap items-center justify-between gap-2 border-t border-gh mt-6">
+    <span>APEX SWING · 80/20 Hard-Firewall Barbell · Exact Futu HK Fees ($1.99+ min/leg) · 0 LLM Tokens</span>
     <span class="num">21:00 HKT &amp; 03:45 HKT Automated Cloud Sync</span>
   </footer>
 
   <script>
   (function() {
-    const CORE_TARGET_WEIGHTS = { VOO: 45, QQQ: 30, GLD: 15, SGOV: 10 };
-    const ALLOC_COLORS = {
-      VOO: '#2f81f7',
-      QQQ: '#58a6ff',
-      GLD: '#d29922',
-      SGOV: '#3fb950',
-      CORE_CASH: '#6e7681',
-      BOOSTER: '#a371f7',
-      BOOST_CASH: '#8b949e',
+    const FX_HKD = 7.78;
+    const TARGET_GOAL_USD = 308000; // HKD 30,000/mo (~$3,850/mo) @ 15% CAGR
+    const CORE_META = {
+      SPYM: { w: 45, name: 'S&P 500 Core (0.02% ER)', color: '#2f81f7' },
+      VOO:  { w: 45, name: 'S&P 500 Core', color: '#2f81f7' },
+      QQQM: { w: 30, name: 'Nasdaq-100 Growth (0.15% ER)', color: '#58a6ff' },
+      QQQ:  { w: 30, name: 'Nasdaq-100 Growth', color: '#58a6ff' },
+      GLDM: { w: 15, name: 'Physical Gold Hedge (0.10% ER)', color: '#d29922' },
+      GLD:  { w: 15, name: 'Physical Gold Hedge', color: '#d29922' },
+      SGOV: { w: 10, name: '0-3M US T-Bills (~4.5% Yield)', color: '#3fb950' },
     };
 
     let liveState = null;
-    let perfTab = 'daily';
-    let selectedDate = null;
+    let activeTab = 'overview';
+    let perfMode = 'daily';
+    let ccy = localStorage.getItem('apex_ccy') || 'USD';
 
-    const fUsd = (v) => `$${Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    const fSignedUsd = (v) => `${v > 0 ? '+' : v < 0 ? '-' : ''}$${Math.abs(Number(v || 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    const fSignedPct = (v) => `${v > 0 ? '+' : ''}${Number(v || 0).toFixed(2)}%`;
+    const conv = (v) => Number(v || 0) * (ccy === 'HKD' ? FX_HKD : 1);
+    const sym = () => (ccy === 'HKD' ? 'HK$' : '$');
+    const fMoney = (v, dec = 2) => `${sym()}${conv(v).toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
+    const fSigned = (v) => `${v > 0 ? '+' : v < 0 ? '-' : ''}${sym()}${Math.abs(conv(v)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const fPct = (v) => `${v > 0 ? '+' : ''}${Number(v || 0).toFixed(2)}%`;
 
-    // Theme toggle (defaults to GitHub Dark Glass; remembers preference)
+    // Theme + Currency toggles
     const root = document.documentElement;
-    const savedTheme = localStorage.getItem('apex_theme');
-    if (savedTheme === 'light') root.classList.remove('dark');
+    if (localStorage.getItem('apex_theme') === 'light') root.classList.remove('dark');
     const btnTheme = document.getElementById('btn-theme');
-    function syncThemeBtn() {
-      const isDark = root.classList.contains('dark');
-      btnTheme.textContent = isDark ? '☀ Light' : '☾ Dark';
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#0D1117' : '#F6F8FA');
+    const btnCcy = document.getElementById('btn-ccy');
+    function syncBtns() {
+      const dark = root.classList.contains('dark');
+      btnTheme.textContent = dark ? '☀ Light' : '☾ Dark';
+      btnCcy.textContent = ccy;
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0D1117' : '#F6F8FA');
     }
-    syncThemeBtn();
+    syncBtns();
     btnTheme.addEventListener('click', () => {
       root.classList.toggle('dark');
       localStorage.setItem('apex_theme', root.classList.contains('dark') ? 'dark' : 'light');
-      syncThemeBtn();
+      syncBtns();
+    });
+    btnCcy.addEventListener('click', () => {
+      ccy = ccy === 'USD' ? 'HKD' : 'USD';
+      localStorage.setItem('apex_ccy', ccy);
+      syncBtns();
       if (liveState) renderAll(liveState);
     });
 
-    // Live HKT + EST Clocks & US Session Status
+    // GitHub Underline Tabs
+    document.querySelectorAll('.gh-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.gh-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+        ['overview', 'performance', 'ledger'].forEach(v => {
+          document.getElementById('view-' + v).classList.toggle('hidden', v !== activeTab);
+        });
+      });
+    });
+
+    // Live HKT + EST Clocks
     function updateClocks() {
       const now = new Date();
       const fmt = (tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
       document.getElementById('clk-hkt').textContent = fmt('Asia/Hong_Kong');
       document.getElementById('clk-est').textContent = fmt('America/New_York');
-
-      const nyParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
-      const wk = nyParts.find(p => p.type === 'weekday')?.value || '';
-      const hr = Number(nyParts.find(p => p.type === 'hour')?.value || 0);
-      const mn = Number(nyParts.find(p => p.type === 'minute')?.value || 0);
-      const mins = hr * 60 + mn;
-      const isWknd = wk === 'Sat' || wk === 'Sun';
-      const isOpen = !isWknd && mins >= 570 && mins < 960;
-      const pill = document.getElementById('session-pill');
-      pill.innerHTML = isOpen
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
+      const wk = parts.find(p => p.type === 'weekday')?.value || '';
+      const mins = Number(parts.find(p => p.type === 'hour')?.value || 0) * 60 + Number(parts.find(p => p.type === 'minute')?.value || 0);
+      const open = wk !== 'Sat' && wk !== 'Sun' && mins >= 570 && mins < 960;
+      document.getElementById('session-pill').innerHTML = open
         ? `<span class="text-emerald-500 font-semibold">● US REGULAR OPEN</span>`
-        : `<span class="text-m">○ US CLOSED · Next Scan 21:00 / 03:45 HKT</span>`;
+        : `<span class="text-m">○ US CLOSED · Next Cloud Sync 21:00 / 03:45 HKT</span>`;
     }
     updateClocks();
     setInterval(updateClocks, 1000);
 
-    function renderKpis(st, snap) {
+    function renderHero(st, snap) {
       const eq = snap.total_equity_usd ?? st.initial_capital_usd ?? 5000;
-      const coreEq = snap.core_equity_usd ?? st.core_cash_usd ?? 4000;
-      const boostEq = snap.booster_equity_usd ?? st.booster_cash_usd ?? 1000;
       const contrib = st.total_contributed_usd || 5000;
       const netUsd = snap.net_profit_usd ?? (eq - contrib);
       const netPct = snap.net_pct ?? 0;
-      const coreShare = eq > 0 ? (coreEq / eq * 100).toFixed(1) : '80.0';
-      const boostShare = eq > 0 ? (boostEq / eq * 100).toFixed(1) : '20.0';
+      const coreEq = snap.core_equity_usd ?? 4000;
+      const boostEq = snap.booster_equity_usd ?? 1000;
+      const totalCash = (st.core_cash_usd || 0) + (st.booster_cash_usd || 0);
+      const deployedPct = eq > 0 ? ((eq - totalCash) / eq * 100) : 0;
 
-      document.getElementById('sec-kpis').innerHTML = `
-        <div class="gh-glass p-3.5 space-y-1">
-          <div class="text-[11px] font-medium text-m flex items-center justify-between">
-            <span>Total Paper Equity</span>
-            <span class="num text-[10px]">In ${fUsd(contrib)}</span>
-          </div>
-          <div class="num text-2xl font-bold text-p tracking-tight">${fUsd(eq)}</div>
-          <div class="num text-xs font-semibold ${netUsd >= 0 ? 'text-emerald-500' : 'text-rose-500'}">
-            ${fSignedUsd(netUsd)} (${fSignedPct(netPct)})
-          </div>
-        </div>
-
-        <div class="gh-glass p-3.5 space-y-1">
-          <div class="text-[11px] font-medium text-m flex items-center justify-between">
-            <span>80% Safe All-Weather Core</span>
-            <span class="num text-[10px] text-emerald-500">${coreShare}%</span>
-          </div>
-          <div class="num text-2xl font-bold text-p tracking-tight">${fUsd(coreEq)}</div>
-          <div class="num text-xs text-m">Core Cash Reserve: <span class="text-p font-medium">${fUsd(st.core_cash_usd)}</span></div>
-        </div>
-
-        <div class="gh-glass p-3.5 space-y-1">
-          <div class="text-[11px] font-medium text-m flex items-center justify-between">
-            <span>20% Convex Booster</span>
-            <span class="num text-[10px] text-blue-400">${boostShare}%</span>
-          </div>
-          <div class="num text-2xl font-bold text-p tracking-tight">${fUsd(boostEq)}</div>
-          <div class="num text-xs text-m">${st.booster_ticker ? `Active: <strong class="text-p">${st.booster_shares} ${st.booster_ticker}</strong>` : 'Active: <strong class="text-p">CASH</strong>'}</div>
-        </div>
-
-        <div class="gh-glass p-3.5 space-y-1">
-          <div class="text-[11px] font-medium text-m flex items-center justify-between">
-            <span>Futu HK Fees &amp; Ratchet</span>
-            <span class="num text-[10px]">${(st.trades || []).length} legs</span>
-          </div>
-          <div class="num text-2xl font-bold text-p tracking-tight">${fUsd(st.total_fees_usd)}</div>
-          <div class="num text-xs text-m">Ratcheted to Core: <strong class="text-emerald-500">${fUsd(st.total_ratcheted_usd)}</strong></div>
-        </div>`;
-    }
-
-    function renderAllocationAndCurve(st, snap) {
-      const eq = snap.total_equity_usd || 5000;
+      // Allocation bar segments
       const segs = [];
-      for (const t of Object.keys(CORE_TARGET_WEIGHTS)) {
-        const sh = (st.core_holdings || {})[t] || 0;
-        const avg = (st.core_avg_cost || {})[t] || 0;
-        const val = sh * avg;
-        if (val > 0) segs.push({ label: t, val, pct: val / eq * 100, color: ALLOC_COLORS[t] });
+      for (const [t, sh] of Object.entries(st.core_holdings || {})) {
+        const val = sh * ((st.core_avg_cost || {})[t] || 0);
+        if (val > 0) segs.push({ label: t, val, pct: val / eq * 100, color: (CORE_META[t] || {}).color || '#58a6ff' });
       }
-      if (st.core_cash_usd > 0) segs.push({ label: 'Core Cash', val: st.core_cash_usd, pct: st.core_cash_usd / eq * 100, color: ALLOC_COLORS.CORE_CASH });
-      const bPosVal = st.booster_ticker ? (st.booster_shares * st.booster_entry_price) : 0;
-      if (bPosVal > 0) segs.push({ label: `Booster (${st.booster_ticker})`, val: bPosVal, pct: bPosVal / eq * 100, color: ALLOC_COLORS.BOOSTER });
-      if (st.booster_cash_usd > 0) segs.push({ label: 'Booster Cash', val: st.booster_cash_usd, pct: st.booster_cash_usd / eq * 100, color: ALLOC_COLORS.BOOST_CASH });
+      if (st.core_cash_usd > 0) segs.push({ label: 'Core Cash', val: st.core_cash_usd, pct: st.core_cash_usd / eq * 100, color: '#6e7681' });
+      const bVal = st.booster_ticker ? st.booster_shares * st.booster_entry_price : 0;
+      if (bVal > 0) segs.push({ label: `Booster ${st.booster_ticker}`, val: bVal, pct: bVal / eq * 100, color: '#a371f7' });
+      if (st.booster_cash_usd > 0) segs.push({ label: 'Booster Cash', val: st.booster_cash_usd, pct: st.booster_cash_usd / eq * 100, color: '#484f58' });
 
-      const barHtml = segs.map(s => `<div style="width:${s.pct.toFixed(2)}%;background:${s.color}" class="h-full first:rounded-l-full last:rounded-r-full" title="${s.label}: ${fUsd(s.val)} (${s.pct.toFixed(1)}%)"></div>`).join('');
-      const legendHtml = segs.map(s => `
-        <span class="inline-flex items-center gap-1.5 text-[11px] text-m">
-          <span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color}"></span>
-          <span class="text-p font-medium">${s.label}</span>
-          <span class="num">${s.pct.toFixed(1)}%</span>
-        </span>`).join('');
-
-      // Real SVG equity curve from daily_history
+      // Live SVG Equity Curve
       const hist = st.daily_history || [];
-      let chartHtml = '';
-      if (hist.length <= 1) {
-        const d0 = hist[0] || { date: st.started_date, total_equity_usd: eq };
-        chartHtml = `
-          <div class="gh-inset px-4 py-5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div>
-              <div class="font-semibold text-p">Equity Curve · Session ${hist.length || 1} Logged (${d0.date})</div>
-              <div class="text-m text-[11px] mt-0.5">Live line chart plots automatically as daily cloud snapshots accumulate (Mon–Fri 03:45 HKT).</div>
-            </div>
-            <span class="num font-bold text-p px-2.5 py-1 rounded-md border border-gh">${fUsd(d0.total_equity_usd)}</span>
-          </div>`;
-      } else {
+      let spark = '';
+      if (hist.length >= 2) {
         const vals = hist.map(h => h.total_equity_usd);
-        const minV = Math.min(...vals, st.initial_capital_usd) * 0.995;
-        const maxV = Math.max(...vals, st.initial_capital_usd) * 1.005;
-        const span = Math.max(1, maxV - minV);
-        const W = 640, H = 120, pad = 10;
-        const pts = hist.map((h, idx) => {
-          const x = pad + (idx / (hist.length - 1)) * (W - pad * 2);
-          const y = H - pad - ((h.total_equity_usd - minV) / span) * (H - pad * 2);
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        const areaPts = `${pad},${H - pad} ${pts} ${W - pad},${H - pad}`;
-        const last = hist[hist.length - 1];
-        const up = last.total_equity_usd >= st.total_contributed_usd;
-        const stroke = up ? '#3fb950' : '#f85149';
-        chartHtml = `
-          <div class="gh-inset p-3">
-            <div class="flex items-center justify-between text-[11px] text-m mb-1.5">
-              <span>Live Cloud Equity Curve (${hist.length} sessions)</span>
-              <span class="num">${hist[0].date} → ${last.date}</span>
-            </div>
-            <svg viewBox="0 0 ${W} ${H}" class="w-full h-28 overflow-visible">
-              <defs><linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${stroke}" stop-opacity="0.28"/><stop offset="100%" stop-color="${stroke}" stop-opacity="0.0"/></linearGradient></defs>
-              <polygon points="${areaPts}" fill="url(#eqGrad)" />
-              <polyline fill="none" stroke="${stroke}" stroke-width="2.2" points="${pts}" />
-            </svg>
-          </div>`;
+        const mn = Math.min(...vals, contrib) * 0.995, mx = Math.max(...vals, contrib) * 1.005;
+        const W = 420, H = 88, pad = 6;
+        const pts = hist.map((h, i) => `${(pad + i / (hist.length - 1) * (W - pad * 2)).toFixed(1)},${(H - pad - (h.total_equity_usd - mn) / Math.max(1, mx - mn) * (H - pad * 2)).toFixed(1)}`).join(' ');
+        const col = netUsd >= 0 ? '#3fb950' : '#f85149';
+        spark = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-24"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.28"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${pad},${H-pad} ${pts} ${W-pad},${H-pad}" fill="url(#g1)"/><polyline fill="none" stroke="${col}" stroke-width="2.2" points="${pts}"/></svg>`;
+      } else {
+        spark = `<div class="gh-inset px-3.5 py-3 text-xs flex items-center justify-between gap-3">
+          <div><div class="font-semibold text-p">Week 1 Live · Session 1 Initialized</div><div class="text-[11px] text-m mt-0.5">Curve plots automatically after each 03:45 HKT US close snapshot.</div></div>
+          <span class="num text-xs font-bold text-emerald-500 shrink-0">${deployedPct.toFixed(1)}% Deployed</span>
+        </div>`;
       }
 
-      document.getElementById('sec-allocation').innerHTML = `
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">Live Capital Allocation &amp; Equity Curve</h2>
-          <span class="num text-[11px] text-m">Target: 80% Core / 20% Booster</span>
-        </div>
-        <div class="space-y-2">
-          <div class="w-full h-2.5 rounded-full overflow-hidden flex gap-0.5 bg-black/10 dark:bg-white/5">${barHtml}</div>
-          <div class="flex flex-wrap gap-x-4 gap-y-1.5">${legendHtml}</div>
-        </div>
-        ${chartHtml}`;
+      document.getElementById('sec-hero').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-2">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-m">Live Paper Net Worth (${ccy})</div>
+            <div class="flex flex-wrap items-baseline gap-3">
+              <div class="num text-3xl sm:text-4xl font-bold text-p tracking-tight">${fMoney(eq)}</div>
+              <span class="num text-xs font-semibold px-2 py-0.5 rounded-full border ${netUsd >= 0 ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500' : 'border-rose-500/35 bg-rose-500/10 text-rose-500'}">${fSigned(netUsd)} (${fPct(netPct)})</span>
+            </div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-m num pt-1">
+              <span>Core: <strong class="text-p">${fMoney(coreEq)}</strong></span>
+              <span>Booster: <strong class="text-blue-400">${fMoney(boostEq)}</strong></span>
+              <span>Fees: <strong class="text-amber-500">${fMoney(st.total_fees_usd)}</strong></span>
+              <span>Ratcheted: <strong class="text-emerald-500">${fMoney(st.total_ratcheted_usd)}</strong></span>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-3">
+            ${spark}
+            <div class="space-y-1.5">
+              <div class="w-full h-2.5 rounded-full overflow-hidden flex gap-0.5 bg-black/10 dark:bg-white/5">
+                ${segs.map(s => `<div style="width:${s.pct.toFixed(2)}%;background:${s.color}" class="h-full first:rounded-l-full last:rounded-r-full" title="${s.label}: ${fMoney(s.val)} (${s.pct.toFixed(1)}%)"></div>`).join('')}
+              </div>
+              <div class="flex flex-wrap gap-x-3.5 gap-y-1">
+                ${segs.map(s => `<span class="inline-flex items-center gap-1.5 text-[11px] text-m"><span class="w-2 h-2 rounded-full" style="background:${s.color}"></span><span class="text-p font-medium">${s.label}</span><span class="num">${s.pct.toFixed(1)}%</span></span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
     }
 
     function renderCore(st, snap) {
       const coreEq = snap.core_equity_usd || 4000;
-      const rows = Object.entries(CORE_TARGET_WEIGHTS).map(([t, targetW]) => {
-        const sh = (st.core_holdings || {})[t] || 0;
+      const entries = Object.entries(st.core_holdings || {});
+      const rows = entries.map(([t, sh]) => {
+        const meta = CORE_META[t] || { w: 25, name: t, color: '#58a6ff' };
         const avg = (st.core_avg_cost || {})[t] || 0;
         const val = sh * avg;
-        const actualW = coreEq > 0 ? (val / coreEq * 100) : 0;
-        const roles = { VOO: 'US Large-Cap Core', QQQ: 'Nasdaq-100 Growth', GLD: 'Crisis / Inflation Hedge', SGOV: '0-3M T-Bill Yield (~4.5%)' };
+        const wPct = coreEq > 0 ? val / coreEq * 100 : 0;
         return `
           <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-            <td class="py-2 pr-2">
+            <td class="py-2.5 pr-2">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full" style="background:${ALLOC_COLORS[t]}"></span>
-                <span class="num font-semibold text-p">${t}</span>
-                <span class="text-[11px] text-m hidden sm:inline">${roles[t]}</span>
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${meta.color}"></span>
+                <div><div class="num font-semibold text-p">${t}</div><div class="text-[10px] text-m">${meta.name}</div></div>
               </div>
             </td>
-            <td class="num py-2 px-2 text-right font-semibold text-p">${sh}</td>
-            <td class="num py-2 px-2 text-right text-m">${avg > 0 ? fUsd(avg) : '—'}</td>
-            <td class="num py-2 px-2 text-right font-semibold text-p">${fUsd(val)}</td>
-            <td class="num py-2 pl-2 text-right text-m">${actualW.toFixed(1)}% <span class="text-[10px]">/ ${targetW}%</span></td>
+            <td class="num py-2.5 px-2 text-right font-semibold text-p">${sh}</td>
+            <td class="num py-2.5 px-2 text-right text-m">${fMoney(avg)}</td>
+            <td class="num py-2.5 px-2 text-right font-semibold text-p">${fMoney(val)}</td>
+            <td class="py-2.5 pl-2 text-right">
+              <div class="num text-[11px] text-p">${wPct.toFixed(1)}% <span class="text-m">/ ${meta.w}%</span></div>
+              <div class="w-20 ml-auto h-1.5 rounded-full bg-black/10 dark:bg-white/10 mt-1 overflow-hidden">
+                <div class="h-full rounded-full" style="width:${Math.min(100, wPct / meta.w * 100).toFixed(0)}%;background:${meta.color}"></div>
+              </div>
+            </td>
           </tr>`;
       }).join('');
 
@@ -401,302 +381,228 @@
         <div class="flex items-center justify-between pb-2 border-b border-gh">
           <div>
             <h2 class="text-sm font-semibold text-p">80% Safe All-Weather Core</h2>
-            <p class="text-[11px] text-m">Zero-sell rebalancing: new DCA &amp; ratcheted profits buy the single most underweight ETF ($1.99/leg).</p>
+            <p class="text-[11px] text-m">Low-share-price ETFs eliminate cash drag · Zero-sell DCA buys single most underweight ETF.</p>
           </div>
-          <span class="num text-xs font-semibold text-emerald-500">${fUsd(coreEq)}</span>
+          <span class="num text-xs font-semibold text-emerald-500">${fMoney(coreEq)}</span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs">
-            <thead>
-              <tr class="border-b border-gh text-[10px] uppercase tracking-wider text-m">
-                <th class="text-left py-1.5 pr-2 font-medium">Asset</th>
-                <th class="text-right py-1.5 px-2 font-medium">Shares</th>
-                <th class="text-right py-1.5 px-2 font-medium">Avg Cost</th>
-                <th class="text-right py-1.5 px-2 font-medium">Book Value</th>
-                <th class="text-right py-1.5 pl-2 font-medium">Weight / Target</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
-              ${rows}
-              <tr>
-                <td class="py-2 pr-2 text-m font-medium">Core Cash Reserve (Next Top-Up)</td>
-                <td class="py-2 px-2 text-right text-m">—</td>
-                <td class="py-2 px-2 text-right text-m">—</td>
-                <td class="num py-2 px-2 text-right font-semibold text-p">${fUsd(st.core_cash_usd)}</td>
-                <td class="num py-2 pl-2 text-right text-m">${coreEq > 0 ? (st.core_cash_usd / coreEq * 100).toFixed(1) : '0.0'}%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>`;
+        <div class="overflow-x-auto"><table class="w-full text-xs">
+          <thead><tr class="border-b border-gh text-[10px] uppercase text-m">
+            <th class="text-left py-1.5 pr-2 font-medium">ETF</th><th class="text-right py-1.5 px-2 font-medium">Shares</th>
+            <th class="text-right py-1.5 px-2 font-medium">Avg Cost</th><th class="text-right py-1.5 px-2 font-medium">Value</th>
+            <th class="text-right py-1.5 pl-2 font-medium">Actual / Target</th>
+          </tr></thead>
+          <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+            ${rows}
+            <tr>
+              <td class="py-2 pr-2 text-m font-medium">Core Cash Reserve (Next Top-Up)</td>
+              <td class="py-2 px-2 text-right text-m">—</td><td class="py-2 px-2 text-right text-m">—</td>
+              <td class="num py-2 px-2 text-right font-semibold text-p">${fMoney(st.core_cash_usd)}</td>
+              <td class="num py-2 pl-2 text-right text-m">${(st.core_cash_usd / Math.max(1, coreEq) * 100).toFixed(1)}%</td>
+            </tr>
+          </tbody>
+        </table></div>`;
     }
 
     function renderBooster(st, snap) {
       const boostEq = snap.booster_equity_usd || 1000;
       const stopPx = st.booster_entry_price ? st.booster_entry_price * 0.88 : 0;
-      const cooldowns = Object.entries(st.booster_cooldowns || {}).filter(([, unlock]) => unlock > (st.session_counter || 0));
-
       const body = st.booster_ticker ? `
-        <div class="gh-inset p-3.5 space-y-2.5">
+        <div class="gh-inset p-3.5 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-[10px] uppercase tracking-wider text-m font-medium">Active Trend Rider</div>
+              <div class="text-[10px] uppercase tracking-wider text-m">Active High-Beta Leader</div>
               <div class="num text-xl font-bold text-p mt-0.5">${st.booster_shares} ${st.booster_ticker}</div>
-              <div class="num text-xs text-m">Entry ${fUsd(st.booster_entry_price)} on ${st.booster_entry_date || '--'} · Held ${st.booster_sessions_held || 0}d</div>
+              <div class="num text-xs text-m">Entry ${fMoney(st.booster_entry_price)} · ${st.booster_entry_date || '--'} · Held ${st.booster_sessions_held || 0}d</div>
             </div>
-            <span class="num text-[11px] font-semibold px-2.5 py-1 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-500">
-              HARD -12% STOP ${fUsd(stopPx)}
-            </span>
+            <span class="num text-[10px] font-semibold px-2 py-1 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500">STOP -12% (${fMoney(stopPx)})</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-gh text-[11px]">
-            <div><span class="text-m">Position Cost:</span> <strong class="num text-p">${fUsd(st.booster_shares * st.booster_entry_price)}</strong></div>
-            <div><span class="text-m">Booster Cash:</span> <strong class="num text-p">${fUsd(st.booster_cash_usd)}</strong></div>
-            <div><span class="text-m">Trend Exit:</span> <strong class="num text-p">10d+ &amp; &lt; 50 SMA</strong></div>
-            <div><span class="text-m">Macro Exit:</span> <strong class="num text-p">VIX ≥ 22 / SPY ≤ 200</strong></div>
+          <!-- Visual Stop-Loss Distance Gauge -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px] num text-m">
+              <span class="text-rose-500">Stop ${fMoney(stopPx)} (-12%)</span>
+              <span class="text-p font-semibold">Entry ${fMoney(st.booster_entry_price)}</span>
+              <span class="text-emerald-500">Ratchet &gt; 25% wt</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-black/15 dark:bg-white/10 relative overflow-hidden">
+              <div class="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-rose-500/60 via-amber-500/50 to-emerald-500/60"></div>
+              <div class="absolute top-0 bottom-0 left-1/2 w-1 bg-white shadow"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-gh text-[11px] text-m">
+            <div>Booster Cash: <strong class="num text-p">${fMoney(st.booster_cash_usd)}</strong></div>
+            <div>Trend Exit: <strong class="num text-p">10d+ &amp; &lt; 50 SMA</strong></div>
           </div>
         </div>` : `
         <div class="gh-inset p-4 text-center space-y-1">
-          <div class="num text-sm font-semibold text-p">100% CASH (${fUsd(st.booster_cash_usd)})</div>
-          <div class="text-xs text-m">Waiting for RISK_ON (SPY &gt; 200 SMA, VIX &lt; 20) &amp; #1 63-day RS leader &gt; +8%.</div>
+          <div class="num text-sm font-semibold text-p">100% CASH (${fMoney(st.booster_cash_usd)})</div>
+          <div class="text-xs text-m">Waiting for RISK_ON (SPY &gt; 200 SMA, VIX &lt; 20) &amp; #1 63d RS leader &gt; +8%.</div>
         </div>`;
-
-      const cdHtml = cooldowns.length
-        ? `<div class="text-[11px] text-amber-500 num">Cooldown locked: ${cooldowns.map(([t]) => t).join(', ')} (5 sessions)</div>`
-        : `<div class="text-[11px] text-m">Pool: <span class="num text-p">TQQQ · SOXL · NVDA · PLTR · AVGO · META</span></div>`;
 
       document.getElementById('sec-booster').innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
           <div>
             <h2 class="text-sm font-semibold text-p">20% Convex Booster</h2>
-            <p class="text-[11px] text-m">Hard-firewalled bucket — can never draw from the 80% Safe Core.</p>
+            <p class="text-[11px] text-m">Hard Firewall — max loss isolated to 20% bucket, profits ratchet to Core.</p>
           </div>
-          <span class="num text-xs font-semibold text-blue-400">${fUsd(boostEq)}</span>
-        </div>
-        ${body}
-        ${cdHtml}`;
-    }
-
-    function renderGuardrails(st) {
-      const rules = [
-        ['Hard 80/20 Firewall', 'Booster can never draw from 80% Safe Core', true],
-        ['Catastrophe Stop', '-12% hard stop on Booster (≤ -2.4% total equity)', true],
-        ['Revenge Cooldown', '5-session ticker lock after any losing exit', true],
-        ['Profit Ratchet', 'Skims flat Booster > 25% permanently into Core', true],
-        ['Futu HK Fee Model', '$0.0049/sh (min $0.99) + $0.005/sh (min $1.00) + $0.003 settle', true],
-        ['Automation (0 Tokens)', 'GitHub Actions 21:00 HKT & 03:45 HKT + Telegram', true],
-      ];
-      document.getElementById('sec-guardrails').innerHTML = `
-        <div class="flex items-center justify-between pb-2 border-b border-gh">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">Active Risk Guardrails</h2>
-          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-500">ENFORCED</span>
-        </div>
-        <div class="space-y-2">
-          ${rules.map(([k, v]) => `
-            <div class="flex items-start justify-between gap-2 text-xs">
-              <div class="flex items-center gap-2">
-                <span class="text-emerald-500 font-bold">✓</span>
-                <span class="font-medium text-p">${k}</span>
-              </div>
-              <span class="text-[11px] text-m text-right">${v}</span>
-            </div>`).join('')}
-        </div>`;
-    }
-
-    function renderPerformance(st) {
-      const hist = [...(st.daily_history || [])];
-      const chrono = hist.sort((a, b) => a.date.localeCompare(b.date));
-      const rev = [...chrono].reverse();
-
-      // Compute weekly rollups from real daily_history
-      const wkMap = {};
-      for (const d of chrono) {
-        const dt = new Date(d.date + 'T00:00:00Z');
-        const jan1 = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
-        const wkNum = Math.ceil((((dt - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);
-        const key = `${dt.getUTCFullYear()}-W${String(wkNum).padStart(2, '0')}`;
-        if (!wkMap[key]) wkMap[key] = [];
-        wkMap[key].push(d);
-      }
-      const weeks = Object.entries(wkMap).map(([wk, days]) => {
-        const last = days[days.length - 1];
-        const first = days[0];
-        return { wk, start: first.date, end: last.date, sessions: days.length, eq: last.total_equity_usd, netUsd: last.net_profit_usd, netPct: last.net_pct, fees: last.total_fees_usd, regime: last.regime };
-      }).reverse();
-
-      window.__setPerfTab = (t) => { perfTab = t; renderPerformance(liveState); };
-      window.__exportCsv = () => {
-        if (!chrono.length) return;
-        const hdr = 'Date,Total_Equity_USD,Core_USD,Booster_USD,Contributed_USD,Net_Profit_USD,Net_Pct,SPY_Day_Pct,VIX,Regime,Booster_Position,Total_Fees_USD';
-        const rows = chrono.map(d => [d.date, d.total_equity_usd, d.core_equity_usd, d.booster_equity_usd, d.contributed_usd, d.net_profit_usd, d.net_pct, d.spy_day_pct, d.vix, d.regime, d.booster_position, d.total_fees_usd].join(','));
-        const blob = new Blob([[hdr, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'apex_80_20_barbell_performance.csv'; a.click(); URL.revokeObjectURL(u);
-      };
-
-      let body = '';
-      if (chrono.length === 0) {
-        body = `<div class="gh-inset p-5 text-center text-xs text-m">No daily sessions recorded yet. First snapshot logs automatically at 03:45 HKT.</div>`;
-      } else if (perfTab === 'daily') {
-        const strip = chrono.slice(-5).map(d => `
-          <div class="gh-inset p-2.5 ${d.net_pct > 0 ? 'border-emerald-500/30' : d.net_pct < 0 ? 'border-rose-500/30' : ''}">
-            <div class="flex justify-between text-[10px] text-m num"><span>${d.date.slice(5)}</span><span>VIX ${d.vix}</span></div>
-            <div class="num text-sm font-bold mt-0.5 ${d.net_pct >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fSignedPct(d.net_pct)}</div>
-            <div class="num text-[10px] text-m mt-0.5">${fUsd(d.total_equity_usd)}</div>
-          </div>`).join('');
-        const rows = rev.slice(0, 14).map(d => `
-          <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-            <td class="num py-1.5 pr-2 font-semibold text-p">${d.date}</td>
-            <td class="num py-1.5 px-2 text-right font-semibold text-p">${fUsd(d.total_equity_usd)}</td>
-            <td class="num py-1.5 px-2 text-right text-m">${fUsd(d.core_equity_usd)}</td>
-            <td class="num py-1.5 px-2 text-right text-m">${fUsd(d.booster_equity_usd)}</td>
-            <td class="num py-1.5 px-2 text-right font-semibold ${d.net_profit_usd >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fSignedUsd(d.net_profit_usd)} (${fSignedPct(d.net_pct)})</td>
-            <td class="num py-1.5 px-2 text-right text-m">${fSignedPct(d.spy_day_pct)}</td>
-            <td class="num py-1.5 px-2 text-right text-amber-500">${fUsd(d.total_fees_usd)}</td>
-            <td class="num py-1.5 pl-2 text-center text-[10px] text-p">${d.booster_position}</td>
-          </tr>`).join('');
-        body = `
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">${strip}</div>
-          <div class="overflow-x-auto"><table class="w-full text-xs">
-            <thead><tr class="border-b border-gh text-[10px] uppercase text-m">
-              <th class="text-left py-1.5 pr-2 font-medium">Date</th><th class="text-right py-1.5 px-2 font-medium">Total Equity</th>
-              <th class="text-right py-1.5 px-2 font-medium">80% Core</th><th class="text-right py-1.5 px-2 font-medium">20% Booster</th>
-              <th class="text-right py-1.5 px-2 font-medium">Cum. Net P&amp;L</th><th class="text-right py-1.5 px-2 font-medium">SPY Day</th>
-              <th class="text-right py-1.5 px-2 font-medium">Cum. Fees</th><th class="text-center py-1.5 pl-2 font-medium">Booster</th>
-            </tr></thead>
-            <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows}</tbody>
-          </table></div>`;
-      } else if (perfTab === 'weekly') {
-        const rows = weeks.map(w => `
-          <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-            <td class="num py-2 pr-2 font-semibold text-p">${w.wk}</td>
-            <td class="num py-2 px-2 text-m">${w.start.slice(5)} → ${w.end.slice(5)} (${w.sessions}d)</td>
-            <td class="num py-2 px-2 text-right font-semibold text-p">${fUsd(w.eq)}</td>
-            <td class="num py-2 px-2 text-right font-semibold ${w.netUsd >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fSignedUsd(w.netUsd)} (${fSignedPct(w.netPct)})</td>
-            <td class="num py-2 px-2 text-right text-amber-500">${fUsd(w.fees)}</td>
-            <td class="num py-2 pl-2 text-center text-[10px] text-p">${w.regime}</td>
-          </tr>`).join('');
-        body = `<div class="overflow-x-auto"><table class="w-full text-xs">
-          <thead><tr class="border-b border-gh text-[10px] uppercase text-m">
-            <th class="text-left py-1.5 pr-2 font-medium">Week</th><th class="text-left py-1.5 px-2 font-medium">Sessions</th>
-            <th class="text-right py-1.5 px-2 font-medium">Ending Equity</th><th class="text-right py-1.5 px-2 font-medium">Cum. Net P&amp;L</th>
-            <th class="text-right py-1.5 px-2 font-medium">Cum. Fees</th><th class="text-center py-1.5 pl-2 font-medium">Regime</th>
-          </tr></thead>
-          <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows}</tbody>
-        </table></div>`;
-      } else {
-        // Mon-Fri Calendar Grid
-        const cells = chrono.map(d => `
-          <div class="gh-inset p-2.5 ${d.net_pct > 0 ? 'border-emerald-500/35' : d.net_pct < 0 ? 'border-rose-500/35' : ''}">
-            <div class="num text-[10px] text-m flex justify-between"><span>${d.date}</span><span>${d.regime}</span></div>
-            <div class="num text-sm font-bold mt-1 ${d.net_pct >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fSignedPct(d.net_pct)}</div>
-            <div class="num text-[11px] text-p">${fUsd(d.total_equity_usd)}</div>
-            <div class="num text-[10px] text-m mt-0.5">${d.booster_position}</div>
-          </div>`).join('');
-        body = `<div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">${cells}</div>`;
-      }
-
-      document.getElementById('sec-perf').innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-gh">
-          <div class="flex items-center gap-2">
-            <h2 class="text-sm font-semibold text-p">Daily &amp; Weekly Performance Attribution</h2>
-            <span class="num text-[10px] font-medium px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-500">100% LIVE RECORDED</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <div class="inline-flex rounded-md border border-gh p-0.5 text-xs bg-black/5 dark:bg-white/5">
-              ${[['daily', 'Daily'], ['weekly', 'Weekly'], ['calendar', 'Calendar']].map(([id, lbl]) => `
-                <button onclick="window.__setPerfTab('${id}')" class="px-2.5 py-1 rounded font-medium transition-colors ${perfTab === id ? 'bg-blue-600 text-white' : 'text-m hover:text-p'}">${lbl}</button>
-              `).join('')}
-            </div>
-            <button onclick="window.__exportCsv()" class="gh-btn px-2.5 py-1 text-xs font-medium">Export CSV</button>
-          </div>
+          <span class="num text-xs font-semibold text-blue-400">${fMoney(boostEq)}</span>
         </div>
         ${body}`;
     }
 
-    function renderTrades(st) {
-      const trades = [...(st.trades || [])].reverse();
-      const rows = trades.length ? trades.slice(0, 15).map(tr => `
-        <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-          <td class="num py-1.5 pr-2 text-m">${tr.date}</td>
-          <td class="py-1.5 px-2">
-            <span class="num text-[10px] font-semibold px-1.5 py-0.5 rounded border ${tr.bucket === 'BOOSTER' ? 'border-blue-500/35 bg-blue-500/10 text-blue-400' : tr.bucket === 'RATCHET' ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500' : 'border-gh text-m'}">${tr.bucket}</span>
-          </td>
-          <td class="num py-1.5 px-2 font-semibold text-p">${tr.side} ${tr.shares} ${tr.ticker}</td>
-          <td class="num py-1.5 px-2 text-right text-p">${fUsd(tr.price)}</td>
-          <td class="num py-1.5 px-2 text-right text-amber-500">${fUsd(tr.fee_usd)}</td>
-          <td class="py-1.5 pl-2 text-[11px] text-m">${tr.reason}</td>
-        </tr>`).join('') : `<tr><td colspan="6" class="py-4 text-center text-m">No fills recorded yet.</td></tr>`;
-
-      document.getElementById('sec-trades').innerHTML = `
-        <div class="flex items-center justify-between pb-2 border-b border-gh">
-          <h2 class="text-sm font-semibold text-p">Live Paper Trade &amp; Futu HK Fee Ledger</h2>
-          <span class="num text-xs text-m">${trades.length} fills · Total ${fUsd(st.total_fees_usd)}</span>
+    function renderMilestone(st, snap) {
+      const eq = snap.total_equity_usd || 5000;
+      const pctGoal = Math.min(100, eq / TARGET_GOAL_USD * 100);
+      document.getElementById('sec-milestone').innerHTML = `
+        <div class="flex items-center justify-between pb-1.5 border-b border-gh">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">North Star · HK$30,000/mo Goal</h2>
+          <span class="num text-[11px] font-semibold text-blue-400">${pctGoal.toFixed(2)}%</span>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs">
-            <thead>
-              <tr class="border-b border-gh text-[10px] uppercase tracking-wider text-m">
-                <th class="text-left py-1.5 pr-2 font-medium">Date</th>
-                <th class="text-left py-1.5 px-2 font-medium">Bucket</th>
-                <th class="text-left py-1.5 px-2 font-medium">Order</th>
-                <th class="text-right py-1.5 px-2 font-medium">Price</th>
-                <th class="text-right py-1.5 px-2 font-medium">Futu Fee</th>
-                <th class="text-left py-1.5 pl-2 font-medium">Rule / Trigger</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows}</tbody>
-          </table>
+        <div class="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+          <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-500" style="width:${Math.max(2, pctGoal).toFixed(2)}%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-[10px] pt-1">
+          <div class="gh-inset p-2 border-blue-500/40">
+            <div class="font-bold text-blue-400">Phase 1 · Active</div>
+            <div class="text-m mt-0.5">M1–3: $5,000 Proof</div>
+          </div>
+          <div class="gh-inset p-2">
+            <div class="font-semibold text-p">Phase 2 · Scale</div>
+            <div class="text-m mt-0.5">M4+: +$500/mo DCA</div>
+          </div>
+          <div class="gh-inset p-2">
+            <div class="font-semibold text-p">Phase 3 · Target</div>
+            <div class="text-m mt-0.5">$308k (~HK$30k/m)</div>
+          </div>
         </div>`;
     }
 
-    function renderBacktestReference() {
+    function renderPerformanceViews(st) {
+      const chrono = [...(st.daily_history || [])].sort((a, b) => a.date.localeCompare(b.date));
+      const rev = [...chrono].reverse();
+
+      // GitHub Contribution-style 28-slot heatmap grid
+      const cells = [];
+      for (let i = 0; i < Math.max(20, chrono.length); i++) {
+        const d = chrono[i];
+        if (d) {
+          const cls = d.net_pct > 0.3 ? 'bg-emerald-500/80 border-emerald-400'
+            : d.net_pct > 0 ? 'bg-emerald-500/40 border-emerald-500/60'
+            : d.net_pct < -0.3 ? 'bg-rose-500/75 border-rose-400'
+            : d.net_pct < 0 ? 'bg-rose-500/35 border-rose-500/50'
+            : 'bg-black/10 dark:bg-white/10 border-gh';
+          cells.push(`<div class="rounded-md border p-2 ${cls}" title="${d.date}: ${fMoney(d.total_equity_usd)} (${fPct(d.net_pct)})">
+            <div class="num text-[10px] font-semibold text-p">${d.date.slice(5)}</div>
+            <div class="num text-xs font-bold text-p mt-0.5">${fPct(d.net_pct)}</div>
+          </div>`);
+        } else {
+          cells.push(`<div class="rounded-md border border-dashed border-gh p-2 opacity-40">
+            <div class="num text-[10px] text-m">Day ${i + 1}</div>
+            <div class="num text-[10px] text-m mt-0.5">—</div>
+          </div>`);
+        }
+      }
+
+      document.getElementById('sec-heatmap').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gh">
+          <div>
+            <h2 class="text-sm font-semibold text-p">GitHub-Style Session Performance Heatmap</h2>
+            <p class="text-[11px] text-m">100% live recorded sessions — fills automatically at 03:45 HKT every US trading day.</p>
+          </div>
+          <button id="btn-csv" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">Export CSV</button>
+        </div>
+        <div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2">${cells.join('')}</div>`;
+
+      document.getElementById('btn-csv').addEventListener('click', () => {
+        if (!chrono.length) return;
+        const hdr = 'Date,Total_Equity_USD,Core_USD,Booster_USD,Contributed_USD,Net_Profit_USD,Net_Pct,SPY_Day_Pct,VIX,Regime,Booster_Position,Total_Fees_USD';
+        const rows = chrono.map(d => [d.date, d.total_equity_usd, d.core_equity_usd, d.booster_equity_usd, d.contributed_usd, d.net_profit_usd, d.net_pct, d.spy_day_pct, d.vix, d.regime, d.booster_position, d.total_fees_usd].join(','));
+        const blob = new Blob([[hdr, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'apex_80_20_barbell.csv'; a.click(); URL.revokeObjectURL(u);
+      });
+
+      const rows = rev.map(d => `
+        <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
+          <td class="num py-2 pr-2 font-semibold text-p">${d.date}</td>
+          <td class="num py-2 px-2 text-right font-semibold text-p">${fMoney(d.total_equity_usd)}</td>
+          <td class="num py-2 px-2 text-right text-m">${fMoney(d.core_equity_usd)}</td>
+          <td class="num py-2 px-2 text-right text-m">${fMoney(d.booster_equity_usd)}</td>
+          <td class="num py-2 px-2 text-right font-semibold ${d.net_profit_usd >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fSigned(d.net_profit_usd)} (${fPct(d.net_pct)})</td>
+          <td class="num py-2 px-2 text-right text-m">${fPct(d.spy_day_pct)}</td>
+          <td class="num py-2 px-2 text-right text-amber-500">${fMoney(d.total_fees_usd)}</td>
+          <td class="num py-2 pl-2 text-center text-[11px] text-p">${d.booster_position}</td>
+        </tr>`).join('');
+
+      document.getElementById('sec-perf-table').innerHTML = `
+        <div class="flex items-center justify-between pb-2 border-b border-gh">
+          <h2 class="text-sm font-semibold text-p">Daily Attribution Ledger</h2>
+          <span class="num text-xs text-m">${chrono.length} recorded session(s)</span>
+        </div>
+        <div class="overflow-x-auto"><table class="w-full text-xs">
+          <thead><tr class="border-b border-gh text-[10px] uppercase text-m">
+            <th class="text-left py-1.5 pr-2 font-medium">Date</th><th class="text-right py-1.5 px-2 font-medium">Total Equity</th>
+            <th class="text-right py-1.5 px-2 font-medium">80% Core</th><th class="text-right py-1.5 px-2 font-medium">20% Booster</th>
+            <th class="text-right py-1.5 px-2 font-medium">Cum. Net P&amp;L</th><th class="text-right py-1.5 px-2 font-medium">SPY Day</th>
+            <th class="text-right py-1.5 px-2 font-medium">Cum. Fees</th><th class="text-center py-1.5 pl-2 font-medium">Booster</th>
+          </tr></thead>
+          <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows || '<tr><td colspan="8" class="py-4 text-center text-m">Awaiting Session 1 close.</td></tr>'}</tbody>
+        </table></div>`;
+    }
+
+    function renderLedgerViews(st) {
+      const trades = [...(st.trades || [])].reverse();
+      document.getElementById('sec-trades').innerHTML = `
+        <div class="flex items-center justify-between pb-2 border-b border-gh">
+          <h2 class="text-sm font-semibold text-p">GitHub-Style Paper Execution Log</h2>
+          <span class="num text-xs text-m">${trades.length} fills · Fees ${fMoney(st.total_fees_usd)}</span>
+        </div>
+        <div class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+          ${trades.map(tr => `
+            <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border ${tr.bucket === 'BOOSTER' ? 'border-blue-500/35 bg-blue-500/10 text-blue-400' : tr.bucket === 'RATCHET' ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500' : 'border-gh text-m'}">${tr.bucket}</span>
+                <div class="min-w-0">
+                  <div class="num font-semibold text-p">${tr.side} ${tr.shares} ${tr.ticker} @ ${fMoney(tr.price)}</div>
+                  <div class="text-[11px] text-m truncate">${tr.reason}</div>
+                </div>
+              </div>
+              <div class="text-right num shrink-0">
+                <div class="text-[11px] text-p font-medium">${fMoney(tr.notional_usd)}</div>
+                <div class="text-[10px] text-amber-500">${tr.date} · Fee ${fMoney(tr.fee_usd)}</div>
+              </div>
+            </div>`).join('') || '<div class="py-4 text-center text-xs text-m">No fills yet.</div>'}
+        </div>`;
+
+      const rules = [
+        ['80/20 Hard Firewall', 'Booster never draws from 80% Safe Core'],
+        ['Low-Share-Price Core', 'SPYM / QQQM / GLDM / SGOV (>93% deployed)'],
+        ['Catastrophe Stop', '-12% hard stop on Booster (≤ -2.4% total equity)'],
+        ['Revenge Cooldown', '5-session ticker lock after losing exit'],
+        ['Profit Ratchet', 'Skims flat Booster > 25% permanently into Core'],
+        ['Exact Futu HK Fees', '$0.0049/sh (min $0.99) + $0.005/sh (min $1.00) + $0.003'],
+      ];
+      document.getElementById('sec-guardrails').innerHTML = `
+        <div class="flex items-center justify-between pb-2 border-b border-gh">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">Enforced Risk Guardrails</h2>
+          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-500">ACTIVE · 0 TOKENS</span>
+        </div>
+        <div class="space-y-2">
+          ${rules.map(([k, v]) => `<div class="flex items-start justify-between gap-2 text-xs"><span class="font-medium text-p"><span class="text-emerald-500 mr-1.5">✓</span>${k}</span><span class="text-[11px] text-m text-right">${v}</span></div>`).join('')}
+        </div>`;
+
       document.getElementById('sec-backtest-ref').innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
           <h2 class="text-sm font-semibold text-p">Verified 2-Year Historical Reference</h2>
           <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">BACKTEST · NOT LIVE</span>
         </div>
-        <p class="text-[11px] text-m">
-          Real zero-lookahead 2Y simulation (<span class="num text-p">2024-12-20 → 2026-12-24</span>): <span class="num text-p">$5,000</span> flat Months 1–3 + <span class="num text-p">$500/mo</span> Months 4–24 (<span class="num text-p">$15,500</span> total in), exact Futu HK fees deducted.
-        </p>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs">
-            <thead>
-              <tr class="border-b border-gh text-[10px] uppercase text-m">
-                <th class="text-left py-1.5 pr-2 font-medium">Model</th>
-                <th class="text-right py-1.5 px-2 font-medium">2Y Final</th>
-                <th class="text-right py-1.5 px-2 font-medium">Profit</th>
-                <th class="text-right py-1.5 px-2 font-medium">Max DD</th>
-                <th class="text-right py-1.5 pl-2 font-medium">Fees</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
-              <tr class="bg-emerald-500/[0.06]">
-                <td class="py-2 pr-2 font-semibold text-p">80/20 Barbell (Active)</td>
-                <td class="num py-2 px-2 text-right font-bold text-emerald-500">$20,003</td>
-                <td class="num py-2 px-2 text-right font-semibold text-emerald-500">+$4,503</td>
-                <td class="num py-2 px-2 text-right text-p">-16.70%</td>
-                <td class="num py-2 pl-2 text-right text-m">$107</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-2 text-m">90/10 Barbell</td>
-                <td class="num py-2 px-2 text-right text-p">$18,976</td>
-                <td class="num py-2 px-2 text-right text-p">+$3,476</td>
-                <td class="num py-2 px-2 text-right text-emerald-500">-11.40%</td>
-                <td class="num py-2 pl-2 text-right text-m">$110</td>
-              </tr>
-              <tr>
-                <td class="py-2 pr-2 text-m">SPY Buy &amp; Hold (DCA)</td>
-                <td class="num py-2 px-2 text-right text-p">$18,149</td>
-                <td class="num py-2 px-2 text-right text-m">+$2,649</td>
-                <td class="num py-2 px-2 text-right text-rose-500">-18.76%</td>
-                <td class="num py-2 pl-2 text-right text-m">$44</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="gh-inset p-2.5 text-[11px] text-m flex flex-wrap justify-between gap-2 num">
-          <span>Booster Trades: <strong class="text-p">16</strong></span>
-          <span>Max Winner: <strong class="text-emerald-500">+45.3R</strong></span>
-          <span>Ratcheted: <strong class="text-emerald-500">$2,252</strong></span>
-        </div>`;
+        <p class="text-[11px] text-m">Zero-lookahead 2Y test (<span class="num text-p">2024-12-20 → 2026-12-24</span>): $5,000 M1–3 + $500/mo M4–24 ($15,500 in), exact Futu HK fees.</p>
+        <div class="overflow-x-auto"><table class="w-full text-xs">
+          <thead><tr class="border-b border-gh text-[10px] uppercase text-m"><th class="text-left py-1.5">Model</th><th class="text-right py-1.5">2Y Final</th><th class="text-right py-1.5">Profit</th><th class="text-right py-1.5">Max DD</th></tr></thead>
+          <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
+            <tr class="bg-emerald-500/[0.07]"><td class="py-2 font-semibold text-p">80/20 Barbell (Active)</td><td class="num py-2 text-right font-bold text-emerald-500">$20,003</td><td class="num py-2 text-right text-emerald-500">+$4,503</td><td class="num py-2 text-right text-p">-16.70%</td></tr>
+            <tr><td class="py-2 text-m">90/10 Barbell</td><td class="num py-2 text-right text-p">$18,976</td><td class="num py-2 text-right text-p">+$3,476</td><td class="num py-2 text-right text-emerald-500">-11.40%</td></tr>
+            <tr><td class="py-2 text-m">SPY Buy &amp; Hold (DCA)</td><td class="num py-2 text-right text-p">$18,149</td><td class="num py-2 text-right text-m">+$2,649</td><td class="num py-2 text-right text-rose-500">-18.76%</td></tr>
+          </tbody>
+        </table></div>`;
     }
 
     function renderAll(st) {
@@ -704,26 +610,25 @@
       const snap = hist[hist.length - 1] || {};
       const regime = snap.regime || 'RISK_ON';
       const vix = snap.vix ?? '--';
-      const hdrRegime = document.getElementById('hdr-regime');
-      hdrRegime.textContent = `${regime} · VIX ${vix}`;
-      hdrRegime.className = `num text-[11px] font-semibold px-2.5 py-1 rounded-full border ${
-        regime === 'RISK_ON'
-          ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500'
-          : 'border-amber-500/35 bg-amber-500/10 text-amber-500'
-      }`;
-      const syncedStr = st.synced_at_utc
+      const hdrReg = document.getElementById('hdr-regime');
+      hdrReg.textContent = `${regime} · VIX ${vix}`;
+      hdrReg.className = `num text-[11px] font-semibold px-2.5 py-1 rounded-full border ${regime === 'RISK_ON' ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500' : 'border-amber-500/35 bg-amber-500/10 text-amber-500'}`;
+      const synced = st.synced_at_utc
         ? new Date(st.synced_at_utc).toLocaleString('en-GB', { timeZone: 'Asia/Hong_Kong', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }) + ' HKT'
         : (st.last_run_date || st.started_date);
-      document.getElementById('hdr-sync').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Synced ${syncedStr}</span>`;
+      document.getElementById('hdr-sync').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${synced}</span>`;
 
-      renderKpis(st, snap);
-      renderAllocationAndCurve(st, snap);
+      const coreCount = Object.values(st.core_holdings || {}).filter(x => x > 0).length;
+      document.getElementById('badge-holdings').textContent = String(coreCount + (st.booster_ticker ? 1 : 0));
+      document.getElementById('badge-sessions').textContent = String(hist.length);
+      document.getElementById('badge-fills').textContent = String((st.trades || []).length);
+
+      renderHero(st, snap);
       renderCore(st, snap);
       renderBooster(st, snap);
-      renderGuardrails(st);
-      renderPerformance(st);
-      renderTrades(st);
-      renderBacktestReference();
+      renderMilestone(st, snap);
+      renderPerformanceViews(st);
+      renderLedgerViews(st);
     }
 
     async function loadLive() {
@@ -733,7 +638,7 @@
         liveState = await res.json();
         renderAll(liveState);
       } catch (err) {
-        document.getElementById('sec-kpis').innerHTML = `<div class="col-span-full gh-glass p-4 text-xs text-rose-500">Could not load live_state.json (${err.message}).</div>`;
+        document.getElementById('sec-hero').innerHTML = `<div class="text-xs text-rose-500">Could not load live_state.json (${err.message}).</div>`;
       }
     }
 
