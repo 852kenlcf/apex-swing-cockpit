@@ -124,6 +124,7 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(139, 148, 158, 0.35); border-radius: 999px; }
   </style>
+  <script src="https://s3.tradingview.com/tv.js"></script>
 </head>
 <body class="font-sans">
   <!-- GitHub Primer Frosted-Glass Header + Repo Navigation Tabs -->
@@ -172,14 +173,32 @@
     </div>
   </header>
 
+  <!-- Real-Time Free Market Ticker Tape (TradingView) -->
+  <div id="tv-ticker-wrap" class="border-b border-gh bg-black/15 dark:bg-black/30 overflow-hidden" style="height:44px"></div>
+
   <main class="max-w-[1400px] mx-auto px-4 py-5 space-y-4">
-    <!-- TAB 1: OVERVIEW (Bento Grid — Zero Scroll Clutter on Desktop & iPad Pro) -->
+    <!-- TAB 1: OVERVIEW (Bento Grid — Institutional Real-Time Terminal) -->
     <div id="view-overview" class="space-y-4">
       <section id="sec-hero" class="gh-glass p-5"></section>
+
+      <!-- Real-Time Interactive Candlestick Chart Terminal (TradingView Live Market Data) -->
+      <section class="gh-glass p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gh">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <h2 class="text-sm font-semibold text-p">Live Market Chart Terminal</h2>
+            <span id="chart-live-meta" class="num text-[11px] text-m"></span>
+          </div>
+          <div id="chart-symbol-pills" class="flex flex-wrap items-center gap-1"></div>
+        </div>
+        <div id="tv-advanced-chart" class="w-full rounded-lg overflow-hidden border border-gh" style="height:440px"></div>
+      </section>
+
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div id="sec-core" class="lg:col-span-7 gh-glass p-4 space-y-3"></div>
         <div class="lg:col-span-5 space-y-4">
           <div id="sec-booster" class="gh-glass p-4 space-y-3"></div>
+          <div id="sec-radar" class="gh-glass p-4 space-y-2.5"></div>
           <div id="sec-milestone" class="gh-glass p-4 space-y-2.5"></div>
         </div>
       </section>
@@ -257,6 +276,8 @@
       root.classList.toggle('dark');
       localStorage.setItem('apex_theme', root.classList.contains('dark') ? 'dark' : 'light');
       syncBtns();
+      mountTickerTape();
+      mountAdvancedChart(activeChartSym);
     });
     btnCcy.addEventListener('click', () => {
       ccy = ccy === 'USD' ? 'HKD' : 'USD';
@@ -366,10 +387,15 @@
       const rows = entries.map(([t, sh]) => {
         const meta = CORE_META[t] || { w: 25, name: t, color: '#58a6ff' };
         const avg = (st.core_avg_cost || {})[t] || 0;
-        const val = sh * avg;
+        const q = (st.live_quotes || {})[t] || {};
+        const px = q.price || avg;
+        const dayPct = q.day_pct ?? 0;
+        const val = sh * px;
+        const upnl = (px - avg) * sh;
+        const upnlPct = avg > 0 ? ((px / avg) - 1) * 100 : 0;
         const wPct = coreEq > 0 ? val / coreEq * 100 : 0;
         return `
-          <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
+          <tr onclick="window.__selectChartSymbol('${t}')" class="cursor-pointer hover:bg-black/[0.03] dark:hover:bg-white/[0.04]">
             <td class="py-2.5 pr-2">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background:${meta.color}"></span>
@@ -377,8 +403,14 @@
               </div>
             </td>
             <td class="num py-2.5 px-2 text-right font-semibold text-p">${sh}</td>
-            <td class="num py-2.5 px-2 text-right text-m">${fMoney(avg)}</td>
-            <td class="num py-2.5 px-2 text-right font-semibold text-p">${fMoney(val)}</td>
+            <td class="num py-2.5 px-2 text-right">
+              <div class="font-semibold text-p">${fMoney(px)}</div>
+              <div class="text-[10px] ${dayPct >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fPct(dayPct)} 1D</div>
+            </td>
+            <td class="num py-2.5 px-2 text-right">
+              <div class="font-semibold text-p">${fMoney(val)}</div>
+              <div class="text-[10px] ${upnl >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fSigned(upnl)} (${fPct(upnlPct)})</div>
+            </td>
             <td class="py-2.5 pl-2 text-right">
               <div class="num text-[11px] text-p">${wPct.toFixed(1)}% <span class="text-m">/ ${meta.w}%</span></div>
               <div class="w-20 ml-auto h-1.5 rounded-full bg-black/10 dark:bg-white/10 mt-1 overflow-hidden">
@@ -399,7 +431,7 @@
         <div class="overflow-x-auto"><table class="w-full text-xs">
           <thead><tr class="border-b border-gh text-[10px] uppercase text-m">
             <th class="text-left py-1.5 pr-2 font-medium">ETF</th><th class="text-right py-1.5 px-2 font-medium">Shares</th>
-            <th class="text-right py-1.5 px-2 font-medium">Avg Cost</th><th class="text-right py-1.5 px-2 font-medium">Value</th>
+            <th class="text-right py-1.5 px-2 font-medium">Live Price</th><th class="text-right py-1.5 px-2 font-medium">Mkt Val / P&amp;L</th>
             <th class="text-right py-1.5 pl-2 font-medium">Actual / Target</th>
           </tr></thead>
           <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
@@ -637,7 +669,9 @@
       renderHero(st, snap);
       renderCore(st, snap);
       renderBooster(st, snap);
+      renderBoosterRadar(st);
       renderMilestone(st, snap);
+      renderChartHeaderPills();
       renderPerformanceViews(st);
       renderLedgerViews(st);
     }
@@ -657,6 +691,121 @@
     loadLive();
     setInterval(loadLive, 60000);
 
+
+
+    // === LIVE TRADINGVIEW TICKER TAPE + INTERACTIVE ADVANCED CHART + BOOSTER RS RADAR ===
+    const TV_EXCHANGE = {
+      SPYM: 'AMEX:SPYM', QQQM: 'NASDAQ:QQQM', GLDM: 'AMEX:GLDM', SGOV: 'AMEX:SGOV',
+      AVGO: 'NASDAQ:AVGO', NVDA: 'NASDAQ:NVDA', PLTR: 'NASDAQ:PLTR', META: 'NASDAQ:META',
+      TQQQ: 'NASDAQ:TQQQ', SOXL: 'AMEX:SOXL', SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ',
+    };
+    let activeChartSym = 'AVGO';
+
+    function mountTickerTape() {
+      const wrap = document.getElementById('tv-ticker-wrap');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      const isDark = root.classList.contains('dark');
+      const s = document.createElement('script');
+      s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+      s.async = true;
+      s.textContent = JSON.stringify({
+        symbols: [
+          { proName: 'AMEX:SPY', title: 'SPY' },
+          { proName: 'NASDAQ:QQQ', title: 'QQQ' },
+          { proName: 'CBOE:VIX', title: 'VIX' },
+          { proName: 'AMEX:SPYM', title: 'SPYM (Core)' },
+          { proName: 'NASDAQ:QQQM', title: 'QQQM (Core)' },
+          { proName: 'AMEX:GLDM', title: 'GLDM (Gold)' },
+          { proName: 'AMEX:SGOV', title: 'SGOV (Cash)' },
+          { proName: 'NASDAQ:AVGO', title: 'AVGO (Booster)' },
+          { proName: 'NASDAQ:NVDA', title: 'NVDA' },
+          { proName: 'NASDAQ:PLTR', title: 'PLTR' },
+          { proName: 'NASDAQ:TQQQ', title: 'TQQQ' },
+        ],
+        showSymbolLogo: false,
+        isTransparent: true,
+        displayMode: 'adaptive',
+        colorTheme: isDark ? 'dark' : 'light',
+        locale: 'en',
+      });
+      wrap.appendChild(s);
+    }
+
+    function mountAdvancedChart(sym) {
+      activeChartSym = sym;
+      const box = document.getElementById('tv-advanced-chart');
+      if (!box) return;
+      box.innerHTML = '';
+      const isDark = root.classList.contains('dark');
+      const tvSym = TV_EXCHANGE[sym] || sym;
+      if (window.TradingView && window.TradingView.widget) {
+        new window.TradingView.widget({
+          autosize: true,
+          symbol: tvSym,
+          interval: '15',
+          timezone: 'Asia/Hong_Kong',
+          theme: isDark ? 'dark' : 'light',
+          style: '1',
+          locale: 'en',
+          backgroundColor: isDark ? '#0d1117' : '#ffffff',
+          gridColor: isDark ? 'rgba(240,246,252,0.06)' : 'rgba(31,35,40,0.06)',
+          enable_publishing: false,
+          hide_side_toolbar: false,
+          allow_symbol_change: true,
+          studies: ['MASimple@tv-basicstudies', 'MAExp@tv-basicstudies', 'RSI@tv-basicstudies'],
+          container_id: 'tv-advanced-chart',
+        });
+      }
+      renderChartHeaderPills();
+    }
+
+    function renderChartHeaderPills() {
+      const pillsEl = document.getElementById('chart-symbol-pills');
+      const metaEl = document.getElementById('chart-live-meta');
+      if (!pillsEl) return;
+      const st = liveState || {};
+      const syms = Array.from(new Set([st.booster_ticker || 'AVGO', ...Object.keys(st.core_holdings || { SPYM: 0, QQQM: 0, GLDM: 0, SGOV: 0 }), 'SPY', 'NVDA', 'PLTR', 'TQQQ']));
+      pillsEl.innerHTML = syms.map(s => `
+        <button onclick="window.__selectChartSymbol('${s}')" class="num text-[11px] font-semibold px-2 py-1 rounded border transition-colors ${activeChartSym === s ? 'bg-blue-600 border-blue-500 text-white' : 'border-gh bg-black/5 dark:bg-white/5 text-m hover:text-p'}">${s}</button>
+      `).join('');
+      const q = (st.live_quotes || {})[activeChartSym];
+      if (metaEl && q) {
+        metaEl.innerHTML = `<strong class="text-p">${activeChartSym} ${fMoney(q.price)}</strong> <span class="${q.day_pct >= 0 ? 'text-emerald-500' : 'text-rose-500'}">(${fPct(q.day_pct)})</span> · 20EMA ${fMoney(q.ema20)} · 50SMA ${fMoney(q.sma50)}`;
+      }
+    }
+
+    function renderBoosterRadar(st) {
+      const el = document.getElementById('sec-radar');
+      if (!el) return;
+      const pool = ['TQQQ', 'SOXL', 'NVDA', 'PLTR', 'AVGO', 'META'];
+      const qm = st.live_quotes || {};
+      const ranked = pool.map(t => ({ t, ...(qm[t] || {}) })).sort((a, b) => (b.ret63_pct || -999) - (a.ret63_pct || -999));
+      const rows = ranked.map(r => {
+        const isHeld = st.booster_ticker === r.t;
+        const okTrend = r.price && r.ema20 && r.sma50 && r.price > r.ema20 && r.price > r.sma50;
+        return `<tr onclick="window.__selectChartSymbol('${r.t}')" class="cursor-pointer hover:bg-black/[0.03] dark:hover:bg-white/[0.04] ${isHeld ? 'bg-blue-500/10' : ''}">
+          <td class="num py-1.5 pr-2 font-semibold text-p">${r.t} ${isHeld ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-blue-600 text-white ml-1">HELD</span>' : ''}</td>
+          <td class="num py-1.5 px-2 text-right text-p">${r.price ? fMoney(r.price) : '—'}</td>
+          <td class="num py-1.5 px-2 text-right ${(r.day_pct || 0) >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${r.day_pct != null ? fPct(r.day_pct) : '—'}</td>
+          <td class="num py-1.5 px-2 text-right font-semibold ${(r.ret63_pct || 0) >= 8 ? 'text-emerald-500' : 'text-m'}">${r.ret63_pct != null ? fPct(r.ret63_pct) : '—'}</td>
+          <td class="py-1.5 pl-2 text-center num text-[10px] ${okTrend ? 'text-emerald-500' : 'text-m'}">${r.price ? (okTrend ? '✓ PASS' : 'WAIT') : '—'}</td>
+        </tr>`;
+      }).join('');
+      el.innerHTML = `
+        <div class="flex items-center justify-between pb-1.5 border-b border-gh">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">20% Booster RS Radar (Click to Chart)</h2>
+          <span class="num text-[10px] text-m">Rule: #1 63d RS &gt; +8%</span>
+        </div>
+        <div class="overflow-x-auto"><table class="w-full text-xs">
+          <thead><tr class="border-b border-gh text-[10px] uppercase text-m"><th class="text-left py-1">Ticker</th><th class="text-right py-1">Price</th><th class="text-right py-1">1D</th><th class="text-right py-1">63d RS</th><th class="text-center py-1">Trend</th></tr></thead>
+          <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows}</tbody>
+        </table></div>`;
+    }
+
+    window.__selectChartSymbol = (s) => mountAdvancedChart(s);
+    mountTickerTape();
+    setTimeout(() => mountAdvancedChart(activeChartSym), 200);
 
     // === TAB 4: REAL FUTU OPEND CONNECTION & EXECUTION CONTROL ===
     let engineUrl = (localStorage.getItem('apex_engine_url') || 'http://127.0.0.1:8000').replace(/\/+$/, '');
