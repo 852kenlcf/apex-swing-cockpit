@@ -31,31 +31,31 @@
   "last_run_date": "2026-12-28",
   "live_quotes": {
     "SPYM": {
-      "price": 86.85,
+      "price": 86.92,
       "prev_close": 87.07,
-      "day_pct": -0.26,
+      "day_pct": -0.18,
       "ema20": 85.22,
       "sma50": 86.56,
-      "ret63_pct": -3.22
+      "ret63_pct": -3.14
     },
     "QQQM": {
-      "price": 278.82,
+      "price": 279.26,
       "prev_close": 280.38,
-      "day_pct": -0.56,
-      "ema20": 272.73,
+      "day_pct": -0.4,
+      "ema20": 272.77,
       "sma50": 276.22,
-      "ret63_pct": -7.91
+      "ret63_pct": -7.76
     },
     "GLDM": {
-      "price": 70.94,
+      "price": 70.96,
       "prev_close": 71.79,
-      "day_pct": -1.18,
+      "day_pct": -1.16,
       "ema20": 72.78,
       "sma50": 75.68,
-      "ret63_pct": -13.02
+      "ret63_pct": -13.0
     },
     "SGOV": {
-      "price": 100.38,
+      "price": 100.37,
       "prev_close": 100.37,
       "day_pct": 0.0,
       "ema20": 100.21,
@@ -63,68 +63,68 @@
       "ret63_pct": 0.99
     },
     "TQQQ": {
-      "price": 53.62,
+      "price": 53.85,
       "prev_close": 54.49,
-      "day_pct": -1.61,
-      "ema20": 51.09,
+      "day_pct": -1.17,
+      "ema20": 51.11,
       "sma50": 55.23,
-      "ret63_pct": -30.14
+      "ret63_pct": -29.83
     },
     "SOXL": {
-      "price": 37.93,
+      "price": 38.71,
       "prev_close": 38.77,
-      "day_pct": -2.16,
-      "ema20": 40.68,
-      "sma50": 55.35,
-      "ret63_pct": -73.34
+      "day_pct": -0.17,
+      "ema20": 40.75,
+      "sma50": 55.37,
+      "ret63_pct": -72.8
     },
     "NVDA": {
-      "price": 140.52,
+      "price": 141.12,
       "prev_close": 141.83,
-      "day_pct": -0.92,
-      "ema20": 140.61,
-      "sma50": 165.49,
-      "ret63_pct": -38.5
+      "day_pct": -0.5,
+      "ema20": 140.66,
+      "sma50": 165.5,
+      "ret63_pct": -38.24
     },
     "PLTR": {
-      "price": 207.02,
+      "price": 207.52,
       "prev_close": 208.16,
-      "day_pct": -0.55,
-      "ema20": 191.27,
-      "sma50": 180.71,
-      "ret63_pct": 10.42
+      "day_pct": -0.31,
+      "ema20": 191.32,
+      "sma50": 180.72,
+      "ret63_pct": 10.69
     },
     "AVGO": {
-      "price": 400.82,
+      "price": 401.23,
       "prev_close": 398.38,
-      "day_pct": 0.61,
-      "ema20": 364.8,
-      "sma50": 338.69,
-      "ret63_pct": 14.87
+      "day_pct": 0.72,
+      "ema20": 364.84,
+      "sma50": 338.7,
+      "ret63_pct": 14.99
     },
     "META": {
-      "price": 732.76,
+      "price": 729.71,
       "prev_close": 736.89,
-      "day_pct": -0.56,
-      "ema20": 686.58,
-      "sma50": 648.43,
-      "ret63_pct": 2.47
+      "day_pct": -0.97,
+      "ema20": 686.29,
+      "sma50": 648.37,
+      "ret63_pct": 2.05
     },
     "SPY": {
-      "price": 738.24,
+      "price": 738.85,
       "prev_close": 740.23,
-      "day_pct": -0.27,
-      "ema20": 724.42,
-      "sma50": 735.83,
-      "ret63_pct": -3.26
+      "day_pct": -0.19,
+      "ema20": 724.48,
+      "sma50": 735.84,
+      "ret63_pct": -3.18
     },
     "^VIX": {
-      "price": 15.82,
+      "price": 15.71,
       "prev_close": 14.82,
-      "day_pct": 6.75,
-      "ema20": 19.9,
+      "day_pct": 6.01,
+      "ema20": 19.89,
       "sma50": 21.28,
-      "ret63_pct": -1.37
+      "ret63_pct": -2.06
     }
   },
   "next_core_target": {
@@ -132,17 +132,17 @@
     "actual_weight_pct": 7.6,
     "target_weight_pct": 10.0,
     "gap_pct": 2.4,
-    "price": 100.38,
+    "price": 100.37,
     "reason": "Most underweight Core ETF (7.6% vs 10% target)"
   },
   "next_booster_target": {
     "ticker": "PLTR",
-    "price": 207.02,
-    "ret63_pct": 10.42,
+    "price": 207.52,
+    "ret63_pct": 10.69,
     "qualified": true,
     "trend_ok": true,
     "in_cooldown": false,
-    "reason": "Qualified #1 on-deck leader (63d RS +10.4%, >20EMA & 50SMA)"
+    "reason": "Qualified #1 on-deck leader (63d RS +10.7%, >20EMA & 50SMA)"
   },
   "trades": [
     {
@@ -218,18 +218,18 @@
     },
     {
       "date": "2026-12-28",
-      "total_equity_usd": 4977.28,
-      "core_equity_usd": 3974.4,
-      "booster_equity_usd": 1002.88,
+      "total_equity_usd": 4981.43,
+      "core_equity_usd": 3977.72,
+      "booster_equity_usd": 1003.71,
       "contributed_usd": 5000.0,
-      "net_profit_usd": -22.72,
-      "net_pct": -0.45,
-      "spy_day_pct": -0.27,
-      "vix": 15.82,
+      "net_profit_usd": -18.57,
+      "net_pct": -0.37,
+      "spy_day_pct": -0.19,
+      "vix": 15.71,
       "regime": "RISK_ON",
       "booster_position": "2 AVGO",
       "total_fees_usd": 10.06
     }
   ],
-  "synced_at_utc": "2026-12-28T18:31:59.397332+00:00"
+  "synced_at_utc": "2026-12-28T19:37:17.553659+00:00"
 }
