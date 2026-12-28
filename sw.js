@@ -1,4 +1,4 @@
-const CACHE = 'apex-swing-ghp-v12';
+const CACHE = 'apex-swing-ghp-v13';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.ico', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -15,7 +15,7 @@ self.addEventListener('fetch', (e) => {
   if (u.origin !== self.location.origin) return;
   if (u.pathname.endsWith('live_state.json')) return;
   e.respondWith(
-    fetch(e.request).then((r) => {
+    fetch(e.request, { cache: 'no-store' }).then((r) => {
       if (r && r.status === 200) {
         const cp = r.clone();
         caches.open(CACHE).then((c) => c.put(e.request, cp)).catch(() => {});
