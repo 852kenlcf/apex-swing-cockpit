@@ -6,7 +6,7 @@
   <title>APEX SWING — 80/20 美股反脆弱槓鈴雲端終端 (富途 HK)</title>
   <meta name="theme-color" content="#0D1117" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="APEX SWING" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
@@ -31,11 +31,11 @@
       --bg-canvas: #f3f6fa;
       --mesh-1: rgba(9, 105, 218, 0.07);
       --mesh-2: rgba(26, 127, 55, 0.05);
-      --card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.94));
-      --inset-bg: rgba(240, 244, 249, 0.90);
-      --header-bg: rgba(255, 255, 255, 0.92);
-      --glass-border: rgba(31, 35, 40, 0.11);
-      --glass-border-hi: rgba(31, 35, 40, 0.18);
+      --card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.96));
+      --inset-bg: rgba(240, 244, 249, 0.95);
+      --header-bg: #ffffff;
+      --glass-border: rgba(31, 35, 40, 0.12);
+      --glass-border-hi: rgba(31, 35, 40, 0.20);
       --ink: #1f2328;
       --muted: #59636e;
       --blue: #0969da;
@@ -45,10 +45,9 @@
       --bg-canvas: #0b0f15;
       --mesh-1: rgba(56, 139, 253, 0.11);
       --mesh-2: rgba(46, 160, 67, 0.07);
-      /* Razor-sharp Retina glass without WebKit backdrop-filter text blur on iPadOS PWA */
-      --card-bg: linear-gradient(180deg, rgba(22, 27, 35, 0.96), rgba(16, 20, 27, 0.95));
-      --inset-bg: rgba(11, 15, 21, 0.86);
-      --header-bg: rgba(16, 20, 27, 0.94);
+      --card-bg: linear-gradient(180deg, rgba(22, 27, 35, 0.98), rgba(16, 20, 27, 0.97));
+      --inset-bg: rgba(11, 15, 21, 0.92);
+      --header-bg: #10151e;
       --glass-border: rgba(240, 246, 252, 0.10);
       --glass-border-hi: rgba(240, 246, 252, 0.18);
       --ink: #e6edf3;
@@ -141,7 +140,7 @@
           <div class="flex items-center gap-1.5">
             <h1 class="text-xs sm:text-sm font-semibold tracking-tight text-p truncate">APEX 80/20 Barbell</h1>
             <span id="hdr-plan-pill" class="num text-[10px] font-medium px-1.5 py-0.5 rounded-full border border-gh text-m">$5K 雲端實測</span>
-            <span class="num text-[9px] font-semibold px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400">v13</span>
+            <span class="num text-[9px] font-semibold px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400">v14</span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] text-m">
             <span>HKT <strong id="clk-hkt" class="num text-p">--:--:--</strong></span>
@@ -190,8 +189,8 @@
     </div>
   </header>
 
-  <!-- 緊湊即時報價跑馬燈 -->
-  <div id="tv-ticker-wrap" class="shrink-0 border-b border-gh bg-black/15 dark:bg-black/30 overflow-hidden" style="height:34px"></div>
+  <!-- 原生零裁切即時報價條（點擊切換圖表 · 自動同步持有與目標標的） -->
+  <div id="tv-ticker-wrap" class="shrink-0 border-b border-gh bg-[var(--inset-bg)] overflow-x-auto flex items-center px-3 sm:px-4" style="height:32px"></div>
 
   <!-- 主內容區：永遠橫向 1 頁剛好全覽（底部預留 iPad Home 條安全邊距，絕不腰斬） -->
   <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-3 sm:px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col overflow-hidden">
@@ -843,11 +842,7 @@
 
     function syncDynamicMarketWidgets(st) {
       const list = getPortfolioWatchlist(st);
-      const sig = list.map(x => `${x.sym}:${x.role}`).join('|') + '|' + (root.classList.contains('dark') ? 'D' : 'L') + '|' + lang;
-      if (sig !== lastTapeSignature) {
-        lastTapeSignature = sig;
-        mountTickerTape(list);
-      }
+      mountTickerTape(list, st);
       if (!activeChartSym || !list.some(x => x.sym === activeChartSym)) {
         const preferred = st.booster_ticker || (list[0] && list[0].sym) || 'SPY';
         mountAdvancedChart(preferred);
@@ -856,30 +851,46 @@
       }
     }
 
-    function mountTickerTape(list) {
+    function mountTickerTape(list, st) {
       const wrap = document.getElementById('tv-ticker-wrap');
       if (!wrap) return;
-      wrap.innerHTML = '';
-      const isDark = root.classList.contains('dark');
-      const items = list || (liveState ? getPortfolioWatchlist(liveState) : [{ sym: 'SPY', role: 'SPY' }]);
-      const symbols = items.map(it => ({
-        proName: TV_EXCHANGE[it.sym] || it.sym,
-        title: `${it.sym} · ${it.role}`,
-      }));
-      symbols.push({ proName: 'CBOE:VIX', title: isZh() ? 'VIX · 恐慌' : 'VIX' });
+      const state = st || liveState || {};
+      const qm = state.live_quotes || {};
+      const items = list || (liveState ? getPortfolioWatchlist(liveState) : []);
+      const badgeTone = {
+        blue: 'text-blue-400',
+        amber: 'text-amber-400',
+        emerald: 'text-emerald-500',
+        slate: 'text-m',
+        muted: 'text-m',
+      };
 
-      const s = document.createElement('script');
-      s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
-      s.async = true;
-      s.textContent = JSON.stringify({
-        symbols,
-        showSymbolLogo: false,
-        isTransparent: true,
-        displayMode: 'compact',
-        colorTheme: isDark ? 'dark' : 'light',
-        locale: isZh() ? 'zh_TW' : 'en',
+      const chips = items.map(it => {
+        const q = qm[it.sym] || {};
+        const pxStr = q.price ? fMoney(q.price) : '—';
+        const pct = q.day_pct;
+        const pctCls = safeNum(pct) >= 0 ? 'text-emerald-500' : 'text-rose-500';
+        const pctStr = pct != null ? fPct(pct) : '';
+        return `<button type="button" onclick="window.__selectChartSymbol('${escHtml(it.sym)}')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded hover:bg-black/5 dark:hover:bg-white/5 shrink-0 transition-colors">
+          <span class="num text-[11px] font-bold text-p">${escHtml(it.sym)}</span>
+          <span class="text-[10px] ${badgeTone[it.tone] || 'text-m'}">${escHtml(it.badge)}</span>
+          <span class="num text-[11px] font-semibold text-p">${pxStr}</span>
+          ${pctStr ? `<span class="num text-[10px] font-semibold ${pctCls}">${pctStr}</span>` : ''}
+        </button>`;
       });
-      wrap.appendChild(s);
+
+      const vq = qm['^VIX'] || {};
+      if (vq.price) {
+        const vPct = safeNum(vq.day_pct, 0);
+        chips.push(`<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 shrink-0">
+          <span class="num text-[11px] font-bold text-p">VIX</span>
+          <span class="text-[10px] text-m">${isZh() ? '恐慌' : 'VOL'}</span>
+          <span class="num text-[11px] font-semibold ${vq.price < 20 ? 'text-emerald-500' : 'text-amber-500'}">${safeNum(vq.price).toFixed(2)}</span>
+          <span class="num text-[10px] ${vPct <= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fPct(vPct)}</span>
+        </span>`);
+      }
+
+      wrap.innerHTML = `<div class="max-w-[1600px] w-full mx-auto flex items-center divide-x divide-black/10 dark:divide-white/10 whitespace-nowrap">${chips.join('') || `<span class="text-[11px] text-m">${isZh() ? '載入即時報價中…' : 'Loading live quotes…'}</span>`}</div>`;
     }
 
     function mountAdvancedChart(sym) {
