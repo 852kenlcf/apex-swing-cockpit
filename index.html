@@ -166,6 +166,9 @@
       <button type="button" data-tab="ledger" class="gh-tab">
         Ledger &amp; Audit <span id="badge-fills" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">5</span>
       </button>
+      <button type="button" data-tab="futu" class="gh-tab">
+        Futu Control <span id="badge-futu" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500">STANDBY</span>
+      </button>
     </div>
   </header>
 
@@ -196,6 +199,14 @@
           <div id="sec-guardrails" class="gh-glass p-4 space-y-2.5"></div>
           <div id="sec-backtest-ref" class="gh-glass p-4 space-y-3"></div>
         </div>
+      </section>
+    </div>
+
+    <!-- TAB 4: FUTU OPEND EXECUTION & REMOTE CONTROL (PC + iPad Pro via Local / Tailscale) -->
+    <div id="view-futu" class="space-y-4 hidden">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div id="sec-futu-conn" class="lg:col-span-7 gh-glass p-4 space-y-4"></div>
+        <div id="sec-futu-guide" class="lg:col-span-5 gh-glass p-4 space-y-3"></div>
       </section>
     </div>
   </main>
@@ -259,7 +270,7 @@
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.tab;
         document.querySelectorAll('.gh-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
-        ['overview', 'performance', 'ledger'].forEach(v => {
+        ['overview', 'performance', 'ledger', 'futu'].forEach(v => {
           document.getElementById('view-' + v).classList.toggle('hidden', v !== activeTab);
         });
       });
@@ -645,6 +656,189 @@
     document.getElementById('btn-refresh').addEventListener('click', loadLive);
     loadLive();
     setInterval(loadLive, 60000);
+
+
+    // === TAB 4: REAL FUTU OPEND CONNECTION & EXECUTION CONTROL ===
+    let engineUrl = (localStorage.getItem('apex_engine_url') || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+    let futuHealth = { online: false, futuOnline: false, mode: 'OFFLINE', trdEnv: 'SIMULATE', host: '127.0.0.1:11111', msg: 'Local FastAPI engine not reachable from this device.' };
+    let routeToFutu = false;
+    let actionLog = [];
+
+    function pushLog(msg, ok = true) {
+      const ts = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Hong_Kong', hour12: false }) + ' HKT';
+      actionLog.unshift({ ts, msg, ok });
+      actionLog = actionLog.slice(0, 8);
+      renderFutuPanel();
+    }
+
+    async function probeEngine(silent = false) {
+      try {
+        const res = await fetch(`${engineUrl}/api/barbell`, { mode: 'cors', cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const f = data.futu || {};
+        futuHealth = {
+          online: true,
+          futuOnline: !!f.connected,
+          mode: f.mode || 'OFFLINE_FALLBACK',
+          trdEnv: f.trdEnv || 'SIMULATE',
+          host: `${f.host || '127.0.0.1'}:${f.port || 11111}`,
+          msg: f.message || 'Connected to APEX FastAPI engine',
+        };
+        // If local engine is live, hydrate the entire dashboard with its latest real-time state!
+        liveState = data;
+        renderAll(liveState);
+        if (!silent) pushLog(`Connected to ${engineUrl} · FutuOpenD ${futuHealth.futuOnline ? 'ONLINE (' + futuHealth.trdEnv + ')' : 'OFFLINE FALLBACK'}`);
+      } catch (e) {
+        futuHealth = {
+          online: false,
+          futuOnline: false,
+          mode: 'CLOUD_READONLY',
+          trdEnv: 'SIMULATE',
+          host: '127.0.0.1:11111',
+          msg: `Engine unreachable at ${engineUrl} (running in Cloud Paper view-only mode).`,
+        };
+        if (!silent) pushLog(`Could not reach ${engineUrl} — start launch_cockpit.bat on PC (or enter Tailscale IP on iPad Pro).`, false);
+      }
+      const badge = document.getElementById('badge-futu');
+      if (futuHealth.futuOnline) {
+        badge.textContent = futuHealth.trdEnv;
+        badge.className = 'num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500';
+      } else if (futuHealth.online) {
+        badge.textContent = 'API LIVE';
+        badge.className = 'num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-blue-500/15 text-blue-400';
+      } else {
+        badge.textContent = 'STANDBY';
+        badge.className = 'num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500';
+      }
+      renderFutuPanel();
+    }
+
+    async function callBarbellEndpoint(path, body, label) {
+      if (!futuHealth.online) return;
+      pushLog(`Sending ${label} → ${engineUrl}${path}…`);
+      try {
+        const res = await fetch(`${engineUrl}${path}`, {
+          method: 'POST',
+          mode: 'cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'HTTP ' + res.status);
+        const acts = (data.actions && data.actions.length) ? data.actions.join(' | ') : (data.message || data.status);
+        const fCount = (data.futuOrders || []).length + (data.futuOrder ? 1 : 0);
+        pushLog(`${label} OK: ${acts}${fCount ? ` · Routed ${fCount} order(s) to FutuOpenD` : ''}`);
+        await probeEngine(true);
+      } catch (err) {
+        pushLog(`${label} failed: ${err.message}`, false);
+      }
+    }
+
+    function renderFutuPanel() {
+      const connEl = document.getElementById('sec-futu-conn');
+      const guideEl = document.getElementById('sec-futu-guide');
+      if (!connEl || !guideEl) return;
+
+      const dis = !futuHealth.online ? 'disabled opacity-45 cursor-not-allowed' : '';
+      const envBadge = futuHealth.trdEnv === 'REAL'
+        ? 'border-rose-500/40 bg-rose-500/15 text-rose-500'
+        : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500';
+
+      connEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-gh">
+          <div>
+            <h2 class="text-sm font-semibold text-p">FutuOpenD Execution Bridge &amp; Live Control</h2>
+            <p class="text-[11px] text-m">Connect this dashboard to your PC engine to execute &amp; monitor orders directly in Futu HK.</p>
+          </div>
+          <span class="num text-[10px] font-semibold px-2.5 py-1 rounded-full border ${envBadge}">ENV: ${futuHealth.trdEnv}</span>
+        </div>
+
+        <div class="gh-inset p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-medium text-p">Gateway Status:</span>
+            <span class="num font-semibold ${futuHealth.futuOnline ? 'text-emerald-500' : futuHealth.online ? 'text-blue-400' : 'text-amber-500'}">
+              ${futuHealth.futuOnline ? '● FUTU OPEND CONNECTED (' + futuHealth.host + ')' : futuHealth.online ? '● ENGINE ONLINE · FUTU OPEND STANDBY' : '○ CLOUD PAPER MODE (LOCAL ENGINE OFFLINE)'}
+            </span>
+          </div>
+          <div class="text-[11px] text-m">${futuHealth.msg}</div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <input id="inp-engine-url" type="text" value="${engineUrl}" placeholder="http://127.0.0.1:8000 or http://100.x.y.z:8000"
+              class="flex-1 min-w-[220px] num text-xs px-2.5 py-1.5 rounded-md border border-gh bg-black/10 dark:bg-black/30 text-p focus:outline-none focus:border-blue-500" />
+            <button id="btn-probe-engine" type="button" class="gh-btn px-3 py-1.5 text-xs font-semibold">Test &amp; Connect</button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <label class="flex items-center gap-2 text-xs text-p select-none cursor-pointer">
+            <input id="chk-route-futu" type="checkbox" ${routeToFutu ? 'checked' : ''} ${!futuHealth.futuOnline ? 'disabled' : ''} class="rounded border-gh" />
+            <span>Route executed orders directly to <strong>FutuOpenD (${futuHealth.trdEnv})</strong></span>
+            <span class="text-[10px] text-m">(${futuHealth.futuOnline ? 'Ready' : 'Requires FutuOpenD online'})</span>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button id="btn-run-step" type="button" ${dis} class="gh-btn px-3 py-2.5 text-xs font-semibold text-left space-y-0.5">
+              <div class="text-blue-400">▶ Run 80/20 Step</div>
+              <div class="text-[10px] text-m font-normal">Evaluate Core &amp; Booster now</div>
+            </button>
+            <button id="btn-run-dca" type="button" ${dis} class="gh-btn px-3 py-2.5 text-xs font-semibold text-left space-y-0.5">
+              <div class="text-emerald-500">+$500 Monthly DCA</div>
+              <div class="text-[10px] text-m font-normal">+$400 Core / +$100 Booster</div>
+            </button>
+            <button id="btn-flatten" type="button" ${dis} class="gh-btn px-3 py-2.5 text-xs font-semibold text-left space-y-0.5 border-rose-500/35">
+              <div class="text-rose-500">■ Flatten Booster</div>
+              <div class="text-[10px] text-m font-normal">Emergency exit 20% to Cash</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="gh-inset p-3 space-y-1.5">
+          <div class="text-[10px] uppercase tracking-wider text-m font-semibold">Live Execution Console</div>
+          <div class="num text-[11px] space-y-1 max-h-36 overflow-y-auto">
+            ${actionLog.length ? actionLog.map(l => `<div class="${l.ok ? 'text-p' : 'text-rose-500'}"><span class="text-m">[${l.ts}]</span> ${l.msg}</div>`).join('') : '<div class="text-m">Standby. Connect local engine to enable live FutuOpenD order controls.</div>'}
+          </div>
+        </div>`;
+
+      guideEl.innerHTML = `
+        <div class="flex items-center justify-between pb-2 border-b border-gh">
+          <h2 class="text-sm font-semibold text-p">Mid-Jan 2027 Futu Go-Live Bridge</h2>
+          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">READY</span>
+        </div>
+        <ol class="space-y-2.5 text-xs text-m list-decimal list-inside">
+          <li><strong class="text-p">Week 1 Cloud Proof (Now → Jan 3):</strong> Watch morning &amp; night Telegram alerts + this dashboard. Zero Futu setup needed yet.</li>
+          <li><strong class="text-p">Connect Futu SIMULATE (Early Jan):</strong> Open <span class="num text-p">FutuOpenD</span> on your PC (<span class="num text-p">127.0.0.1:11111</span>, US Market, <span class="num text-p">SIMULATE</span>), double-click <span class="num text-p">launch_cockpit.bat</span>, and click <strong>Test &amp; Connect</strong> on the left.</li>
+          <li><strong class="text-p">Control from iPad Pro Anywhere:</strong> Install free <strong>Tailscale</strong> on PC + iPad Pro, enter <span class="num text-p">http://&lt;pc-tailscale-ip&gt;:8000</span> above, and control Futu directly from this iPad app.</li>
+          <li><strong class="text-p">Go Real Money (Mid-Jan):</strong> Only after SIMULATE fills match 100%, set <span class="num text-p">FUTU_TRD_ENV=REAL</span> in your local <span class="num text-p">.env</span>.</li>
+        </ol>`;
+
+      document.getElementById('btn-probe-engine').addEventListener('click', () => {
+        const val = document.getElementById('inp-engine-url').value.trim().replace(/\/+$/, '');
+        if (val) {
+          engineUrl = val;
+          localStorage.setItem('apex_engine_url', engineUrl);
+        }
+        probeEngine(false);
+      });
+      document.getElementById('chk-route-futu').addEventListener('change', (e) => {
+        routeToFutu = !!e.target.checked;
+      });
+      document.getElementById('btn-run-step').addEventListener('click', () => {
+        callBarbellEndpoint('/api/barbell/step', { dca_deposit_usd: 0, route_to_futu: routeToFutu }, 'Run 80/20 Step');
+      });
+      document.getElementById('btn-run-dca').addEventListener('click', () => {
+        if (confirm('Deploy $500 DCA ($400 to 80% Core / $100 to 20% Booster)?')) {
+          callBarbellEndpoint('/api/barbell/step', { dca_deposit_usd: 500, route_to_futu: routeToFutu }, 'Deploy $500 DCA');
+        }
+      });
+      document.getElementById('btn-flatten').addEventListener('click', () => {
+        if (confirm('EMERGENCY KILL-SWITCH: Flatten active 20% Convex Booster position to Cash now?')) {
+          callBarbellEndpoint('/api/barbell/emergency-flatten', { route_to_futu: routeToFutu }, 'Emergency Flatten Booster');
+        }
+      });
+    }
+
+    renderFutuPanel();
+    probeEngine(true);
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
