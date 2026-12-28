@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="zh-Hant" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>APEX SWING — 80/20 Barbell Cloud Cockpit (Futu HK)</title>
+  <title>APEX SWING — 80/20 美股反脆弱槓鈴雲端終端 (富途 HK)</title>
   <meta name="theme-color" content="#0D1117" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -19,7 +19,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"Noto Sans"', 'Helvetica', 'Arial', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"PingFang HK"', '"PingFang TC"', '"Noto Sans TC"', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
             mono: ['ui-monospace', 'SFMono-Regular', '"SF Mono"', 'Menlo', 'Consolas', 'monospace'],
           },
         },
@@ -31,8 +31,8 @@
       --bg-canvas: #f6f8fa;
       --mesh-1: rgba(9, 105, 218, 0.08);
       --mesh-2: rgba(26, 127, 55, 0.06);
-      --glass-bg: rgba(255, 255, 255, 0.80);
-      --glass-inset: rgba(246, 248, 250, 0.78);
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-inset: rgba(246, 248, 250, 0.80);
       --glass-border: rgba(31, 35, 40, 0.12);
       --glass-border-hi: rgba(31, 35, 40, 0.20);
       --ink: #1f2328;
@@ -47,8 +47,8 @@
       --bg-canvas: #0d1117;
       --mesh-1: rgba(56, 139, 253, 0.13);
       --mesh-2: rgba(46, 160, 67, 0.09);
-      --glass-bg: rgba(22, 27, 34, 0.72);
-      --glass-inset: rgba(13, 17, 23, 0.62);
+      --glass-bg: rgba(22, 27, 34, 0.74);
+      --glass-inset: rgba(13, 17, 23, 0.64);
       --glass-border: rgba(240, 246, 252, 0.10);
       --glass-border-hi: rgba(240, 246, 252, 0.18);
       --ink: #e6edf3;
@@ -127,7 +127,7 @@
   <script src="https://s3.tradingview.com/tv.js"></script>
 </head>
 <body class="font-sans">
-  <!-- GitHub Primer Frosted-Glass Header + Repo Navigation Tabs -->
+  <!-- GitHub 磨砂玻璃頂部導航列 -->
   <header class="gh-header sticky top-0 z-40">
     <div class="max-w-[1400px] mx-auto px-4 pt-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
@@ -135,12 +135,12 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm font-semibold tracking-tight text-p truncate">852kenlcf / apex-80-20-barbell</h1>
-            <span class="num text-[10px] font-medium px-2 py-0.5 rounded-full border border-gh text-m">$5K CLOUD PAPER</span>
+            <span id="hdr-plan-pill" class="num text-[10px] font-medium px-2 py-0.5 rounded-full border border-gh text-m">$5K 雲端模擬實測</span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[11px] text-m mt-0.5">
-            <span>HKT <strong id="clk-hkt" class="num text-p">--:--:--</strong></span>
+            <span>香港 <strong id="clk-hkt" class="num text-p">--:--:--</strong></span>
             <span>·</span>
-            <span>EST <strong id="clk-est" class="num text-p">--:--:--</strong></span>
+            <span>美東 <strong id="clk-est" class="num text-p">--:--:--</strong></span>
             <span class="hidden sm:inline">·</span>
             <span id="session-pill" class="hidden sm:inline num text-[11px]"></span>
           </div>
@@ -148,48 +148,53 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5">
-        <span id="hdr-regime" class="num text-[11px] font-semibold px-2.5 py-1 rounded-full border border-gh text-m">LOADING…</span>
+        <span id="hdr-regime" class="num text-[11px] font-semibold px-2.5 py-1 rounded-full border border-gh text-m">載入中…</span>
         <span id="hdr-sync" class="hidden md:inline-flex items-center gap-1.5 num text-[11px] text-m px-2.5 py-1 rounded-full border border-gh"></span>
-        <button id="btn-ccy" type="button" class="gh-btn px-2.5 py-1 text-xs font-semibold num" title="Switch display between USD and HKD">USD</button>
-        <button id="btn-refresh" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">↻ Sync</button>
-        <button id="btn-theme" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">☀ Light</button>
+        <button id="btn-lang" type="button" class="gh-btn px-2.5 py-1 text-xs font-semibold" title="切換繁體中文 / English">EN</button>
+        <button id="btn-ccy" type="button" class="gh-btn px-2.5 py-1 text-xs font-semibold num" title="切換美元 USD / 港元 HKD">USD</button>
+        <button id="btn-refresh" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">↻ 同步</button>
+        <button id="btn-theme" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">☀ 淺色</button>
       </div>
     </div>
 
-    <!-- GitHub-Style Underline Navigation Tabs -->
+    <!-- GitHub 風格底線分頁導航 -->
     <div class="max-w-[1400px] mx-auto px-4 mt-1 flex items-center gap-1 overflow-x-auto">
       <button type="button" data-tab="overview" class="gh-tab active">
-        Overview <span id="badge-holdings" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">5</span>
+        <span id="tab-lbl-overview">總覽</span>
+        <span id="badge-holdings" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">5</span>
       </button>
       <button type="button" data-tab="performance" class="gh-tab">
-        Performance &amp; Heatmap <span id="badge-sessions" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">1</span>
+        <span id="tab-lbl-performance">績效與熱力圖</span>
+        <span id="badge-sessions" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">0</span>
       </button>
       <button type="button" data-tab="ledger" class="gh-tab">
-        Ledger &amp; Audit <span id="badge-fills" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">5</span>
+        <span id="tab-lbl-ledger">成交與風控審計</span>
+        <span id="badge-fills" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-m">0</span>
       </button>
       <button type="button" data-tab="futu" class="gh-tab">
-        Futu Control <span id="badge-futu" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500">STANDBY</span>
+        <span id="tab-lbl-futu">富途實盤控制</span>
+        <span id="badge-futu" class="num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500">待命</span>
       </button>
       <button type="button" data-tab="guide" class="gh-tab">
-        User Guide
+        <span id="tab-lbl-guide">使用指南</span>
       </button>
     </div>
   </header>
 
-  <!-- Real-Time Free Market Ticker Tape (Auto-Synced to Owned + Next Buy Targets) -->
+  <!-- 即時免費市場報價跑馬燈（自動同步已買入 + 下個目標標的） -->
   <div id="tv-ticker-wrap" class="border-b border-gh bg-black/15 dark:bg-black/30 overflow-hidden" style="height:44px"></div>
 
   <main class="max-w-[1400px] mx-auto px-4 py-5 space-y-4">
-    <!-- TAB 1: OVERVIEW (Bento Grid — Institutional Real-Time Terminal) -->
+    <!-- 分頁 1：總覽（Bento 網格實時終端） -->
     <div id="view-overview" class="space-y-4">
       <section id="sec-hero" class="gh-glass p-5"></section>
 
-      <!-- Real-Time Interactive Candlestick Chart Terminal (Auto-Synced to Owned + Next Buy Targets) -->
+      <!-- 即時互動 K 線圖終端（自動關聯持有中與下個目標股票） -->
       <section class="gh-glass p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gh">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <h2 class="text-sm font-semibold text-p">Live Market Chart Terminal</h2>
+            <h2 id="chart-title" class="text-sm font-semibold text-p">即時市場 K 線終端</h2>
             <span id="chart-live-meta" class="num text-[11px] text-m"></span>
           </div>
           <div id="chart-symbol-pills" class="flex flex-wrap items-center gap-1.5"></div>
@@ -207,13 +212,13 @@
       </section>
     </div>
 
-    <!-- TAB 2: PERFORMANCE & GITHUB CONTRIBUTION HEATMAP -->
+    <!-- 分頁 2：績效與 GitHub 風格熱力圖 -->
     <div id="view-performance" class="space-y-4 hidden">
       <section id="sec-heatmap" class="gh-glass p-4 space-y-3"></section>
       <section id="sec-perf-table" class="gh-glass p-4 space-y-3"></section>
     </div>
 
-    <!-- TAB 3: LEDGER, GUARDRAILS & 2Y AUDIT -->
+    <!-- 分頁 3：成交紀錄、風控護欄與 2 年回測審計 -->
     <div id="view-ledger" class="space-y-4 hidden">
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div id="sec-trades" class="lg:col-span-7 gh-glass p-4 space-y-3"></div>
@@ -224,7 +229,7 @@
       </section>
     </div>
 
-    <!-- TAB 4: FUTU OPEND EXECUTION & REMOTE CONTROL (PC + iPad Pro via Local / Tailscale) -->
+    <!-- 分頁 4：富途 FutuOpenD 實盤橋接與遠端控制（PC + iPad Pro） -->
     <div id="view-futu" class="space-y-4 hidden">
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div id="sec-futu-conn" class="lg:col-span-7 gh-glass p-4 space-y-4"></div>
@@ -232,71 +237,131 @@
       </section>
     </div>
 
-    <!-- TAB 5: SIMPLE USER GUIDE & OPERATING MANUAL -->
+    <!-- 分頁 5：精簡操作手冊與使用指南 -->
     <div id="view-guide" class="space-y-4 hidden">
       <section id="sec-user-guide" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start"></section>
     </div>
   </main>
 
   <footer class="max-w-[1400px] mx-auto px-4 py-4 text-[11px] text-m flex flex-wrap items-center justify-between gap-2 border-t border-gh mt-6">
-    <span>APEX SWING · 80/20 Hard-Firewall Barbell · Exact Futu HK Fees ($1.99+ min/leg) · 0 LLM Tokens</span>
-    <span class="num">21:00 HKT &amp; 03:45 HKT Automated Cloud Sync</span>
+    <span id="ftr-left">APEX SWING · 80/20 硬防火牆反脆弱槓鈴 · 富途 HK 精算手續費 ($1.99+ 最低/邊) · 0 LLM Tokens</span>
+    <span id="ftr-right" class="num">23:00–03:00 HKT 每小時盤中同步 · 21:00 &amp; 03:45 HKT 雲端結算</span>
   </footer>
 
   <script>
   (function() {
     const FX_HKD = 7.78;
-    const TARGET_GOAL_USD = 308000; // HKD 30,000/mo (~$3,850/mo) @ 15% CAGR
+    const TARGET_GOAL_USD = 308000; // 月收 HK$30,000 (~$3,850/月) @ 15% 年化
+    const GLOBAL_DD_WARN_PCT = 12.0; // 全局最高回撤警戒線 (-12% = -$600 / $5,000)
+
     const CORE_META = {
-      SPYM: { w: 45, name: 'S&P 500 Core (0.02% ER)', color: '#2f81f7' },
-      VOO:  { w: 45, name: 'S&P 500 Core', color: '#2f81f7' },
-      QQQM: { w: 30, name: 'Nasdaq-100 Growth (0.15% ER)', color: '#58a6ff' },
-      QQQ:  { w: 30, name: 'Nasdaq-100 Growth', color: '#58a6ff' },
-      GLDM: { w: 15, name: 'Physical Gold Hedge (0.10% ER)', color: '#d29922' },
-      GLD:  { w: 15, name: 'Physical Gold Hedge', color: '#d29922' },
-      SGOV: { w: 10, name: '0-3M US T-Bills (~4.5% Yield)', color: '#3fb950' },
+      SPYM: { w: 45, zh: '標普 500 核心 (0.02% 費率)', en: 'S&P 500 Core (0.02% ER)', color: '#2f81f7' },
+      VOO:  { w: 45, zh: '標普 500 核心', en: 'S&P 500 Core', color: '#2f81f7' },
+      QQQM: { w: 30, zh: '納指 100 成長 (0.15% 費率)', en: 'Nasdaq-100 Growth (0.15% ER)', color: '#58a6ff' },
+      QQQ:  { w: 30, zh: '納指 100 成長', en: 'Nasdaq-100 Growth', color: '#58a6ff' },
+      GLDM: { w: 15, zh: '實物黃金對沖 (0.10% 費率)', en: 'Physical Gold Hedge (0.10% ER)', color: '#d29922' },
+      GLD:  { w: 15, zh: '實物黃金對沖', en: 'Physical Gold Hedge', color: '#d29922' },
+      SGOV: { w: 10, zh: '0-3月美國國債 (~4.5% 收息)', en: '0-3M US T-Bills (~4.5% Yield)', color: '#3fb950' },
+    };
+
+    const TV_EXCHANGE = {
+      SPYM: 'AMEX:SPYM', QQQM: 'NASDAQ:QQQM', GLDM: 'AMEX:GLDM', SGOV: 'NYSE:SGOV',
+      AVGO: 'NASDAQ:AVGO', NVDA: 'NASDAQ:NVDA', PLTR: 'NASDAQ:PLTR', META: 'NASDAQ:META',
+      TQQQ: 'NASDAQ:TQQQ', SOXL: 'AMEX:SOXL', SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ',
     };
 
     let liveState = null;
     let activeTab = 'overview';
-    let perfMode = 'daily';
+    let lang = localStorage.getItem('apex_lang') || 'zh'; // 預設繁體中文
     let ccy = localStorage.getItem('apex_ccy') || 'USD';
+    let activeChartSym = null;
+    let lastTapeSignature = '';
 
-    const conv = (v) => Number(v || 0) * (ccy === 'HKD' ? FX_HKD : 1);
+    const isZh = () => lang === 'zh';
+    const safeNum = (v, fb = 0) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : fb;
+    };
+    const escHtml = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    const conv = (v) => safeNum(v, 0) * (ccy === 'HKD' ? FX_HKD : 1);
     const sym = () => (ccy === 'HKD' ? 'HK$' : '$');
     const fMoney = (v, dec = 2) => `${sym()}${conv(v).toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
-    const fSigned = (v) => `${v > 0 ? '+' : v < 0 ? '-' : ''}${sym()}${Math.abs(conv(v)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    const fPct = (v) => `${v > 0 ? '+' : ''}${Number(v || 0).toFixed(2)}%`;
+    const fSigned = (v) => {
+      const n = safeNum(v, 0);
+      return `${n > 0 ? '+' : n < 0 ? '-' : ''}${sym()}${Math.abs(conv(n)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    };
+    const fPct = (v) => {
+      const n = safeNum(v, 0);
+      return `${n > 0 ? '+' : ''}${n.toFixed(2)}%`;
+    };
 
-    // Theme + Currency toggles
+    // 主題、語言與貨幣切換
     const root = document.documentElement;
     if (localStorage.getItem('apex_theme') === 'light') root.classList.remove('dark');
     const btnTheme = document.getElementById('btn-theme');
     const btnCcy = document.getElementById('btn-ccy');
-    function syncBtns() {
+    const btnLang = document.getElementById('btn-lang');
+    const btnRefresh = document.getElementById('btn-refresh');
+
+    function syncStaticChrome() {
       const dark = root.classList.contains('dark');
-      btnTheme.textContent = dark ? '☀ Light' : '☾ Dark';
+      document.documentElement.lang = isZh() ? 'zh-Hant' : 'en';
+      btnTheme.textContent = dark ? (isZh() ? '☀ 淺色' : '☀ Light') : (isZh() ? '☾ 深色' : '☾ Dark');
       btnCcy.textContent = ccy;
+      btnLang.textContent = isZh() ? 'EN' : '繁中';
+      btnRefresh.textContent = isZh() ? '↻ 同步' : '↻ Sync';
       document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0D1117' : '#F6F8FA');
+
+      document.getElementById('hdr-plan-pill').textContent = isZh() ? '$5K 雲端模擬實測' : '$5K CLOUD PAPER';
+      document.getElementById('tab-lbl-overview').textContent = isZh() ? '總覽' : 'Overview';
+      document.getElementById('tab-lbl-performance').textContent = isZh() ? '績效與熱力圖' : 'Performance & Heatmap';
+      document.getElementById('tab-lbl-ledger').textContent = isZh() ? '成交與風控審計' : 'Ledger & Audit';
+      document.getElementById('tab-lbl-futu').textContent = isZh() ? '富途實盤控制' : 'Futu Control';
+      document.getElementById('tab-lbl-guide').textContent = isZh() ? '使用指南' : 'User Guide';
+      document.getElementById('chart-title').textContent = isZh() ? '即時市場 K 線終端' : 'Live Market Chart Terminal';
+      document.getElementById('ftr-left').textContent = isZh()
+        ? 'APEX SWING · 80/20 硬防火牆反脆弱槓鈴 · 富途 HK 精算手續費 ($1.99+ 最低/邊) · 0 LLM Tokens'
+        : 'APEX SWING · 80/20 Hard-Firewall Barbell · Exact Futu HK Fees ($1.99+ min/leg) · 0 LLM Tokens';
+      document.getElementById('ftr-right').textContent = isZh()
+        ? '23:00–03:00 HKT 每小時盤中同步 · 21:00 & 03:45 HKT 雲端結算'
+        : '23:00–03:00 HKT Hourly Live Sync · 21:00 & 03:45 HKT Settlement';
     }
-    syncBtns();
+    syncStaticChrome();
+
     btnTheme.addEventListener('click', () => {
       root.classList.toggle('dark');
       localStorage.setItem('apex_theme', root.classList.contains('dark') ? 'dark' : 'light');
-      syncBtns();
+      syncStaticChrome();
       lastTapeSignature = '';
       if (liveState) syncDynamicMarketWidgets(liveState);
       else mountTickerTape();
       if (activeChartSym) mountAdvancedChart(activeChartSym);
     });
+
+    btnLang.addEventListener('click', () => {
+      lang = isZh() ? 'en' : 'zh';
+      localStorage.setItem('apex_lang', lang);
+      syncStaticChrome();
+      updateClocks();
+      lastTapeSignature = '';
+      if (liveState) renderAll(liveState);
+      if (activeChartSym) mountAdvancedChart(activeChartSym);
+      renderFutuPanel();
+    });
+
     btnCcy.addEventListener('click', () => {
       ccy = ccy === 'USD' ? 'HKD' : 'USD';
       localStorage.setItem('apex_ccy', ccy);
-      syncBtns();
+      syncStaticChrome();
       if (liveState) renderAll(liveState);
     });
 
-    // GitHub Underline Tabs
+    // 分頁切換
     document.querySelectorAll('.gh-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.tab;
@@ -307,7 +372,7 @@
       });
     });
 
-    // Live HKT + EST Clocks
+    // 即時香港 + 美東雙時鐘
     function updateClocks() {
       const now = new Date();
       const fmt = (tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
@@ -318,76 +383,98 @@
       const mins = Number(parts.find(p => p.type === 'hour')?.value || 0) * 60 + Number(parts.find(p => p.type === 'minute')?.value || 0);
       const open = wk !== 'Sat' && wk !== 'Sun' && mins >= 570 && mins < 960;
       document.getElementById('session-pill').innerHTML = open
-        ? `<span class="text-emerald-500 font-semibold">● US REGULAR OPEN</span>`
-        : `<span class="text-m">○ US CLOSED · Next Cloud Sync 21:00 / 03:45 HKT</span>`;
+        ? `<span class="text-emerald-500 font-semibold">${isZh() ? '● 美股核心盤交易中' : '● US REGULAR OPEN'}</span>`
+        : `<span class="text-m">${isZh() ? '○ 美股休市 · 雲端同步 21:00 / 03:45 HKT' : '○ US CLOSED · Cloud Sync 21:00 / 03:45 HKT'}</span>`;
     }
     updateClocks();
     setInterval(updateClocks, 1000);
 
     function renderHero(st, snap) {
-      const eq = snap.total_equity_usd ?? st.initial_capital_usd ?? 5000;
-      const contrib = st.total_contributed_usd || 5000;
-      const netUsd = snap.net_profit_usd ?? (eq - contrib);
-      const netPct = snap.net_pct ?? 0;
-      const coreEq = snap.core_equity_usd ?? 4000;
-      const boostEq = snap.booster_equity_usd ?? 1000;
-      const totalCash = (st.core_cash_usd || 0) + (st.booster_cash_usd || 0);
-      const deployedPct = eq > 0 ? ((eq - totalCash) / eq * 100) : 0;
+      const eq = Math.max(0.01, safeNum(snap.total_equity_usd ?? st.initial_capital_usd, 5000));
+      const contrib = Math.max(0.01, safeNum(st.total_contributed_usd, 5000));
+      const netUsd = safeNum(snap.net_profit_usd, eq - contrib);
+      const netPct = safeNum(snap.net_pct, ((eq / contrib) - 1) * 100);
+      const coreEq = safeNum(snap.core_equity_usd, 4000);
+      const boostEq = safeNum(snap.booster_equity_usd, 1000);
+      const totalCash = safeNum(st.core_cash_usd) + safeNum(st.booster_cash_usd);
+      const deployedPct = Math.max(0, Math.min(100, ((eq - totalCash) / eq) * 100));
       const lq = st.live_quotes || {};
 
-      // Allocation bar segments (100% Live Mark-to-Market)
+      // 全局最高回撤安全監控（對比 -12% 警戒紅線）
+      const hist = st.daily_history || [];
+      const peakEq = Math.max(contrib, ...hist.map(h => safeNum(h.total_equity_usd, contrib)), eq);
+      const ddPct = peakEq > 0 ? Math.min(0, ((eq / peakEq) - 1) * 100) : 0;
+      const ddUsedRatio = Math.min(100, Math.abs(ddPct) / GLOBAL_DD_WARN_PCT * 100);
+      const ddSafe = Math.abs(ddPct) < 8.0;
+
+      // 即時市值倉位分佈條
       const segs = [];
       for (const [t, sh] of Object.entries(st.core_holdings || {})) {
-        const px = (lq[t] && lq[t].price) || (st.core_avg_cost || {})[t] || 0;
-        const val = sh * px;
+        const px = safeNum((lq[t] && lq[t].price) || (st.core_avg_cost || {})[t], 0);
+        const val = safeNum(sh) * px;
         if (val > 0) segs.push({ label: t, val, pct: val / eq * 100, color: (CORE_META[t] || {}).color || '#58a6ff' });
       }
-      if (st.core_cash_usd > 0) segs.push({ label: 'Core Cash', val: st.core_cash_usd, pct: st.core_cash_usd / eq * 100, color: '#6e7681' });
-      const bPx = st.booster_ticker ? ((lq[st.booster_ticker] && lq[st.booster_ticker].price) || st.booster_entry_price || 0) : 0;
-      const bVal = st.booster_ticker ? st.booster_shares * bPx : 0;
-      if (bVal > 0) segs.push({ label: `Booster ${st.booster_ticker}`, val: bVal, pct: bVal / eq * 100, color: '#a371f7' });
-      if (st.booster_cash_usd > 0) segs.push({ label: 'Booster Cash', val: st.booster_cash_usd, pct: st.booster_cash_usd / eq * 100, color: '#484f58' });
+      if (safeNum(st.core_cash_usd) > 0) {
+        segs.push({ label: isZh() ? '核心現金' : 'Core Cash', val: st.core_cash_usd, pct: st.core_cash_usd / eq * 100, color: '#6e7681' });
+      }
+      const bPx = st.booster_ticker ? safeNum((lq[st.booster_ticker] && lq[st.booster_ticker].price) || st.booster_entry_price, 0) : 0;
+      const bVal = st.booster_ticker ? safeNum(st.booster_shares) * bPx : 0;
+      if (bVal > 0) {
+        segs.push({ label: `${isZh() ? '進取' : 'Booster'} ${st.booster_ticker}`, val: bVal, pct: bVal / eq * 100, color: '#a371f7' });
+      }
+      if (safeNum(st.booster_cash_usd) > 0) {
+        segs.push({ label: isZh() ? '進取現金' : 'Booster Cash', val: st.booster_cash_usd, pct: st.booster_cash_usd / eq * 100, color: '#484f58' });
+      }
 
-      // Live SVG Equity Curve
-      const hist = st.daily_history || [];
+      // 即時 SVG 權益曲線
       let spark = '';
       if (hist.length >= 2) {
-        const vals = hist.map(h => h.total_equity_usd);
-        const mn = Math.min(...vals, contrib) * 0.995, mx = Math.max(...vals, contrib) * 1.005;
+        const vals = hist.map(h => safeNum(h.total_equity_usd, contrib));
+        const mn = Math.min(...vals, contrib) * 0.995;
+        const mx = Math.max(...vals, contrib) * 1.005;
         const W = 420, H = 88, pad = 6;
-        const pts = hist.map((h, i) => `${(pad + i / (hist.length - 1) * (W - pad * 2)).toFixed(1)},${(H - pad - (h.total_equity_usd - mn) / Math.max(1, mx - mn) * (H - pad * 2)).toFixed(1)}`).join(' ');
+        const pts = hist.map((h, i) => `${(pad + i / (hist.length - 1) * (W - pad * 2)).toFixed(1)},${(H - pad - (safeNum(h.total_equity_usd, contrib) - mn) / Math.max(1, mx - mn) * (H - pad * 2)).toFixed(1)}`).join(' ');
         const col = netUsd >= 0 ? '#3fb950' : '#f85149';
         spark = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-24"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.28"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${pad},${H-pad} ${pts} ${W-pad},${H-pad}" fill="url(#g1)"/><polyline fill="none" stroke="${col}" stroke-width="2.2" points="${pts}"/></svg>`;
       } else {
         spark = `<div class="gh-inset px-3.5 py-3 text-xs flex items-center justify-between gap-3">
-          <div><div class="font-semibold text-p">Week 1 Live · Session 1 Initialized</div><div class="text-[11px] text-m mt-0.5">Curve plots automatically after each US session snapshot.</div></div>
-          <span class="num text-xs font-bold text-emerald-500 shrink-0">${deployedPct.toFixed(1)}% Deployed</span>
+          <div><div class="font-semibold text-p">${isZh() ? '第 1 週實測啟動 · 首日已建倉' : 'Week 1 Live · Session 1 Initialized'}</div><div class="text-[11px] text-m mt-0.5">${isZh() ? '美股盤中每小時自動更新，累積 2 個交易日起自動繪製曲線。' : 'Auto-plots after 2 US sessions.'}</div></div>
+          <span class="num text-xs font-bold text-emerald-500 shrink-0">${deployedPct.toFixed(1)}% ${isZh() ? '已配置' : 'Deployed'}</span>
         </div>`;
       }
 
       document.getElementById('sec-hero').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div class="lg:col-span-5 space-y-2">
-            <div class="text-[11px] font-medium uppercase tracking-wider text-m">Live Paper Net Worth (${ccy})</div>
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-m">${isZh() ? `即時模擬總資產 (${ccy})` : `Live Paper Net Worth (${ccy})`}</div>
             <div class="flex flex-wrap items-baseline gap-3">
               <div class="num text-3xl sm:text-4xl font-bold text-p tracking-tight">${fMoney(eq)}</div>
               <span class="num text-xs font-semibold px-2 py-0.5 rounded-full border ${netUsd >= 0 ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500' : 'border-rose-500/35 bg-rose-500/10 text-rose-500'}">${fSigned(netUsd)} (${fPct(netPct)})</span>
             </div>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-m num pt-1">
-              <span>Core: <strong class="text-p">${fMoney(coreEq)}</strong></span>
-              <span>Booster: <strong class="text-blue-400">${fMoney(boostEq)}</strong></span>
-              <span>Fees: <strong class="text-amber-500">${fMoney(st.total_fees_usd)}</strong></span>
-              <span>Ratcheted: <strong class="text-emerald-500">${fMoney(st.total_ratcheted_usd)}</strong></span>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-m num pt-0.5">
+              <span>${isZh() ? '80% 核心' : 'Core'}: <strong class="text-p">${fMoney(coreEq)}</strong></span>
+              <span>${isZh() ? '20% 進取' : 'Booster'}: <strong class="text-blue-400">${fMoney(boostEq)}</strong></span>
+              <span>${isZh() ? '富途費用' : 'Fees'}: <strong class="text-amber-500">${fMoney(st.total_fees_usd)}</strong></span>
+              <span>${isZh() ? '棘輪鎖利' : 'Ratcheted'}: <strong class="text-emerald-500">${fMoney(st.total_ratcheted_usd)}</strong></span>
+            </div>
+            <div class="pt-1 space-y-1">
+              <div class="flex items-center justify-between text-[10px] num">
+                <span class="text-m">${isZh() ? '全局回撤安全緩衝 (警戒線 -12%)' : 'Global Drawdown Buffer (-12% Limit)'}</span>
+                <span class="${ddSafe ? 'text-emerald-500' : 'text-rose-500'} font-semibold">${ddPct.toFixed(2)}% / -12.0%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full ${ddSafe ? 'bg-emerald-500' : 'bg-rose-500'}" style="width:${Math.max(3, ddUsedRatio).toFixed(1)}%"></div>
+              </div>
             </div>
           </div>
           <div class="lg:col-span-7 space-y-3">
             ${spark}
             <div class="space-y-1.5">
               <div class="w-full h-2.5 rounded-full overflow-hidden flex gap-0.5 bg-black/10 dark:bg-white/5">
-                ${segs.map(s => `<div style="width:${s.pct.toFixed(2)}%;background:${s.color}" class="h-full first:rounded-l-full last:rounded-r-full" title="${s.label}: ${fMoney(s.val)} (${s.pct.toFixed(1)}%)"></div>`).join('')}
+                ${segs.map(s => `<div style="width:${s.pct.toFixed(2)}%;background:${s.color}" class="h-full first:rounded-l-full last:rounded-r-full" title="${escHtml(s.label)}: ${fMoney(s.val)} (${s.pct.toFixed(1)}%)"></div>`).join('')}
               </div>
               <div class="flex flex-wrap gap-x-3.5 gap-y-1">
-                ${segs.map(s => `<span class="inline-flex items-center gap-1.5 text-[11px] text-m"><span class="w-2 h-2 rounded-full" style="background:${s.color}"></span><span class="text-p font-medium">${s.label}</span><span class="num">${s.pct.toFixed(1)}%</span></span>`).join('')}
+                ${segs.map(s => `<span class="inline-flex items-center gap-1.5 text-[11px] text-m"><span class="w-2 h-2 rounded-full" style="background:${s.color}"></span><span class="text-p font-medium">${escHtml(s.label)}</span><span class="num">${s.pct.toFixed(1)}%</span></span>`).join('')}
               </div>
             </div>
           </div>
@@ -395,32 +482,32 @@
     }
 
     function renderCore(st, snap) {
-      const coreEq = snap.core_equity_usd || 4000;
+      const coreEq = Math.max(0.01, safeNum(snap.core_equity_usd, 4000));
       const entries = Object.entries(st.core_holdings || {});
       const nextCoreSym = (st.next_core_target && st.next_core_target.ticker) || '';
       const rows = entries.map(([t, sh]) => {
-        const meta = CORE_META[t] || { w: 25, name: t, color: '#58a6ff' };
-        const avg = (st.core_avg_cost || {})[t] || 0;
+        const meta = CORE_META[t] || { w: 25, zh: t, en: t, color: '#58a6ff' };
+        const avg = safeNum((st.core_avg_cost || {})[t], 0);
         const q = (st.live_quotes || {})[t] || {};
-        const px = q.price || avg;
-        const dayPct = q.day_pct ?? 0;
-        const val = sh * px;
-        const upnl = (px - avg) * sh;
+        const px = safeNum(q.price, avg);
+        const dayPct = safeNum(q.day_pct, 0);
+        const val = safeNum(sh) * px;
+        const upnl = (px - avg) * safeNum(sh);
         const upnlPct = avg > 0 ? ((px / avg) - 1) * 100 : 0;
-        const wPct = coreEq > 0 ? val / coreEq * 100 : 0;
+        const wPct = val / coreEq * 100;
         const isNext = t === nextCoreSym;
         return `
-          <tr onclick="window.__selectChartSymbol('${t}')" class="cursor-pointer hover:bg-black/[0.03] dark:hover:bg-white/[0.04] ${isNext ? 'bg-emerald-500/[0.05]' : ''}">
+          <tr onclick="window.__selectChartSymbol('${escHtml(t)}')" class="cursor-pointer hover:bg-black/[0.03] dark:hover:bg-white/[0.04] ${isNext ? 'bg-emerald-500/[0.05]' : ''}">
             <td class="py-2.5 pr-2">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background:${meta.color}"></span>
                 <div>
-                  <div class="num font-semibold text-p flex items-center gap-1.5">${t} ${isNext ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">NEXT DCA</span>' : ''}</div>
-                  <div class="text-[10px] text-m">${meta.name}</div>
+                  <div class="num font-semibold text-p flex items-center gap-1.5">${escHtml(t)} ${isNext ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">${isZh() ? '下個定投' : 'NEXT DCA'}</span>` : ''}</div>
+                  <div class="text-[10px] text-m">${isZh() ? meta.zh : meta.en}</div>
                 </div>
               </div>
             </td>
-            <td class="num py-2.5 px-2 text-right font-semibold text-p">${sh}</td>
+            <td class="num py-2.5 px-2 text-right font-semibold text-p">${safeNum(sh)}</td>
             <td class="num py-2.5 px-2 text-right">
               <div class="font-semibold text-p">${fMoney(px)}</div>
               <div class="text-[10px] ${dayPct >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fPct(dayPct)} 1D</div>
@@ -441,81 +528,82 @@
       document.getElementById('sec-core').innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
           <div>
-            <h2 class="text-sm font-semibold text-p">80% Safe All-Weather Core</h2>
-            <p class="text-[11px] text-m">Low-share-price ETFs eliminate cash drag · Zero-sell DCA buys single most underweight ETF.</p>
+            <h2 class="text-sm font-semibold text-p">${isZh() ? '80% 穩健全天候核心倉' : '80% Safe All-Weather Core'}</h2>
+            <p class="text-[11px] text-m">${isZh() ? '低股價 ETF 消除現金閒置 · 零賣出定投自動買入最低權重 ETF（點擊列切換圖表）。' : 'Low-share-price ETFs eliminate cash drag · Zero-sell DCA buys single most underweight ETF.'}</p>
           </div>
           <span class="num text-xs font-semibold text-emerald-500">${fMoney(coreEq)}</span>
         </div>
         <div class="overflow-x-auto"><table class="w-full text-xs">
           <thead><tr class="border-b border-gh text-[10px] uppercase text-m">
-            <th class="text-left py-1.5 pr-2 font-medium">ETF</th><th class="text-right py-1.5 px-2 font-medium">Shares</th>
-            <th class="text-right py-1.5 px-2 font-medium">Live Price</th><th class="text-right py-1.5 px-2 font-medium">Mkt Val / P&amp;L</th>
-            <th class="text-right py-1.5 pl-2 font-medium">Actual / Target</th>
+            <th class="text-left py-1.5 pr-2 font-medium">ETF</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? '股數' : 'Shares'}</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? '即時價' : 'Live Price'}</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? '市值 / 盈虧' : 'Mkt Val / P&L'}</th>
+            <th class="text-right py-1.5 pl-2 font-medium">${isZh() ? '實際 / 目標' : 'Actual / Target'}</th>
           </tr></thead>
           <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
             ${rows}
             <tr>
-              <td class="py-2 pr-2 text-m font-medium">Core Cash Reserve (Next Top-Up ≥ $350)</td>
+              <td class="py-2 pr-2 text-m font-medium">${isZh() ? '核心現金儲備（達 $350 自動補倉）' : 'Core Cash Reserve (Next Top-Up ≥ $350)'}</td>
               <td class="py-2 px-2 text-right text-m">—</td><td class="py-2 px-2 text-right text-m">—</td>
               <td class="num py-2 px-2 text-right font-semibold text-p">${fMoney(st.core_cash_usd)}</td>
-              <td class="num py-2 pl-2 text-right text-m">${(st.core_cash_usd / Math.max(1, coreEq) * 100).toFixed(1)}%</td>
+              <td class="num py-2 pl-2 text-right text-m">${(safeNum(st.core_cash_usd) / coreEq * 100).toFixed(1)}%</td>
             </tr>
           </tbody>
         </table></div>`;
     }
 
     function renderBooster(st, snap) {
-      const boostEq = snap.booster_equity_usd || 1000;
-      const stopPx = st.booster_entry_price ? st.booster_entry_price * 0.88 : 0;
+      const boostEq = safeNum(snap.booster_equity_usd, 1000);
+      const entryPx = safeNum(st.booster_entry_price, 0);
+      const stopPx = entryPx > 0 ? entryPx * 0.88 : 0;
       const bq = st.booster_ticker ? ((st.live_quotes || {})[st.booster_ticker] || {}) : {};
-      const livePx = bq.price || st.booster_entry_price || 0;
-      const upnlUsd = st.booster_ticker ? (livePx - st.booster_entry_price) * st.booster_shares : 0;
-      const upnlPct = st.booster_entry_price > 0 ? ((livePx / st.booster_entry_price) - 1) * 100 : 0;
-      const stopBufPct = livePx > 0 ? ((livePx - stopPx) / livePx) * 100 : 12;
-      // Map [-12% .. +24%] onto [0% .. 100%] gauge track (Entry 0% = 33.3% from left)
+      const livePx = safeNum(bq.price, entryPx);
+      const upnlUsd = st.booster_ticker ? (livePx - entryPx) * safeNum(st.booster_shares) : 0;
+      const upnlPct = entryPx > 0 ? ((livePx / entryPx) - 1) * 100 : 0;
+      const stopBufPct = livePx > 0 ? Math.max(0, ((livePx - stopPx) / livePx) * 100) : 12;
       const markerPos = Math.max(2, Math.min(98, ((upnlPct + 12) / 36) * 100));
 
       const body = st.booster_ticker ? `
-        <div onclick="window.__selectChartSymbol('${st.booster_ticker}')" class="gh-inset p-3.5 space-y-3 cursor-pointer hover:border-blue-500/40 transition-colors">
+        <div onclick="window.__selectChartSymbol('${escHtml(st.booster_ticker)}')" class="gh-inset p-3.5 space-y-3 cursor-pointer hover:border-blue-500/40 transition-colors">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-[10px] uppercase tracking-wider text-m">Active High-Beta Leader (Click to Chart)</div>
-              <div class="flex items-baseline gap-2 mt-0.5">
-                <span class="num text-xl font-bold text-p">${st.booster_shares} ${st.booster_ticker}</span>
+              <div class="text-[10px] uppercase tracking-wider text-m">${isZh() ? '現役高貝塔領漲龍頭（點擊看圖）' : 'Active High-Beta Leader (Click to Chart)'}</div>
+              <div class="flex flex-wrap items-baseline gap-2 mt-0.5">
+                <span class="num text-xl font-bold text-p">${safeNum(st.booster_shares)} ${escHtml(st.booster_ticker)}</span>
                 <span class="num text-xs font-semibold ${upnlUsd >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fMoney(livePx)} (${fSigned(upnlUsd)} / ${fPct(upnlPct)})</span>
               </div>
-              <div class="num text-xs text-m">Entry ${fMoney(st.booster_entry_price)} · ${st.booster_entry_date || '--'} · Held ${st.booster_sessions_held || 0}d</div>
+              <div class="num text-xs text-m">${isZh() ? '買入價' : 'Entry'} ${fMoney(entryPx)} · ${escHtml(st.booster_entry_date || '--')} · ${isZh() ? `持有 ${safeNum(st.booster_sessions_held)} 日` : `Held ${safeNum(st.booster_sessions_held)}d`}</div>
             </div>
-            <span class="num text-[10px] font-semibold px-2 py-1 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500">STOP -12% (${fMoney(stopPx)})</span>
+            <span class="num text-[10px] font-semibold px-2 py-1 rounded-full border border-rose-500/35 bg-rose-500/10 text-rose-500">${isZh() ? '硬止蝕' : 'STOP'} -12% (${fMoney(stopPx)})</span>
           </div>
-          <!-- Dynamic Live Stop-Loss Distance Gauge -->
           <div class="space-y-1">
             <div class="flex justify-between text-[10px] num text-m">
-              <span class="text-rose-500">Stop ${fMoney(stopPx)} (-12%)</span>
-              <span class="text-p font-semibold">Buffer +${stopBufPct.toFixed(1)}% to Stop</span>
-              <span class="text-emerald-500">Ratchet &gt; 25% wt</span>
+              <span class="text-rose-500">${isZh() ? '止蝕' : 'Stop'} ${fMoney(stopPx)} (-12%)</span>
+              <span class="text-p font-semibold">${isZh() ? `距止蝕緩衝 +${stopBufPct.toFixed(1)}%` : `Buffer +${stopBufPct.toFixed(1)}% to Stop`}</span>
+              <span class="text-emerald-500">${isZh() ? '鎖利 > 25% 權重' : 'Ratchet > 25% wt'}</span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-black/15 dark:bg-white/10 relative overflow-hidden">
               <div class="absolute inset-0 bg-gradient-to-r from-rose-500/55 via-amber-500/40 to-emerald-500/55"></div>
-              <div class="absolute top-0 bottom-0 w-0.5 bg-white/40" style="left:33.3%" title="Entry Price"></div>
-              <div class="absolute top-0 bottom-0 w-1.5 -ml-[3px] rounded-full bg-white shadow-md ring-2 ring-blue-500" style="left:${markerPos.toFixed(1)}%" title="Live Price: ${fMoney(livePx)} (${fPct(upnlPct)})"></div>
+              <div class="absolute top-0 bottom-0 w-0.5 bg-white/40" style="left:33.3%" title="${isZh() ? '買入成本位' : 'Entry Price'}"></div>
+              <div class="absolute top-0 bottom-0 w-1.5 -ml-[3px] rounded-full bg-white shadow-md ring-2 ring-blue-500" style="left:${markerPos.toFixed(1)}%" title="${fMoney(livePx)} (${fPct(upnlPct)})"></div>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-2 border-t border-gh text-[11px] text-m">
-            <div>Booster Cash: <strong class="num text-p">${fMoney(st.booster_cash_usd)}</strong></div>
-            <div>Trend Exit: <strong class="num text-p">10d+ &amp; &lt; 50 SMA</strong></div>
+            <div>${isZh() ? '進取現金' : 'Booster Cash'}: <strong class="num text-p">${fMoney(st.booster_cash_usd)}</strong></div>
+            <div>${isZh() ? '趨勢離場' : 'Trend Exit'}: <strong class="num text-p">${isZh() ? '滿 10 日且 < 50 SMA' : '10d+ & < 50 SMA'}</strong></div>
           </div>
         </div>` : `
         <div class="gh-inset p-4 text-center space-y-1">
-          <div class="num text-sm font-semibold text-p">100% CASH (${fMoney(st.booster_cash_usd)})</div>
-          <div class="text-xs text-m">Waiting for RISK_ON (SPY &gt; 200 SMA, VIX &lt; 20) &amp; #1 63d RS leader &gt; +8%.</div>
+          <div class="num text-sm font-semibold text-p">${isZh() ? '100% 現金避險中' : '100% CASH'} (${fMoney(st.booster_cash_usd)})</div>
+          <div class="text-xs text-m">${isZh() ? '等待多頭門檻 (SPY > 200 SMA, VIX < 20) 及第 1 名 63 日相對強度 > +8%。' : 'Waiting for RISK_ON (SPY > 200 SMA, VIX < 20) & #1 63d RS > +8%.'}</div>
         </div>`;
 
       document.getElementById('sec-booster').innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
           <div>
-            <h2 class="text-sm font-semibold text-p">20% Convex Booster</h2>
-            <p class="text-[11px] text-m">Hard Firewall — max loss isolated to 20% bucket, profits ratchet to Core.</p>
+            <h2 class="text-sm font-semibold text-p">${isZh() ? '20% 凸性動能進取倉' : '20% Convex Booster'}</h2>
+            <p class="text-[11px] text-m">${isZh() ? '硬防火牆隔離 — 絕不挪用核心倉本金，大賺自動棘輪鎖利回核心。' : 'Hard Firewall — max loss isolated to 20% bucket, profits ratchet to Core.'}</p>
           </div>
           <span class="num text-xs font-semibold text-blue-400">${fMoney(boostEq)}</span>
         </div>
@@ -523,11 +611,11 @@
     }
 
     function renderMilestone(st, snap) {
-      const eq = snap.total_equity_usd || 5000;
+      const eq = safeNum(snap.total_equity_usd, 5000);
       const pctGoal = Math.min(100, eq / TARGET_GOAL_USD * 100);
       document.getElementById('sec-milestone').innerHTML = `
         <div class="flex items-center justify-between pb-1.5 border-b border-gh">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">North Star · HK$30,000/mo Goal</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">${isZh() ? '北極星目標 · 月收 HK$30,000 被動現金流' : 'North Star · HK$30,000/mo Goal'}</h2>
           <span class="num text-[11px] font-semibold text-blue-400">${pctGoal.toFixed(2)}%</span>
         </div>
         <div class="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
@@ -535,41 +623,41 @@
         </div>
         <div class="grid grid-cols-3 gap-2 text-[10px] pt-1">
           <div class="gh-inset p-2 border-blue-500/40">
-            <div class="font-bold text-blue-400">Phase 1 · Active</div>
-            <div class="text-m mt-0.5">M1–3: $5,000 Proof</div>
+            <div class="font-bold text-blue-400">${isZh() ? '第 1 階段 · 進行中' : 'Phase 1 · Active'}</div>
+            <div class="text-m mt-0.5">${isZh() ? '首 3 個月：$5,000 實證' : 'M1–3: $5,000 Proof'}</div>
           </div>
           <div class="gh-inset p-2">
-            <div class="font-semibold text-p">Phase 2 · Scale</div>
-            <div class="text-m mt-0.5">M4+: +$500/mo DCA</div>
+            <div class="font-semibold text-p">${isZh() ? '第 2 階段 · 複利' : 'Phase 2 · Scale'}</div>
+            <div class="text-m mt-0.5">${isZh() ? '第 4 月起：+$500/月定投' : 'M4+: +$500/mo DCA'}</div>
           </div>
           <div class="gh-inset p-2">
-            <div class="font-semibold text-p">Phase 3 · Target</div>
-            <div class="text-m mt-0.5">$308k (~HK$30k/m)</div>
+            <div class="font-semibold text-p">${isZh() ? '第 3 階段 · 達標' : 'Phase 3 · Target'}</div>
+            <div class="text-m mt-0.5">${isZh() ? '$308k (~月收 HK$30k)' : '$308k (~HK$30k/m)'}</div>
           </div>
         </div>`;
     }
 
     function renderPerformanceViews(st) {
-      const chrono = [...(st.daily_history || [])].sort((a, b) => a.date.localeCompare(b.date));
+      const chrono = [...(st.daily_history || [])].sort((a, b) => String(a.date).localeCompare(String(b.date)));
       const rev = [...chrono].reverse();
 
-      // GitHub Contribution-style 28-slot heatmap grid
       const cells = [];
       for (let i = 0; i < Math.max(20, chrono.length); i++) {
         const d = chrono[i];
         if (d) {
-          const cls = d.net_pct > 0.3 ? 'bg-emerald-500/80 border-emerald-400'
-            : d.net_pct > 0 ? 'bg-emerald-500/40 border-emerald-500/60'
-            : d.net_pct < -0.3 ? 'bg-rose-500/75 border-rose-400'
-            : d.net_pct < 0 ? 'bg-rose-500/35 border-rose-500/50'
+          const np = safeNum(d.net_pct, 0);
+          const cls = np > 0.3 ? 'bg-emerald-500/80 border-emerald-400'
+            : np > 0 ? 'bg-emerald-500/40 border-emerald-500/60'
+            : np < -0.3 ? 'bg-rose-500/75 border-rose-400'
+            : np < 0 ? 'bg-rose-500/35 border-rose-500/50'
             : 'bg-black/10 dark:bg-white/10 border-gh';
-          cells.push(`<div class="rounded-md border p-2 ${cls}" title="${d.date}: ${fMoney(d.total_equity_usd)} (${fPct(d.net_pct)})">
-            <div class="num text-[10px] font-semibold text-p">${d.date.slice(5)}</div>
-            <div class="num text-xs font-bold text-p mt-0.5">${fPct(d.net_pct)}</div>
+          cells.push(`<div class="rounded-md border p-2 ${cls}" title="${escHtml(d.date)}: ${fMoney(d.total_equity_usd)} (${fPct(np)})">
+            <div class="num text-[10px] font-semibold text-p">${escHtml(String(d.date).slice(5))}</div>
+            <div class="num text-xs font-bold text-p mt-0.5">${fPct(np)}</div>
           </div>`);
         } else {
           cells.push(`<div class="rounded-md border border-dashed border-gh p-2 opacity-40">
-            <div class="num text-[10px] text-m">Day ${i + 1}</div>
+            <div class="num text-[10px] text-m">${isZh() ? `第 ${i + 1} 日` : `Day ${i + 1}`}</div>
             <div class="num text-[10px] text-m mt-0.5">—</div>
           </div>`);
         }
@@ -578,10 +666,10 @@
       document.getElementById('sec-heatmap').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gh">
           <div>
-            <h2 class="text-sm font-semibold text-p">GitHub-Style Session Performance Heatmap</h2>
-            <p class="text-[11px] text-m">100% live recorded sessions — fills automatically at 03:45 HKT every US trading day.</p>
+            <h2 class="text-sm font-semibold text-p">${isZh() ? 'GitHub 風格每日績效熱力圖' : 'GitHub-Style Session Performance Heatmap'}</h2>
+            <p class="text-[11px] text-m">${isZh() ? '100% 真實美股交易日紀錄 — 盤中每小時更新，03:45 HKT 收盤結算。' : '100% live recorded sessions — updates hourly during US session & settles at 03:45 HKT.'}</p>
           </div>
-          <button id="btn-csv" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">Export CSV</button>
+          <button id="btn-csv" type="button" class="gh-btn px-2.5 py-1 text-xs font-medium">${isZh() ? '匯出 CSV' : 'Export CSV'}</button>
         </div>
         <div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2">${cells.join('')}</div>`;
 
@@ -595,29 +683,33 @@
 
       const rows = rev.map(d => `
         <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
-          <td class="num py-2 pr-2 font-semibold text-p">${d.date}</td>
+          <td class="num py-2 pr-2 font-semibold text-p">${escHtml(d.date)}</td>
           <td class="num py-2 px-2 text-right font-semibold text-p">${fMoney(d.total_equity_usd)}</td>
           <td class="num py-2 px-2 text-right text-m">${fMoney(d.core_equity_usd)}</td>
           <td class="num py-2 px-2 text-right text-m">${fMoney(d.booster_equity_usd)}</td>
-          <td class="num py-2 px-2 text-right font-semibold ${d.net_profit_usd >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fSigned(d.net_profit_usd)} (${fPct(d.net_pct)})</td>
+          <td class="num py-2 px-2 text-right font-semibold ${safeNum(d.net_profit_usd) >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fSigned(d.net_profit_usd)} (${fPct(d.net_pct)})</td>
           <td class="num py-2 px-2 text-right text-m">${fPct(d.spy_day_pct)}</td>
           <td class="num py-2 px-2 text-right text-amber-500">${fMoney(d.total_fees_usd)}</td>
-          <td class="num py-2 pl-2 text-center text-[11px] text-p">${d.booster_position}</td>
+          <td class="num py-2 pl-2 text-center text-[11px] text-p">${escHtml(d.booster_position)}</td>
         </tr>`).join('');
 
       document.getElementById('sec-perf-table').innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
-          <h2 class="text-sm font-semibold text-p">Daily Attribution Ledger</h2>
-          <span class="num text-xs text-m">${chrono.length} recorded session(s)</span>
+          <h2 class="text-sm font-semibold text-p">${isZh() ? '每日資產歸因明細表' : 'Daily Attribution Ledger'}</h2>
+          <span class="num text-xs text-m">${isZh() ? `已記錄 ${chrono.length} 個交易日` : `${chrono.length} recorded session(s)`}</span>
         </div>
         <div class="overflow-x-auto"><table class="w-full text-xs">
           <thead><tr class="border-b border-gh text-[10px] uppercase text-m">
-            <th class="text-left py-1.5 pr-2 font-medium">Date</th><th class="text-right py-1.5 px-2 font-medium">Total Equity</th>
-            <th class="text-right py-1.5 px-2 font-medium">80% Core</th><th class="text-right py-1.5 px-2 font-medium">20% Booster</th>
-            <th class="text-right py-1.5 px-2 font-medium">Cum. Net P&amp;L</th><th class="text-right py-1.5 px-2 font-medium">SPY Day</th>
-            <th class="text-right py-1.5 px-2 font-medium">Cum. Fees</th><th class="text-center py-1.5 pl-2 font-medium">Booster</th>
+            <th class="text-left py-1.5 pr-2 font-medium">${isZh() ? '日期' : 'Date'}</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? '總淨值' : 'Total Equity'}</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? '80% 核心' : '80% Core'}</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? '20% 進取' : '20% Booster'}</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? '累計淨盈虧' : 'Cum. Net P&L'}</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? 'SPY 單日' : 'SPY Day'}</th>
+            <th class="text-right py-1.5 px-2 font-medium">${isZh() ? '累計費用' : 'Cum. Fees'}</th>
+            <th class="text-center py-1.5 pl-2 font-medium">${isZh() ? '進取持倉' : 'Booster'}</th>
           </tr></thead>
-          <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows || '<tr><td colspan="8" class="py-4 text-center text-m">Awaiting Session 1 close.</td></tr>'}</tbody>
+          <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows || `<tr><td colspan="8" class="py-4 text-center text-m">${isZh() ? '等待首個交易日結算。' : 'Awaiting Session 1 close.'}</td></tr>`}</tbody>
         </table></div>`;
     }
 
@@ -625,38 +717,47 @@
       const trades = [...(st.trades || [])].reverse();
       document.getElementById('sec-trades').innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
-          <h2 class="text-sm font-semibold text-p">GitHub-Style Paper Execution Log</h2>
-          <span class="num text-xs text-m">${trades.length} fills · Fees ${fMoney(st.total_fees_usd)}</span>
+          <h2 class="text-sm font-semibold text-p">${isZh() ? '自動化模擬成交日誌' : 'GitHub-Style Paper Execution Log'}</h2>
+          <span class="num text-xs text-m">${isZh() ? `${trades.length} 筆成交 · 總費用 ${fMoney(st.total_fees_usd)}` : `${trades.length} fills · Fees ${fMoney(st.total_fees_usd)}`}</span>
         </div>
         <div class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
           ${trades.map(tr => `
             <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border ${tr.bucket === 'BOOSTER' ? 'border-blue-500/35 bg-blue-500/10 text-blue-400' : tr.bucket === 'RATCHET' ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500' : 'border-gh text-m'}">${tr.bucket}</span>
+                <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border ${tr.bucket === 'BOOSTER' ? 'border-blue-500/35 bg-blue-500/10 text-blue-400' : tr.bucket === 'RATCHET' ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500' : 'border-gh text-m'}">${escHtml(tr.bucket)}</span>
                 <div class="min-w-0">
-                  <div class="num font-semibold text-p">${tr.side} ${tr.shares} ${tr.ticker} @ ${fMoney(tr.price)}</div>
-                  <div class="text-[11px] text-m truncate">${tr.reason}</div>
+                  <div class="num font-semibold text-p">${escHtml(tr.side)} ${safeNum(tr.shares)} ${escHtml(tr.ticker)} @ ${fMoney(tr.price)}</div>
+                  <div class="text-[11px] text-m truncate">${escHtml(tr.reason)}</div>
                 </div>
               </div>
               <div class="text-right num shrink-0">
                 <div class="text-[11px] text-p font-medium">${fMoney(tr.notional_usd)}</div>
-                <div class="text-[10px] text-amber-500">${tr.date} · Fee ${fMoney(tr.fee_usd)}</div>
+                <div class="text-[10px] text-amber-500">${escHtml(tr.date)} · ${isZh() ? '費用' : 'Fee'} ${fMoney(tr.fee_usd)}</div>
               </div>
-            </div>`).join('') || '<div class="py-4 text-center text-xs text-m">No fills yet.</div>'}
+            </div>`).join('') || `<div class="py-4 text-center text-xs text-m">${isZh() ? '暫無成交紀錄。' : 'No fills yet.'}</div>`}
         </div>`;
 
-      const rules = [
+      const rules = isZh() ? [
+        ['80/20 硬防火牆', '進取倉絕不挪用 80% 安全核心倉本金'],
+        ['低股價 ETF 核心', 'SPYM / QQQM / GLDM / SGOV (>93% 資金利用率)'],
+        ['硬性災難止蝕', '進取倉 -12% 盤中即時止蝕（總資產影響 ≤ -2.4%）'],
+        ['盤中防震盪鎖', 'VIX 與 50 SMA 離場只在 03:45 HKT 收盤確認'],
+        ['5 日報復冷靜期', '虧損離場後鎖定該標的 5 個交易日防連虧'],
+        ['利潤棘輪鎖利', '進取倉權重 > 25% 時永久把超額利潤轉入核心倉'],
+        ['富途 HK 精算費率', '$0.0049/股 (低消 $0.99) + $0.005/股 (低消 $1.00) + 交收費'],
+      ] : [
         ['80/20 Hard Firewall', 'Booster never draws from 80% Safe Core'],
         ['Low-Share-Price Core', 'SPYM / QQQM / GLDM / SGOV (>93% deployed)'],
-        ['Catastrophe Stop', '-12% hard stop on Booster (≤ -2.4% total equity)'],
+        ['Catastrophe Stop', '-12% intraday hard stop on Booster (≤ -2.4% total)'],
+        ['Intraday Whipsaw Guard', 'VIX & 50 SMA exits confirm at 03:45 HKT close only'],
         ['Revenge Cooldown', '5-session ticker lock after losing exit'],
         ['Profit Ratchet', 'Skims flat Booster > 25% permanently into Core'],
         ['Exact Futu HK Fees', '$0.0049/sh (min $0.99) + $0.005/sh (min $1.00) + $0.003'],
       ];
       document.getElementById('sec-guardrails').innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">Enforced Risk Guardrails</h2>
-          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-500">ACTIVE · 0 TOKENS</span>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">${isZh() ? '系統強制執行風控護欄' : 'Enforced Risk Guardrails'}</h2>
+          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-500">${isZh() ? '運行中 · 0 TOKENS' : 'ACTIVE · 0 TOKENS'}</span>
         </div>
         <div class="space-y-2">
           ${rules.map(([k, v]) => `<div class="flex items-start justify-between gap-2 text-xs"><span class="font-medium text-p"><span class="text-emerald-500 mr-1.5">✓</span>${k}</span><span class="text-[11px] text-m text-right">${v}</span></div>`).join('')}
@@ -664,16 +765,16 @@
 
       document.getElementById('sec-backtest-ref').innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
-          <h2 class="text-sm font-semibold text-p">Verified 2-Year Historical Reference</h2>
-          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">BACKTEST · NOT LIVE</span>
+          <h2 class="text-sm font-semibold text-p">${isZh() ? '2 年零未來函數歷史回測對照' : 'Verified 2-Year Historical Reference'}</h2>
+          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">${isZh() ? '歷史回測 · 非實盤' : 'BACKTEST · NOT LIVE'}</span>
         </div>
-        <p class="text-[11px] text-m">Zero-lookahead 2Y test (<span class="num text-p">2024-12-20 → 2026-12-24</span>): $5,000 M1–3 + $500/mo M4–24 ($15,500 in), exact Futu HK fees.</p>
+        <p class="text-[11px] text-m">${isZh() ? '測試區間 2024-12-20 → 2026-12-24：首 3 月 $5,000 + 第 4–24 月每月定投 $500（共投入 $15,500），全計富途 HK 手續費。' : 'Zero-lookahead 2Y test (2024-12-20 → 2026-12-24): $5,000 M1–3 + $500/mo M4–24 ($15,500 in), exact Futu HK fees.'}</p>
         <div class="overflow-x-auto"><table class="w-full text-xs">
-          <thead><tr class="border-b border-gh text-[10px] uppercase text-m"><th class="text-left py-1.5">Model</th><th class="text-right py-1.5">2Y Final</th><th class="text-right py-1.5">Profit</th><th class="text-right py-1.5">Max DD</th></tr></thead>
+          <thead><tr class="border-b border-gh text-[10px] uppercase text-m"><th class="text-left py-1.5">${isZh() ? '模型' : 'Model'}</th><th class="text-right py-1.5">${isZh() ? '2 年終值' : '2Y Final'}</th><th class="text-right py-1.5">${isZh() ? '淨利潤' : 'Profit'}</th><th class="text-right py-1.5">${isZh() ? '最大回撤' : 'Max DD'}</th></tr></thead>
           <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
-            <tr class="bg-emerald-500/[0.07]"><td class="py-2 font-semibold text-p">80/20 Barbell (Active)</td><td class="num py-2 text-right font-bold text-emerald-500">$20,003</td><td class="num py-2 text-right text-emerald-500">+$4,503</td><td class="num py-2 text-right text-p">-16.70%</td></tr>
-            <tr><td class="py-2 text-m">90/10 Barbell</td><td class="num py-2 text-right text-p">$18,976</td><td class="num py-2 text-right text-p">+$3,476</td><td class="num py-2 text-right text-emerald-500">-11.40%</td></tr>
-            <tr><td class="py-2 text-m">SPY Buy &amp; Hold (DCA)</td><td class="num py-2 text-right text-p">$18,149</td><td class="num py-2 text-right text-m">+$2,649</td><td class="num py-2 text-right text-rose-500">-18.76%</td></tr>
+            <tr class="bg-emerald-500/[0.07]"><td class="py-2 font-semibold text-p">${isZh() ? '80/20 反脆弱槓鈴（現役）' : '80/20 Barbell (Active)'}</td><td class="num py-2 text-right font-bold text-emerald-500">$20,003</td><td class="num py-2 text-right text-emerald-500">+$4,503</td><td class="num py-2 text-right text-p">-16.70%</td></tr>
+            <tr><td class="py-2 text-m">${isZh() ? '90/10 保守槓鈴' : '90/10 Barbell'}</td><td class="num py-2 text-right text-p">$18,976</td><td class="num py-2 text-right text-p">+$3,476</td><td class="num py-2 text-right text-emerald-500">-11.40%</td></tr>
+            <tr><td class="py-2 text-m">${isZh() ? '純 SPY 買入持有 (DCA)' : 'SPY Buy & Hold (DCA)'}</td><td class="num py-2 text-right text-p">$18,149</td><td class="num py-2 text-right text-m">+$2,649</td><td class="num py-2 text-right text-rose-500">-18.76%</td></tr>
           </tbody>
         </table></div>`;
     }
@@ -682,16 +783,20 @@
       const hist = st.daily_history || [];
       const snap = hist[hist.length - 1] || {};
       const regime = snap.regime || 'RISK_ON';
-      const vix = snap.vix ?? '--';
+      const vix = snap.vix != null ? safeNum(snap.vix).toFixed(1) : '--';
       const hdrReg = document.getElementById('hdr-regime');
-      hdrReg.textContent = `${regime} · VIX ${vix}`;
+      const regText = isZh()
+        ? (regime === 'RISK_ON' ? `正常多頭 · VIX ${vix}` : `防守避險 · VIX ${vix}`)
+        : `${regime} · VIX ${vix}`;
+      hdrReg.textContent = regText;
       hdrReg.className = `num text-[11px] font-semibold px-2.5 py-1 rounded-full border ${regime === 'RISK_ON' ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500' : 'border-amber-500/35 bg-amber-500/10 text-amber-500'}`;
+
       const synced = st.synced_at_utc
         ? new Date(st.synced_at_utc).toLocaleString('en-GB', { timeZone: 'Asia/Hong_Kong', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }) + ' HKT'
-        : (st.last_run_date || st.started_date);
-      document.getElementById('hdr-sync').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${synced}</span>`;
+        : (st.last_run_date || st.started_date || '--');
+      document.getElementById('hdr-sync').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>${escHtml(synced)}</span>`;
 
-      const coreCount = Object.values(st.core_holdings || {}).filter(x => x > 0).length;
+      const coreCount = Object.values(st.core_holdings || {}).filter(x => safeNum(x) > 0).length;
       document.getElementById('badge-holdings').textContent = String(coreCount + (st.booster_ticker ? 1 : 0));
       document.getElementById('badge-sessions').textContent = String(hist.length);
       document.getElementById('badge-fills').textContent = String((st.trades || []).length);
@@ -714,52 +819,48 @@
         liveState = await res.json();
         renderAll(liveState);
       } catch (err) {
-        document.getElementById('sec-hero').innerHTML = `<div class="text-xs text-rose-500">Could not load live_state.json (${err.message}).</div>`;
+        document.getElementById('sec-hero').innerHTML = `<div class="text-xs text-rose-500">${isZh() ? '無法載入即時數據' : 'Could not load live_state.json'} (${escHtml(err.message)})。</div>`;
       }
     }
 
-    document.getElementById('btn-refresh').addEventListener('click', loadLive);
+    btnRefresh.addEventListener('click', loadLive);
     loadLive();
     setInterval(loadLive, 60000);
 
-    // === AUTO-SYNCED TRADINGVIEW TICKER TAPE + INTERACTIVE CHART + BOOSTER RS RADAR ===
-    const TV_EXCHANGE = {
-      SPYM: 'AMEX:SPYM', QQQM: 'NASDAQ:QQQM', GLDM: 'AMEX:GLDM', SGOV: 'NYSE:SGOV',
-      AVGO: 'NASDAQ:AVGO', NVDA: 'NASDAQ:NVDA', PLTR: 'NASDAQ:PLTR', META: 'NASDAQ:META',
-      TQQQ: 'NASDAQ:TQQQ', SOXL: 'AMEX:SOXL', SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ',
-    };
-    let activeChartSym = null;
-    let lastTapeSignature = '';
-
-    // Derive purchased stocks & next-buy targets directly from live_state.json
+    // === 自動同步已買入 + 下個目標股票的 TradingView 報價跑馬燈與 K 線終端 ===
     function getPortfolioWatchlist(st) {
       const heldBooster = st.booster_ticker || null;
-      const heldCore = Object.entries(st.core_holdings || {}).filter(([, sh]) => sh > 0).map(([t]) => t);
+      const heldCore = Object.entries(st.core_holdings || {}).filter(([, sh]) => safeNum(sh) > 0).map(([t]) => t);
       const nextCore = (st.next_core_target && st.next_core_target.ticker) || null;
       const nextBooster = (st.next_booster_target && st.next_booster_target.ticker) || null;
 
       const items = [];
       const seen = new Set();
-      const add = (sym, role, badge, tone) => {
+      const add = (sym, roleZh, roleEn, badgeZh, badgeEn, tone) => {
         if (!sym || seen.has(sym)) return;
         seen.add(sym);
-        items.push({ sym, role, badge, tone });
+        items.push({
+          sym,
+          role: isZh() ? roleZh : roleEn,
+          badge: isZh() ? badgeZh : badgeEn,
+          tone,
+        });
       };
 
-      if (heldBooster) add(heldBooster, 'HELD · BOOSTER', 'OWNED', 'blue');
-      if (nextBooster && nextBooster !== heldBooster) add(nextBooster, 'NEXT BOOSTER TARGET', 'NEXT BUY', 'amber');
+      if (heldBooster) add(heldBooster, '持有 · 進取倉', 'HELD · BOOSTER', '持有中', 'OWNED', 'blue');
+      if (nextBooster && nextBooster !== heldBooster) add(nextBooster, '下個進取買入目標', 'NEXT BOOSTER TARGET', '下個買入', 'NEXT BUY', 'amber');
       for (const c of heldCore) {
-        if (c === nextCore) add(c, 'HELD · NEXT CORE DCA', 'OWNED · NEXT DCA', 'emerald');
-        else add(c, 'HELD · CORE', 'OWNED', 'slate');
+        if (c === nextCore) add(c, '持有 · 下個核心定投', 'HELD · NEXT CORE DCA', '持有 · 下個定投', 'OWNED · NEXT DCA', 'emerald');
+        else add(c, '持有 · 核心倉', 'HELD · CORE', '持有中', 'OWNED', 'slate');
       }
-      if (nextCore && !seen.has(nextCore)) add(nextCore, 'NEXT CORE TARGET', 'NEXT DCA', 'emerald');
-      add('SPY', 'MACRO REGIME GATE', 'REGIME', 'muted');
+      if (nextCore && !seen.has(nextCore)) add(nextCore, '下個核心定投目標', 'NEXT CORE TARGET', '下個定投', 'NEXT DCA', 'emerald');
+      add('SPY', '大市風控門檻', 'MACRO REGIME GATE', '大市風控', 'REGIME', 'muted');
       return items;
     }
 
     function syncDynamicMarketWidgets(st) {
       const list = getPortfolioWatchlist(st);
-      const sig = list.map(x => `${x.sym}:${x.role}`).join('|') + '|' + (root.classList.contains('dark') ? 'D' : 'L');
+      const sig = list.map(x => `${x.sym}:${x.role}`).join('|') + '|' + (root.classList.contains('dark') ? 'D' : 'L') + '|' + lang;
       if (sig !== lastTapeSignature) {
         lastTapeSignature = sig;
         mountTickerTape(list);
@@ -778,13 +879,14 @@
       wrap.innerHTML = '';
       const isDark = root.classList.contains('dark');
       const items = list || (liveState ? getPortfolioWatchlist(liveState) : [
-        { sym: 'SPY', role: 'REGIME' }, { sym: 'SPYM', role: 'CORE' }, { sym: 'QQQM', role: 'CORE' },
+        { sym: 'SPY', role: isZh() ? '大市風控' : 'REGIME' },
+        { sym: 'SPYM', role: isZh() ? '核心倉' : 'CORE' },
       ]);
       const symbols = items.map(it => ({
         proName: TV_EXCHANGE[it.sym] || it.sym,
         title: `${it.sym} · ${it.role}`,
       }));
-      symbols.push({ proName: 'CBOE:VIX', title: 'VIX · REGIME' });
+      symbols.push({ proName: 'CBOE:VIX', title: isZh() ? 'VIX · 恐慌指數' : 'VIX · REGIME' });
 
       const s = document.createElement('script');
       s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
@@ -795,12 +897,13 @@
         isTransparent: true,
         displayMode: 'adaptive',
         colorTheme: isDark ? 'dark' : 'light',
-        locale: 'en',
+        locale: isZh() ? 'zh_TW' : 'en',
       });
       wrap.appendChild(s);
     }
 
     function mountAdvancedChart(sym) {
+      if (!sym) return;
       activeChartSym = sym;
       const box = document.getElementById('tv-advanced-chart');
       if (!box) return;
@@ -815,7 +918,7 @@
           timezone: 'Asia/Hong_Kong',
           theme: isDark ? 'dark' : 'light',
           style: '1',
-          locale: 'en',
+          locale: isZh() ? 'zh_TW' : 'en',
           backgroundColor: isDark ? '#0d1117' : '#ffffff',
           gridColor: isDark ? 'rgba(240,246,252,0.06)' : 'rgba(31,35,40,0.06)',
           enable_publishing: false,
@@ -835,23 +938,24 @@
       const st = liveState || {};
       const list = getPortfolioWatchlist(st);
       const badgeCls = {
-        blue: 'bg-blue-500/20 text-blue-300',
+        blue: 'bg-blue-500/20 text-blue-400',
         amber: 'bg-amber-500/20 text-amber-400',
         emerald: 'bg-emerald-500/20 text-emerald-400',
-        slate: 'bg-white/10 text-m',
-        muted: 'bg-white/5 text-m',
+        slate: 'bg-black/10 dark:bg-white/10 text-m',
+        muted: 'bg-black/5 dark:bg-white/5 text-m',
       };
       pillsEl.innerHTML = list.map(it => {
         const active = activeChartSym === it.sym;
-        return `<button onclick="window.__selectChartSymbol('${it.sym}')" title="${it.role}" class="num text-[11px] font-semibold px-2 py-1 rounded-md border flex items-center gap-1.5 transition-colors ${active ? 'bg-blue-600 border-blue-500 text-white' : 'border-gh bg-black/5 dark:bg-white/5 text-p hover:border-blue-500/50'}">
-          <span>${it.sym}</span>
-          <span class="text-[9px] px-1 py-0.2 rounded ${active ? 'bg-white/20 text-white' : (badgeCls[it.tone] || badgeCls.slate)}">${it.badge}</span>
+        return `<button onclick="window.__selectChartSymbol('${escHtml(it.sym)}')" title="${escHtml(it.role)}" class="num text-[11px] font-semibold px-2 py-1 rounded-md border flex items-center gap-1.5 transition-colors ${active ? 'bg-blue-600 border-blue-500 text-white' : 'border-gh bg-black/5 dark:bg-white/5 text-p hover:border-blue-500/50'}">
+          <span>${escHtml(it.sym)}</span>
+          <span class="text-[9px] px-1 py-0.5 rounded ${active ? 'bg-white/20 text-white' : (badgeCls[it.tone] || badgeCls.slate)}">${escHtml(it.badge)}</span>
         </button>`;
       }).join('');
+
       const q = (st.live_quotes || {})[activeChartSym];
       const curItem = list.find(x => x.sym === activeChartSym);
       if (metaEl && q) {
-        metaEl.innerHTML = `<strong class="text-p">${activeChartSym} ${fMoney(q.price)}</strong> <span class="${q.day_pct >= 0 ? 'text-emerald-500' : 'text-rose-500'}">(${fPct(q.day_pct)})</span> · 20EMA ${fMoney(q.ema20)} · 50SMA ${fMoney(q.sma50)}${curItem ? ` · <span class="text-blue-400">${curItem.role}</span>` : ''}`;
+        metaEl.innerHTML = `<strong class="text-p">${escHtml(activeChartSym)} ${fMoney(q.price)}</strong> <span class="${safeNum(q.day_pct) >= 0 ? 'text-emerald-500' : 'text-rose-500'}">(${fPct(q.day_pct)})</span> · 20EMA ${fMoney(q.ema20)} · 50SMA ${fMoney(q.sma50)}${curItem ? ` · <span class="text-blue-400">${escHtml(curItem.role)}</span>` : ''}`;
       }
     }
 
@@ -861,31 +965,37 @@
       const pool = ['TQQQ', 'SOXL', 'NVDA', 'PLTR', 'AVGO', 'META'];
       const qm = st.live_quotes || {};
       const nextBT = (st.next_booster_target && st.next_booster_target.ticker) || '';
-      const ranked = pool.map(t => ({ t, ...(qm[t] || {}) })).sort((a, b) => (b.ret63_pct || -999) - (a.ret63_pct || -999));
+      const ranked = pool.map(t => ({ t, ...(qm[t] || {}) })).sort((a, b) => safeNum(b.ret63_pct, -999) - safeNum(a.ret63_pct, -999));
       const rows = ranked.map(r => {
         const isHeld = st.booster_ticker === r.t;
         const isNext = !isHeld && nextBT === r.t;
         const okTrend = r.price && r.ema20 && r.sma50 && r.price > r.ema20 && r.price > r.sma50;
         const tag = isHeld
-          ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-blue-600 text-white ml-1">OWNED</span>'
+          ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-blue-600 text-white ml-1">${isZh() ? '持有中' : 'OWNED'}</span>`
           : isNext
-            ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 ml-1">NEXT TARGET</span>'
+            ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 ml-1">${isZh() ? '下個目標' : 'NEXT TARGET'}</span>`
             : '';
-        return `<tr onclick="window.__selectChartSymbol('${r.t}')" class="cursor-pointer hover:bg-black/[0.03] dark:hover:bg-white/[0.04] ${isHeld ? 'bg-blue-500/10' : isNext ? 'bg-amber-500/[0.06]' : ''}">
-          <td class="num py-1.5 pr-2 font-semibold text-p">${r.t}${tag}</td>
+        return `<tr onclick="window.__selectChartSymbol('${escHtml(r.t)}')" class="cursor-pointer hover:bg-black/[0.03] dark:hover:bg-white/[0.04] ${isHeld ? 'bg-blue-500/10' : isNext ? 'bg-amber-500/[0.06]' : ''}">
+          <td class="num py-1.5 pr-2 font-semibold text-p">${escHtml(r.t)}${tag}</td>
           <td class="num py-1.5 px-2 text-right text-p">${r.price ? fMoney(r.price) : '—'}</td>
-          <td class="num py-1.5 px-2 text-right ${(r.day_pct || 0) >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${r.day_pct != null ? fPct(r.day_pct) : '—'}</td>
-          <td class="num py-1.5 px-2 text-right font-semibold ${(r.ret63_pct || 0) >= 8 ? 'text-emerald-500' : 'text-m'}">${r.ret63_pct != null ? fPct(r.ret63_pct) : '—'}</td>
-          <td class="py-1.5 pl-2 text-center num text-[10px] ${okTrend ? 'text-emerald-500' : 'text-m'}">${r.price ? (okTrend ? '✓ PASS' : 'WAIT') : '—'}</td>
+          <td class="num py-1.5 px-2 text-right ${safeNum(r.day_pct) >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${r.day_pct != null ? fPct(r.day_pct) : '—'}</td>
+          <td class="num py-1.5 px-2 text-right font-semibold ${safeNum(r.ret63_pct) >= 8 ? 'text-emerald-500' : 'text-m'}">${r.ret63_pct != null ? fPct(r.ret63_pct) : '—'}</td>
+          <td class="py-1.5 pl-2 text-center num text-[10px] ${okTrend ? 'text-emerald-500' : 'text-m'}">${r.price ? (okTrend ? (isZh() ? '✓ 達標' : '✓ PASS') : (isZh() ? '觀望' : 'WAIT')) : '—'}</td>
         </tr>`;
       }).join('');
       el.innerHTML = `
         <div class="flex items-center justify-between pb-1.5 border-b border-gh">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">20% Booster RS Radar (Click to Chart)</h2>
-          <span class="num text-[10px] text-m">Rule: #1 63d RS &gt; +8%</span>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">${isZh() ? '20% 進取倉動能雷達（點擊看圖）' : '20% Booster RS Radar (Click to Chart)'}</h2>
+          <span class="num text-[10px] text-m">${isZh() ? '規則：#1 63日強度 > +8%' : 'Rule: #1 63d RS > +8%'}</span>
         </div>
         <div class="overflow-x-auto"><table class="w-full text-xs">
-          <thead><tr class="border-b border-gh text-[10px] uppercase text-m"><th class="text-left py-1">Ticker</th><th class="text-right py-1">Price</th><th class="text-right py-1">1D</th><th class="text-right py-1">63d RS</th><th class="text-center py-1">Trend</th></tr></thead>
+          <thead><tr class="border-b border-gh text-[10px] uppercase text-m">
+            <th class="text-left py-1">${isZh() ? '標的' : 'Ticker'}</th>
+            <th class="text-right py-1">${isZh() ? '現價' : 'Price'}</th>
+            <th class="text-right py-1">${isZh() ? '單日' : '1D'}</th>
+            <th class="text-right py-1">${isZh() ? '63日強度' : '63d RS'}</th>
+            <th class="text-center py-1">${isZh() ? '趨勢' : 'Trend'}</th>
+          </tr></thead>
           <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows}</tbody>
         </table></div>`;
     }
@@ -893,75 +1003,108 @@
     function renderUserGuide(st) {
       const el = document.getElementById('sec-user-guide');
       if (!el) return;
-      const heldB = st.booster_ticker ? `${st.booster_shares} ${st.booster_ticker}` : '100% Cash';
-      const nextC = (st.next_core_target && st.next_core_target.ticker) || 'QQQM';
-      const nextB = (st.next_booster_target && st.next_booster_target.ticker) || 'Top RS Leader';
-      el.innerHTML = `
-        <div class="lg:col-span-7 space-y-4">
-          <div class="gh-glass p-5 space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-gh">
-              <h2 class="text-sm font-semibold text-p">1. How Your 80/20 Anti-Fragile Barbell Works (Plain English)</h2>
-              <span class="num text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-500">0 TOKENS · ZERO OPTIONS</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div class="gh-inset p-3 space-y-1.5">
-                <div class="font-semibold text-emerald-500">80% Safe All-Weather Core ($4,000)</div>
-                <p class="text-m leading-relaxed">Holds 4 low-cost ETFs: <strong class="text-p">SPYM</strong> (45% S&amp;P 500), <strong class="text-p">QQQM</strong> (30% Nasdaq), <strong class="text-p">GLDM</strong> (15% Gold), <strong class="text-p">SGOV</strong> (10% US T-Bills). Never panic-sells. Whenever cash reaches ≥$350 (from DCA or Ratchet), it buys 1 leg of the single most underweight ETF — right now: <strong class="num text-emerald-500">${nextC}</strong>.</p>
-              </div>
-              <div class="gh-inset p-3 space-y-1.5">
-                <div class="font-semibold text-blue-400">20% Convex Booster ($1,000 Firewall)</div>
-                <p class="text-m leading-relaxed">Holds 1 high-momentum leader (<strong class="num text-p">${heldB}</strong>; next on deck: <strong class="num text-amber-400">${nextB}</strong>). Protected by a <strong class="text-p">Hard Firewall</strong>: it can NEVER borrow from your 80% Core. Exits automatically on <strong class="text-rose-500">-12% hard stop</strong>, VIX ≥ 22, or close &lt; 50 SMA (after 10d). Big wins &gt;25% weight lock permanently into your Safe Core.</p>
-              </div>
-            </div>
-          </div>
+      const heldB = st.booster_ticker ? `${safeNum(st.booster_shares)} ${escHtml(st.booster_ticker)}` : (isZh() ? '100% 現金' : '100% Cash');
+      const nextC = escHtml((st.next_core_target && st.next_core_target.ticker) || 'SGOV');
+      const nextB = escHtml((st.next_booster_target && st.next_booster_target.ticker) || 'PLTR');
 
-          <div class="gh-glass p-5 space-y-3">
-            <h2 class="text-sm font-semibold text-p pb-2 border-b border-gh">2. How to Read Every Panel on This Dashboard</h2>
-            <ul class="space-y-2 text-xs text-m">
-              <li><strong class="text-p">Top Ticker Tape &amp; Chart Pills:</strong> Automatically synced to your <span class="text-blue-400 font-semibold">OWNED</span> stocks and <span class="text-amber-400 font-semibold">NEXT BUY</span> targets. When the engine buys or rotates a stock, every label updates automatically. Click any pill or table row to inspect live 15m/1D candlesticks.</li>
-              <li><strong class="text-p">Green/Red Pill in Header (<span class="num">RISK_ON · VIX</span>):</strong> Green = SPY &gt; 200 SMA &amp; VIX &lt; 22 (normal growth). Amber = Defensive mode (Booster moves to 100% cash; Core stays invested).</li>
-              <li><strong class="text-p">Booster Stop-Loss Gauge:</strong> The bright white marker shows where the live price sits between the <span class="text-rose-500">-12% Hard Stop</span> (left) and <span class="text-emerald-500">Profit Ratchet</span> (right).</li>
-              <li><strong class="text-p">Performance &amp; Heatmap Tab:</strong> Every square is 1 real US trading day (green = net gain, red = net loss). Updates hourly during US market hours (23:00–03:00 HKT) and finalizes at 03:45 HKT.</li>
-            </ul>
-          </div>
-        </div>
+      if (isZh()) {
+        el.innerHTML = `
+          <div class="lg:col-span-7 space-y-4">
+            <div class="gh-glass p-5 space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-gh">
+                <h2 class="text-sm font-semibold text-p">一、你的「80/20 反脆弱槓鈴系統」如何運作？</h2>
+                <span class="num text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-500">0 TOKENS · 零期權</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="gh-inset p-3 space-y-1.5">
+                  <div class="font-semibold text-emerald-500">80% 穩健全天候核心倉 ($4,000 起步)</div>
+                  <p class="text-m leading-relaxed">長期持有 4 隻超低費率美股 ETF：<strong class="text-p">SPYM</strong>（45% 標普 500）、<strong class="text-p">QQQM</strong>（30% 納指 100）、<strong class="text-p">GLDM</strong>（15% 黃金避險）、<strong class="text-p">SGOV</strong>（10% 短期美債收息）。永不恐慌止蝕；每當現金累積至 ≥ $350，只買 1 筆最落後的 ETF（目前目標：<strong class="num text-emerald-500">${nextC}</strong>），將富途手續費壓至最低。</p>
+                </div>
+                <div class="gh-inset p-3 space-y-1.5">
+                  <div class="font-semibold text-blue-400">20% 凸性動能進取倉 ($1,000 防火牆)</div>
+                  <p class="text-m leading-relaxed">集中持有 1 隻最強勢高動能龍頭（目前持有：<strong class="num text-p">${heldB}</strong>；下個候補目標：<strong class="num text-amber-400">${nextB}</strong>）。<strong class="text-p">硬性防火牆</strong>保證絕不從核心倉抽血；盤中跌穿 <strong class="text-rose-500">-12% 硬止蝕</strong>即時離場，大賺令權重超過 25% 時，超額利潤自動鎖進 80% 安全核心倉。</p>
+                </div>
+              </div>
+            </div>
 
-        <div class="lg:col-span-5 space-y-4">
-          <div class="gh-glass p-5 space-y-3">
-            <h2 class="text-sm font-semibold text-p pb-2 border-b border-gh">3. Your 2-Minute Daily Routine (Hong Kong Time)</h2>
-            <div class="space-y-2.5 text-xs">
-              <div class="gh-inset p-3">
-                <div class="num font-semibold text-p">21:00 HKT (Pre-Market Brief)</div>
-                <div class="text-m mt-0.5">Read the Telegram summary. Check Macro Regime (SPY/VIX) and whether any trade is queued. Usually: <strong class="text-p">0 actions needed</strong>.</div>
-              </div>
-              <div class="gh-inset p-3">
-                <div class="num font-semibold text-p">23:00 – 03:00 HKT (Hourly Live Sync)</div>
-                <div class="text-m mt-0.5">Dashboard updates live prices &amp; P&amp;L silently (no Telegram spam). Intraday whipsaw guard blocks false exits — only a real -12% crash triggers an immediate stop.</div>
-              </div>
-              <div class="gh-inset p-3">
-                <div class="num font-semibold text-p">03:45 HKT (US Close Settlement)</div>
-                <div class="text-m mt-0.5">Final daily equity snapshot saved, Heatmap square colored, and EOD trend/VIX rules confirmed. Telegram morning recap waits for you when you wake up.</div>
-              </div>
+            <div class="gh-glass p-5 space-y-3">
+              <h2 class="text-sm font-semibold text-p pb-2 border-b border-gh">二、如何一眼看懂儀表板每個區塊</h2>
+              <ul class="space-y-2 text-xs text-m">
+                <li><strong class="text-p">頂部報價跑馬燈 &amp; K 線圖標籤：</strong>完全自動同步你的 <span class="text-blue-400 font-semibold">持有中</span> 與 <span class="text-amber-400 font-semibold">下個買入</span> 標的。只要系統換股或目標改變，所有標籤會自動更新；點擊任何按鈕或表格列即可切換即時 15 分鐘 / 日線 K 線圖。</li>
+                <li><strong class="text-p">頂部狀態膠囊（<span class="num">正常多頭 · VIX</span>）：</strong>綠色代表 SPY 企穩 200 天線且 VIX &lt; 22；琥珀色代表大市轉弱，進取倉自動退守 100% 現金，核心倉繼續收息與複利。</li>
+                <li><strong class="text-p">進取倉止蝕進度條：</strong>白色亮點代表最新即時價在「<span class="text-rose-500">-12% 硬止蝕</span>」與「<span class="text-emerald-500">棘輪鎖利</span>」之間的實際位置。</li>
+                <li><strong class="text-p">績效與熱力圖分頁：</strong>每個方格代表 1 個真實美股交易日（綠賺紅虧），美股盤中每小時自動更新，03:45 HKT 鎖定當日最終紀錄。</li>
+              </ul>
             </div>
           </div>
 
-          <div class="gh-glass p-5 space-y-2.5">
-            <h2 class="text-sm font-semibold text-p pb-2 border-b border-gh">4. Golden Rules (Never Break These)</h2>
-            <ul class="space-y-1.5 text-xs text-m">
-              <li><span class="text-emerald-500 font-bold mr-1.5">1.</span><strong class="text-p">Never override the -12% stop</strong> or move Core cash into Booster.</li>
-              <li><span class="text-emerald-500 font-bold mr-1.5">2.</span><strong class="text-p">Never chase trades intraday</strong> — let 03:45 HKT close confirm trend breaks.</li>
-              <li><span class="text-emerald-500 font-bold mr-1.5">3.</span><strong class="text-p">Don't touch Futu REAL until Jan 2027</strong> — review the Sat Jan 3 Week-1 Audit first, then test 1 week on Futu <span class="num text-p">SIMULATE</span>.</li>
-            </ul>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="gh-glass p-5 space-y-3">
+              <h2 class="text-sm font-semibold text-p pb-2 border-b border-gh">三、香港投資者 2 分鐘日常流程 (HKT)</h2>
+              <div class="space-y-2.5 text-xs">
+                <div class="gh-inset p-3">
+                  <div class="num font-semibold text-p">21:00 HKT（美股盤前簡報）</div>
+                  <div class="text-m mt-0.5">查看 Telegram 簡報，確認大市狀態（SPY / VIX）及當日是否有策略訊號。平日通常 <strong class="text-p">0 操作</strong>。</div>
+                </div>
+                <div class="gh-inset p-3">
+                  <div class="num font-semibold text-p">23:00 – 03:00 HKT（每小時盤中靜音同步）</div>
+                  <div class="text-m mt-0.5">儀表板每小時靜音更新最新市價與盈虧（不打擾 Telegram）。盤中防震盪鎖會過濾雜訊，只有真正觸發 -12% 災難止蝕才會即時行動。</div>
+                </div>
+                <div class="gh-inset p-3">
+                  <div class="num font-semibold text-p">03:45 HKT（美股收盤結算）</div>
+                  <div class="text-m mt-0.5">確認收盤趨勢 / VIX 規則、寫入熱力圖與淨值曲線，並發送收盤總結到 Telegram，翌日早上起床直接審閱。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gh-glass p-5 space-y-2.5">
+              <h2 class="text-sm font-semibold text-p pb-2 border-b border-gh">四、三條不可打破的鐵律</h2>
+              <ul class="space-y-1.5 text-xs text-m">
+                <li><span class="text-emerald-500 font-bold mr-1.5">1.</span><strong class="text-p">絕不手動取消 -12% 硬止蝕</strong>，也絕不從 80% 核心倉抽錢去救 20% 進取倉。</li>
+                <li><span class="text-emerald-500 font-bold mr-1.5">2.</span><strong class="text-p">絕不在香港凌晨盤中衝動改倉</strong>，讓 03:45 HKT 收盤價決定趨勢去留。</li>
+                <li><span class="text-emerald-500 font-bold mr-1.5">3.</span><strong class="text-p">先看 2027 年 1 月 3 日（週六）首週審計報告</strong>，通過後先接富途 <span class="num text-p">SIMULATE</span> 測試 1 週，1 月中再轉實盤。</li>
+              </ul>
+            </div>
+          </div>`;
+      } else {
+        el.innerHTML = `
+          <div class="lg:col-span-7 space-y-4">
+            <div class="gh-glass p-5 space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-gh">
+                <h2 class="text-sm font-semibold text-p">1. How Your 80/20 Anti-Fragile Barbell Works</h2>
+                <span class="num text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-500">0 TOKENS · ZERO OPTIONS</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="gh-inset p-3 space-y-1.5">
+                  <div class="font-semibold text-emerald-500">80% Safe All-Weather Core ($4,000)</div>
+                  <p class="text-m leading-relaxed">Holds SPYM (45%), QQQM (30%), GLDM (15%), SGOV (10%). Never panic-sells; buys 1 leg of the single most underweight ETF (currently <strong class="num text-emerald-500">${nextC}</strong>) whenever cash ≥ $350.</p>
+                </div>
+                <div class="gh-inset p-3 space-y-1.5">
+                  <div class="font-semibold text-blue-400">20% Convex Booster ($1,000 Firewall)</div>
+                  <p class="text-m leading-relaxed">Holds 1 high-momentum leader (<strong class="num text-p">${heldB}</strong>; next on deck: <strong class="num text-amber-400">${nextB}</strong>). Hard Firewall never draws from Core. Exits on -12% intraday stop, VIX ≥ 22, or close &lt; 50 SMA (after 10d).</p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>`;
+          <div class="lg:col-span-5 space-y-4">
+            <div class="gh-glass p-5 space-y-2.5">
+              <h2 class="text-sm font-semibold text-p pb-2 border-b border-gh">2. Daily HKT Schedule</h2>
+              <div class="text-xs text-m space-y-1.5">
+                <div><strong class="num text-p">21:00 HKT</strong> — Pre-market Telegram brief.</div>
+                <div><strong class="num text-p">23:00–03:00 HKT</strong> — Silent hourly live MTM sync.</div>
+                <div><strong class="num text-p">03:45 HKT</strong> — US close settlement &amp; Heatmap lock.</div>
+              </div>
+            </div>
+          </div>`;
+      }
     }
 
     window.__selectChartSymbol = (s) => mountAdvancedChart(s);
     mountTickerTape();
 
-    // === TAB 4: REAL FUTU OPEND CONNECTION & EXECUTION CONTROL ===
+    // === 分頁 4：富途 FutuOpenD 實盤橋接與遠端控制 ===
     let engineUrl = (localStorage.getItem('apex_engine_url') || 'http://127.0.0.1:8000').replace(/\/+$/, '');
-    let futuHealth = { online: false, futuOnline: false, mode: 'OFFLINE', trdEnv: 'SIMULATE', host: '127.0.0.1:11111', msg: 'Local FastAPI engine not reachable from this device.' };
+    let futuHealth = { online: false, futuOnline: false, mode: 'OFFLINE', trdEnv: 'SIMULATE', host: '127.0.0.1:11111', msg: '' };
     let routeToFutu = false;
     let actionLog = [];
 
@@ -984,12 +1127,11 @@
           mode: f.mode || 'OFFLINE_FALLBACK',
           trdEnv: f.trdEnv || 'SIMULATE',
           host: `${f.host || '127.0.0.1'}:${f.port || 11111}`,
-          msg: f.message || 'Connected to APEX FastAPI engine',
+          msg: f.message || (isZh() ? '已連接本機 APEX FastAPI 引擎' : 'Connected to APEX FastAPI engine'),
         };
-        // If local engine is live, hydrate the entire dashboard with its latest real-time state!
         liveState = data;
         renderAll(liveState);
-        if (!silent) pushLog(`Connected to ${engineUrl} · FutuOpenD ${futuHealth.futuOnline ? 'ONLINE (' + futuHealth.trdEnv + ')' : 'OFFLINE FALLBACK'}`);
+        if (!silent) pushLog(isZh() ? `已連接 ${engineUrl} · FutuOpenD ${futuHealth.futuOnline ? '在線 (' + futuHealth.trdEnv + ')' : '離線備援模式'}` : `Connected to ${engineUrl}`);
       } catch (e) {
         futuHealth = {
           online: false,
@@ -997,19 +1139,19 @@
           mode: 'CLOUD_READONLY',
           trdEnv: 'SIMULATE',
           host: '127.0.0.1:11111',
-          msg: `Engine unreachable at ${engineUrl} (running in Cloud Paper view-only mode).`,
+          msg: isZh() ? `本機引擎 ${engineUrl} 未啟動（目前為雲端模擬檢視模式）。` : `Engine unreachable at ${engineUrl} (Cloud Paper view-only mode).`,
         };
-        if (!silent) pushLog(`Could not reach ${engineUrl} — start launch_cockpit.bat on PC (or enter Tailscale IP on iPad Pro).`, false);
+        if (!silent) pushLog(isZh() ? `未能連接 ${engineUrl} — 請在電腦啟動 launch_cockpit.bat（iPad Pro 請輸入 Tailscale IP）。` : `Could not reach ${engineUrl}.`, false);
       }
       const badge = document.getElementById('badge-futu');
       if (futuHealth.futuOnline) {
         badge.textContent = futuHealth.trdEnv;
         badge.className = 'num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500';
       } else if (futuHealth.online) {
-        badge.textContent = 'API LIVE';
+        badge.textContent = isZh() ? '引擎在線' : 'API LIVE';
         badge.className = 'num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-blue-500/15 text-blue-400';
       } else {
-        badge.textContent = 'STANDBY';
+        badge.textContent = isZh() ? '待命' : 'STANDBY';
         badge.className = 'num ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500';
       }
       renderFutuPanel();
@@ -1017,7 +1159,7 @@
 
     async function callBarbellEndpoint(path, body, label) {
       if (!futuHealth.online) return;
-      pushLog(`Sending ${label} → ${engineUrl}${path}…`);
+      pushLog(`${isZh() ? '發送指令' : 'Sending'} ${label} → ${engineUrl}${path}…`);
       try {
         const res = await fetch(`${engineUrl}${path}`, {
           method: 'POST',
@@ -1029,10 +1171,10 @@
         if (!res.ok) throw new Error(data.detail || 'HTTP ' + res.status);
         const acts = (data.actions && data.actions.length) ? data.actions.join(' | ') : (data.message || data.status);
         const fCount = (data.futuOrders || []).length + (data.futuOrder ? 1 : 0);
-        pushLog(`${label} OK: ${acts}${fCount ? ` · Routed ${fCount} order(s) to FutuOpenD` : ''}`);
+        pushLog(`${label} OK: ${acts}${fCount ? ` · FutuOpenD ${fCount} 單` : ''}`);
         await probeEngine(true);
       } catch (err) {
-        pushLog(`${label} failed: ${err.message}`, false);
+        pushLog(`${label} ${isZh() ? '失敗' : 'failed'}: ${err.message}`, false);
       }
     }
 
@@ -1049,67 +1191,67 @@
       connEl.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-gh">
           <div>
-            <h2 class="text-sm font-semibold text-p">FutuOpenD Execution Bridge &amp; Live Control</h2>
-            <p class="text-[11px] text-m">Connect this dashboard to your PC engine to execute &amp; monitor orders directly in Futu HK.</p>
+            <h2 class="text-sm font-semibold text-p">${isZh() ? '富途 FutuOpenD 實盤橋接與即時控制' : 'FutuOpenD Execution Bridge & Live Control'}</h2>
+            <p class="text-[11px] text-m">${isZh() ? '連接你電腦上的本機引擎後，即可從電腦或 iPad Pro 直接遙控富途 HK 下單與監控。' : 'Connect to your PC engine to execute & monitor orders directly in Futu HK.'}</p>
           </div>
-          <span class="num text-[10px] font-semibold px-2.5 py-1 rounded-full border ${envBadge}">ENV: ${futuHealth.trdEnv}</span>
+          <span class="num text-[10px] font-semibold px-2.5 py-1 rounded-full border ${envBadge}">${isZh() ? '環境' : 'ENV'}: ${escHtml(futuHealth.trdEnv)}</span>
         </div>
 
         <div class="gh-inset p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-medium text-p">Gateway Status:</span>
+            <span class="font-medium text-p">${isZh() ? '網關狀態：' : 'Gateway Status:'}</span>
             <span class="num font-semibold ${futuHealth.futuOnline ? 'text-emerald-500' : futuHealth.online ? 'text-blue-400' : 'text-amber-500'}">
-              ${futuHealth.futuOnline ? '● FUTU OPEND CONNECTED (' + futuHealth.host + ')' : futuHealth.online ? '● ENGINE ONLINE · FUTU OPEND STANDBY' : '○ CLOUD PAPER MODE (LOCAL ENGINE OFFLINE)'}
+              ${futuHealth.futuOnline ? '● FUTU OPEND ' + (isZh() ? '已連線' : 'CONNECTED') + ' (' + escHtml(futuHealth.host) + ')' : futuHealth.online ? (isZh() ? '● 引擎在線 · FUTU OPEND 待命' : '● ENGINE ONLINE · FUTU STANDBY') : (isZh() ? '○ 雲端模擬模式（本機引擎離線）' : '○ CLOUD PAPER MODE (ENGINE OFFLINE)')}
             </span>
           </div>
-          <div class="text-[11px] text-m">${futuHealth.msg}</div>
+          <div class="text-[11px] text-m">${escHtml(futuHealth.msg || (isZh() ? '目前為雲端檢視模式。' : 'Cloud read-only mode.'))}</div>
           <div class="flex flex-wrap gap-2 pt-1">
-            <input id="inp-engine-url" type="text" value="${engineUrl}" placeholder="http://127.0.0.1:8000 or http://100.x.y.z:8000"
+            <input id="inp-engine-url" type="text" value="${escHtml(engineUrl)}" placeholder="http://127.0.0.1:8000 或 http://100.x.y.z:8000"
               class="flex-1 min-w-[220px] num text-xs px-2.5 py-1.5 rounded-md border border-gh bg-black/10 dark:bg-black/30 text-p focus:outline-none focus:border-blue-500" />
-            <button id="btn-probe-engine" type="button" class="gh-btn px-3 py-1.5 text-xs font-semibold">Test &amp; Connect</button>
+            <button id="btn-probe-engine" type="button" class="gh-btn px-3 py-1.5 text-xs font-semibold">${isZh() ? '測試並連線' : 'Test & Connect'}</button>
           </div>
         </div>
 
         <div class="space-y-2.5">
           <label class="flex items-center gap-2 text-xs text-p select-none cursor-pointer">
             <input id="chk-route-futu" type="checkbox" ${routeToFutu ? 'checked' : ''} ${!futuHealth.futuOnline ? 'disabled' : ''} class="rounded border-gh" />
-            <span>Route executed orders directly to <strong>FutuOpenD (${futuHealth.trdEnv})</strong></span>
-            <span class="text-[10px] text-m">(${futuHealth.futuOnline ? 'Ready' : 'Requires FutuOpenD online'})</span>
+            <span>${isZh() ? `將觸發的訂單直接發送至 <strong>FutuOpenD (${escHtml(futuHealth.trdEnv)})</strong>` : `Route orders directly to <strong>FutuOpenD (${escHtml(futuHealth.trdEnv)})</strong>`}</span>
+            <span class="text-[10px] text-m">(${futuHealth.futuOnline ? (isZh() ? '已就緒' : 'Ready') : (isZh() ? '需先啟動 FutuOpenD' : 'Requires FutuOpenD')})</span>
           </label>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button id="btn-run-step" type="button" ${dis} class="gh-btn px-3 py-2.5 text-xs font-semibold text-left space-y-0.5">
-              <div class="text-blue-400">▶ Run 80/20 Step</div>
-              <div class="text-[10px] text-m font-normal">Evaluate Core &amp; Booster now</div>
+              <div class="text-blue-400">▶ ${isZh() ? '立即執行 80/20 評估' : 'Run 80/20 Step'}</div>
+              <div class="text-[10px] text-m font-normal">${isZh() ? '檢查核心倉與進取倉訊號' : 'Evaluate Core & Booster now'}</div>
             </button>
             <button id="btn-run-dca" type="button" ${dis} class="gh-btn px-3 py-2.5 text-xs font-semibold text-left space-y-0.5">
-              <div class="text-emerald-500">+$500 Monthly DCA</div>
-              <div class="text-[10px] text-m font-normal">+$400 Core / +$100 Booster</div>
+              <div class="text-emerald-500">+$500 ${isZh() ? '月度定投' : 'Monthly DCA'}</div>
+              <div class="text-[10px] text-m font-normal">${isZh() ? '+$400 核心 / +$100 進取' : '+$400 Core / +$100 Booster'}</div>
             </button>
             <button id="btn-flatten" type="button" ${dis} class="gh-btn px-3 py-2.5 text-xs font-semibold text-left space-y-0.5 border-rose-500/35">
-              <div class="text-rose-500">■ Flatten Booster</div>
-              <div class="text-[10px] text-m font-normal">Emergency exit 20% to Cash</div>
+              <div class="text-rose-500">■ ${isZh() ? '緊急清倉進取倉' : 'Flatten Booster'}</div>
+              <div class="text-[10px] text-m font-normal">${isZh() ? '一鍵把 20% 進取倉轉現金' : 'Emergency exit 20% to Cash'}</div>
             </button>
           </div>
         </div>
 
         <div class="gh-inset p-3 space-y-1.5">
-          <div class="text-[10px] uppercase tracking-wider text-m font-semibold">Live Execution Console</div>
+          <div class="text-[10px] uppercase tracking-wider text-m font-semibold">${isZh() ? '即時執行控制台紀錄' : 'Live Execution Console'}</div>
           <div class="num text-[11px] space-y-1 max-h-36 overflow-y-auto">
-            ${actionLog.length ? actionLog.map(l => `<div class="${l.ok ? 'text-p' : 'text-rose-500'}"><span class="text-m">[${l.ts}]</span> ${l.msg}</div>`).join('') : '<div class="text-m">Standby. Connect local engine to enable live FutuOpenD order controls.</div>'}
+            ${actionLog.length ? actionLog.map(l => `<div class="${l.ok ? 'text-p' : 'text-rose-500'}"><span class="text-m">[${escHtml(l.ts)}]</span> ${escHtml(l.msg)}</div>`).join('') : `<div class="text-m">${isZh() ? '待命中。連接本機引擎後即可啟用富途實盤下單控制。' : 'Standby. Connect local engine to enable live FutuOpenD controls.'}</div>`}
           </div>
         </div>`;
 
       guideEl.innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
-          <h2 class="text-sm font-semibold text-p">Mid-Jan 2027 Futu Go-Live Bridge</h2>
-          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">READY</span>
+          <h2 class="text-sm font-semibold text-p">${isZh() ? '2027 年 1 月中富途實盤上線路線圖' : 'Mid-Jan 2027 Futu Go-Live Bridge'}</h2>
+          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">${isZh() ? '已就緒' : 'READY'}</span>
         </div>
         <ol class="space-y-2.5 text-xs text-m list-decimal list-inside">
-          <li><strong class="text-p">Week 1 Cloud Proof (Now → Jan 3):</strong> Watch morning &amp; night Telegram alerts + this dashboard. Zero Futu setup needed yet.</li>
-          <li><strong class="text-p">Connect Futu SIMULATE (Early Jan):</strong> Open <span class="num text-p">FutuOpenD</span> on your PC (<span class="num text-p">127.0.0.1:11111</span>, US Market, <span class="num text-p">SIMULATE</span>), double-click <span class="num text-p">launch_cockpit.bat</span>, and click <strong>Test &amp; Connect</strong> on the left.</li>
-          <li><strong class="text-p">Control from iPad Pro Anywhere:</strong> Install free <strong>Tailscale</strong> on PC + iPad Pro, enter <span class="num text-p">http://&lt;pc-tailscale-ip&gt;:8000</span> above, and control Futu directly from this iPad app.</li>
-          <li><strong class="text-p">Go Real Money (Mid-Jan):</strong> Only after SIMULATE fills match 100%, set <span class="num text-p">FUTU_TRD_ENV=REAL</span> in your local <span class="num text-p">.env</span>.</li>
+          <li><strong class="text-p">${isZh() ? '第 1 週雲端驗證（現在 → 1月3日）：' : 'Week 1 Cloud Proof (Now → Jan 3):'}</strong> ${isZh() ? '每日收看 Telegram 早晚簡報與本儀表板，暫無需安裝任何軟件。' : 'Watch morning & night Telegram alerts + this dashboard.'}</li>
+          <li><strong class="text-p">${isZh() ? '接通富途模擬盤（1 月初）：' : 'Connect Futu SIMULATE (Early Jan):'}</strong> ${isZh() ? '在電腦打開 <span class="num text-p">FutuOpenD</span>（<span class="num text-p">127.0.0.1:11111</span>、美股、<span class="num text-p">SIMULATE</span>），雙擊 <span class="num text-p">launch_cockpit.bat</span>，按左側「測試並連線」。' : 'Open FutuOpenD on PC (127.0.0.1:11111, SIMULATE), run launch_cockpit.bat, and click Test & Connect.'}</li>
+          <li><strong class="text-p">${isZh() ? 'iPad Pro 隨時隨地遙控：' : 'Control from iPad Pro Anywhere:'}</strong> ${isZh() ? '在電腦與 iPad Pro 安裝免費 <strong>Tailscale</strong>，於上方輸入 <span class="num text-p">http://&lt;電腦Tailscale-IP&gt;:8000</span> 即可跨網遙控富途。' : 'Install free Tailscale on PC + iPad Pro and enter http://<pc-tailscale-ip>:8000 above.'}</li>
+          <li><strong class="text-p">${isZh() ? '正式實盤（1 月中）：' : 'Go Real Money (Mid-Jan):'}</strong> ${isZh() ? '確認模擬盤成交與費率 100% 吻合後，在本機 <span class="num text-p">.env</span> 將 <span class="num text-p">FUTU_TRD_ENV</span> 改為 <span class="num text-p">REAL</span> 即可。' : 'Set FUTU_TRD_ENV=REAL in your local .env only after SIMULATE fills match 100%.'}</li>
         </ol>`;
 
       document.getElementById('btn-probe-engine').addEventListener('click', () => {
@@ -1124,16 +1266,16 @@
         routeToFutu = !!e.target.checked;
       });
       document.getElementById('btn-run-step').addEventListener('click', () => {
-        callBarbellEndpoint('/api/barbell/step', { dca_deposit_usd: 0, route_to_futu: routeToFutu }, 'Run 80/20 Step');
+        callBarbellEndpoint('/api/barbell/step', { dca_deposit_usd: 0, route_to_futu: routeToFutu }, isZh() ? '執行 80/20 評估' : 'Run 80/20 Step');
       });
       document.getElementById('btn-run-dca').addEventListener('click', () => {
-        if (confirm('Deploy $500 DCA ($400 to 80% Core / $100 to 20% Booster)?')) {
-          callBarbellEndpoint('/api/barbell/step', { dca_deposit_usd: 500, route_to_futu: routeToFutu }, 'Deploy $500 DCA');
+        if (confirm(isZh() ? '確認注入 $500 USD 月度定投（$400 進 80% 核心 / $100 進 20% 進取）？' : 'Deploy $500 DCA ($400 Core / $100 Booster)?')) {
+          callBarbellEndpoint('/api/barbell/step', { dca_deposit_usd: 500, route_to_futu: routeToFutu }, isZh() ? '注入 $500 月度定投' : 'Deploy $500 DCA');
         }
       });
       document.getElementById('btn-flatten').addEventListener('click', () => {
-        if (confirm('EMERGENCY KILL-SWITCH: Flatten active 20% Convex Booster position to Cash now?')) {
-          callBarbellEndpoint('/api/barbell/emergency-flatten', { route_to_futu: routeToFutu }, 'Emergency Flatten Booster');
+        if (confirm(isZh() ? '緊急風控開關：確認立即清倉 20% 進取倉並轉為現金？' : 'EMERGENCY KILL-SWITCH: Flatten active 20% Booster to Cash now?')) {
+          callBarbellEndpoint('/api/barbell/emergency-flatten', { route_to_futu: routeToFutu }, isZh() ? '緊急清倉進取倉' : 'Emergency Flatten Booster');
         }
       });
     }

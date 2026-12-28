@@ -1,7 +1,7 @@
 {
-  "name": "APEX SWING — Institutional US Swing Cockpit",
+  "name": "APEX SWING — 80/20 反脆弱美股槓鈴雲端終端",
   "short_name": "APEX SWING",
-  "description": "Conservative multi-source US swing trading cockpit with Stage 2 Trend-Filtered Pullback engine and Futu HK fee guardrails.",
+  "description": "80/20 硬防火牆美股反脆弱槓鈴雲端終端：即時行情、自動目標追蹤、富途 HK 精算手續費與 FutuOpenD 橋接。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
