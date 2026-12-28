@@ -29,6 +29,104 @@
   "total_ratcheted_usd": 0.0,
   "core_initialized": true,
   "last_run_date": "2026-12-24",
+  "live_quotes": {
+    "SPYM": {
+      "price": 87.07,
+      "prev_close": 86.42,
+      "day_pct": 0.75,
+      "ema20": 85.05,
+      "sma50": 86.63,
+      "ret63_pct": -3.74
+    },
+    "QQQM": {
+      "price": 280.38,
+      "prev_close": 278.89,
+      "day_pct": 0.53,
+      "ema20": 272.09,
+      "sma50": 276.62,
+      "ret63_pct": -8.37
+    },
+    "GLDM": {
+      "price": 71.79,
+      "prev_close": 71.56,
+      "day_pct": 0.32,
+      "ema20": 72.97,
+      "sma50": 75.91,
+      "ret63_pct": -15.43
+    },
+    "SGOV": {
+      "price": 100.37,
+      "prev_close": 100.33,
+      "day_pct": 0.04,
+      "ema20": 100.2,
+      "sma50": 99.96,
+      "ret63_pct": 1.0
+    },
+    "TQQQ": {
+      "price": 54.49,
+      "prev_close": 53.72,
+      "day_pct": 1.43,
+      "ema20": 50.82,
+      "sma50": 55.63,
+      "ret63_pct": -31.29
+    },
+    "SOXL": {
+      "price": 38.77,
+      "prev_close": 40.05,
+      "day_pct": -3.2,
+      "ema20": 40.97,
+      "sma50": 56.74,
+      "ret63_pct": -74.4
+    },
+    "NVDA": {
+      "price": 141.83,
+      "prev_close": 140.81,
+      "day_pct": 0.72,
+      "ema20": 140.62,
+      "sma50": 167.02,
+      "ret63_pct": -36.88
+    },
+    "PLTR": {
+      "price": 208.16,
+      "prev_close": 207.83,
+      "day_pct": 0.16,
+      "ema20": 189.61,
+      "sma50": 180.58,
+      "ret63_pct": 9.75
+    },
+    "AVGO": {
+      "price": 398.38,
+      "prev_close": 399.65,
+      "day_pct": -0.32,
+      "ema20": 361.01,
+      "sma50": 337.55,
+      "ret63_pct": 13.12
+    },
+    "META": {
+      "price": 736.89,
+      "prev_close": 730.22,
+      "day_pct": 0.91,
+      "ema20": 681.72,
+      "sma50": 648.5,
+      "ret63_pct": -1.89
+    },
+    "SPY": {
+      "price": 740.23,
+      "prev_close": 734.44,
+      "day_pct": 0.79,
+      "ema20": 722.97,
+      "sma50": 736.45,
+      "ret63_pct": -3.72
+    },
+    "^VIX": {
+      "price": 14.82,
+      "prev_close": 15.68,
+      "day_pct": -5.48,
+      "ema20": 20.33,
+      "sma50": 21.36,
+      "ret63_pct": -7.78
+    }
+  },
   "trades": [
     {
       "date": "2026-12-24",
@@ -102,5 +200,5 @@
       "total_fees_usd": 10.06
     }
   ],
-  "synced_at_utc": "2026-12-28T13:53:00.465422+00:00"
+  "synced_at_utc": "2026-12-28T16:20:50.166632+00:00"
 }
