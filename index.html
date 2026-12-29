@@ -140,7 +140,7 @@
           <div class="flex items-center gap-1.5">
             <h1 class="text-xs sm:text-sm font-semibold tracking-tight text-p truncate">APEX 80/20 Barbell</h1>
             <span id="hdr-plan-pill" class="num text-[10px] font-medium px-1.5 py-0.5 rounded-full border border-gh text-m">$5K 雲端實測</span>
-            <span class="num text-[9px] font-semibold px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400">v15</span>
+            <span class="num text-[9px] font-semibold px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400">V2 · v16</span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] text-m">
             <span>HKT <strong id="clk-hkt" class="num text-p">--:--:--</strong></span>
@@ -259,19 +259,20 @@
     const GLOBAL_DD_WARN_PCT = 12.0;
 
     const CORE_META = {
-      SPYM: { w: 45, zh: '標普 500 (0.02%)', en: 'S&P 500 (0.02%)', color: '#2f81f7' },
-      VOO:  { w: 45, zh: '標普 500', en: 'S&P 500', color: '#2f81f7' },
-      QQQM: { w: 30, zh: '納指 100 (0.15%)', en: 'Nasdaq-100 (0.15%)', color: '#58a6ff' },
-      QQQ:  { w: 30, zh: '納指 100', en: 'Nasdaq-100', color: '#58a6ff' },
-      GLDM: { w: 15, zh: '實物黃金 (0.10%)', en: 'Gold (0.10%)', color: '#d29922' },
-      GLD:  { w: 15, zh: '實物黃金', en: 'Gold', color: '#d29922' },
-      SGOV: { w: 10, zh: '美國短債 (~4.5%)', en: 'US T-Bills (~4.5%)', color: '#3fb950' },
+      SPYM: { w: 30, zh: '標普 500 (0.02%)', en: 'S&P 500 (0.02%)', color: '#2f81f7' },
+      VOO:  { w: 30, zh: '標普 500', en: 'S&P 500', color: '#2f81f7' },
+      QQQM: { w: 20, zh: '納指 100 (0.15%)', en: 'Nasdaq-100 (0.15%)', color: '#58a6ff' },
+      QQQ:  { w: 20, zh: '納指 100', en: 'Nasdaq-100', color: '#58a6ff' },
+      GLDM: { w: 25, zh: '實物黃金 (0.10%)', en: 'Gold (0.10%)', color: '#d29922' },
+      GLD:  { w: 25, zh: '實物黃金', en: 'Gold', color: '#d29922' },
+      SGOV: { w: 25, zh: '美國短債 (~4.5%)', en: 'US T-Bills (~4.5%)', color: '#3fb950' },
     };
 
     const TV_EXCHANGE = {
       SPYM: 'AMEX:SPYM', QQQM: 'NASDAQ:QQQM', GLDM: 'AMEX:GLDM', SGOV: 'NYSE:SGOV',
-      AVGO: 'NASDAQ:AVGO', NVDA: 'NASDAQ:NVDA', PLTR: 'NASDAQ:PLTR', META: 'NASDAQ:META',
-      TQQQ: 'NASDAQ:TQQQ', SOXL: 'AMEX:SOXL', SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ',
+      TQQQ: 'NASDAQ:TQQQ', SMH: 'NASDAQ:SMH', XLK: 'AMEX:XLK', XLE: 'AMEX:XLE',
+      XLF: 'AMEX:XLF', GLD: 'AMEX:GLD', SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ',
+      AVGO: 'NASDAQ:AVGO', NVDA: 'NASDAQ:NVDA', PLTR: 'NASDAQ:PLTR', META: 'NASDAQ:META', SOXL: 'AMEX:SOXL',
     };
 
     let liveState = null;
@@ -570,7 +571,7 @@
     function renderBoosterRadar(st) {
       const el = document.getElementById('sec-radar');
       if (!el) return;
-      const pool = ['TQQQ', 'SOXL', 'NVDA', 'PLTR', 'AVGO', 'META'];
+      const pool = ['TQQQ', 'SMH', 'XLK', 'XLE', 'XLF', 'GLD'];
       const qm = st.live_quotes || {};
       const nextBT = (st.next_booster_target && st.next_booster_target.ticker) || '';
       const ranked = pool.map(t => ({ t, ...(qm[t] || {}) })).sort((a, b) => safeNum(b.ret63_pct, -999) - safeNum(a.ret63_pct, -999));
@@ -727,26 +728,26 @@
         </div>`;
 
       const rules = isZh() ? [
-        ['80/20 硬防火牆', '進取倉絕不挪用核心倉本金'],
-        ['低股價 ETF 核心', 'SPYM / QQQM / GLDM / SGOV'],
+        ['80/20 效率前緣風險平價', '核心 30/20/25/25 (Sharpe 0.64)'],
+        ['跨板塊反過擬合進取池', 'TQQQ / SMH / XLK / XLE / XLF / GLD'],
+        ['3 日 VIX 平滑濾網', '過濾單日恐慌突刺與盤中假跌破'],
         ['硬性災難止蝕', '進取倉 -12% 盤中即時止蝕'],
-        ['盤中防震盪鎖', 'VIX/50SMA 僅在收盤確認'],
-        ['5 日報復冷靜期', '虧損離場鎖定 5 個交易日'],
-        ['利潤棘輪鎖利', '進取倉 > 25% 永久轉入核心'],
+        ['訂單冪等鎖 + ±0.15% 限價', '防重複下單 · 僅限美股核心盤'],
+        ['利潤棘輪 + 5 日冷靜期', '大賺 >25% 鎖入核心 · 連虧防報復'],
         ['富途 HK 精算費率', '每邊低消 $1.99+ 全計入'],
       ] : [
-        ['80/20 Hard Firewall', 'Booster never draws from Core'],
-        ['Low-Price Core ETFs', 'SPYM / QQQM / GLDM / SGOV'],
+        ['V2 Risk-Parity Core', '30/20/25/25 SPYM/QQQM/GLDM/SGOV'],
+        ['Cross-Sector Booster', 'TQQQ / SMH / XLK / XLE / XLF / GLD'],
+        ['3-Day VIX Smoothing', 'Filters single-day VIX spike whipsaw'],
         ['Catastrophe Stop', '-12% intraday hard stop'],
-        ['Intraday Whipsaw Guard', 'VIX/50SMA confirmed at close'],
-        ['Revenge Cooldown', '5-session lock after loss'],
-        ['Profit Ratchet', 'Booster >25% locked to Core'],
+        ['Idempotency + ±0.15% Limit', 'Blocks duplicate orders · RTH-only'],
+        ['Profit Ratchet + Cooldown', 'Skims >25% to Core · 5d loss lock'],
         ['Exact Futu HK Fees', '$1.99+ min/leg included'],
       ];
       document.getElementById('sec-guardrails').innerHTML = `
         <div class="flex items-center justify-between pb-1.5 border-b border-gh">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">${isZh() ? '系統強制風控護欄' : 'Enforced Guardrails'}</h2>
-          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-500">ACTIVE</span>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-m">${isZh() ? 'V2 系統強制風控護欄' : 'V2 Enforced Guardrails'}</h2>
+          <span class="num text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-500">V2 ACTIVE</span>
         </div>
         <div class="space-y-1.5">
           ${rules.map(([k, v]) => `<div class="flex items-center justify-between gap-2 text-xs"><span class="font-medium text-p"><span class="text-emerald-500 mr-1">✓</span>${k}</span><span class="text-[11px] text-m text-right">${v}</span></div>`).join('')}
@@ -754,16 +755,16 @@
 
       document.getElementById('sec-backtest-ref').innerHTML = `
         <div class="flex items-center justify-between pb-1.5 border-b border-gh">
-          <h2 class="text-xs font-semibold text-p">${isZh() ? '2 年零未來函數歷史回測對照' : 'Verified 2Y Historical Reference'}</h2>
-          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">${isZh() ? '歷史回測' : 'BACKTEST'}</span>
+          <h2 class="text-xs font-semibold text-p">${isZh() ? '5 年跨牛熊效率前緣實測（含 2022 熊市）' : '5Y Efficient Frontier Audit (Incl. 2022 Bear)'}</h2>
+          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">${isZh() ? '壓力測試' : 'STRESS TEST'}</span>
         </div>
-        <p class="text-[11px] text-m">${isZh() ? '2024-12-20 → 2026-12-24：$5k 起步 + 第4月起 +$500/月（總投 $15,500），全計富途費。' : '2024-12-20 → 2026-12-24: $5k + $500/mo M4–24 ($15,500 in), exact Futu fees.'}</p>
+        <p class="text-[11px] text-m">${isZh() ? '2022-01-03（熊市最高點）→ 2026-12-28 單筆 $5,000 實測，零未來函數、全計富途費：' : '2022-01-03 (Bear Peak) → 2026-12-28 $5,000 lump sum, zero lookahead:'}</p>
         <table class="w-full text-xs">
-          <thead><tr class="border-b border-gh text-[10px] text-m"><th class="text-left py-1">${isZh() ? '模型' : 'Model'}</th><th class="text-right py-1">${isZh() ? '終值' : 'Final'}</th><th class="text-right py-1">${isZh() ? '淨利' : 'Profit'}</th><th class="text-right py-1">${isZh() ? '最大回撤' : 'Max DD'}</th></tr></thead>
+          <thead><tr class="border-b border-gh text-[10px] text-m"><th class="text-left py-1">${isZh() ? '模型' : 'Model'}</th><th class="text-right py-1">CAGR</th><th class="text-right py-1">Sharpe</th><th class="text-right py-1">Calmar</th><th class="text-right py-1">${isZh() ? '最大回撤' : 'Max DD'}</th></tr></thead>
           <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
-            <tr class="bg-emerald-500/[0.07]"><td class="py-1.5 font-semibold text-p">${isZh() ? '80/20 槓鈴（現役）' : '80/20 Barbell'}</td><td class="num py-1.5 text-right font-bold text-emerald-500">$20,003</td><td class="num py-1.5 text-right text-emerald-500">+$4,503</td><td class="num py-1.5 text-right text-p">-16.70%</td></tr>
-            <tr><td class="py-1.5 text-m">${isZh() ? '90/10 保守槓鈴' : '90/10 Barbell'}</td><td class="num py-1.5 text-right text-p">$18,976</td><td class="num py-1.5 text-right text-p">+$3,476</td><td class="num py-1.5 text-right text-emerald-500">-11.40%</td></tr>
-            <tr><td class="py-1.5 text-m">${isZh() ? '純 SPY 定投' : 'SPY DCA'}</td><td class="num py-1.5 text-right text-p">$18,149</td><td class="num py-1.5 text-right text-m">+$2,649</td><td class="num py-1.5 text-right text-rose-500">-18.76%</td></tr>
+            <tr class="bg-emerald-500/[0.08]"><td class="py-1.5 font-semibold text-p">${isZh() ? 'V2 效率前緣（現役）' : 'V2 Frontier (Active)'}</td><td class="num py-1.5 text-right font-bold text-emerald-500">12.4%</td><td class="num py-1.5 text-right font-bold text-emerald-500">0.64</td><td class="num py-1.5 text-right text-emerald-500">0.76</td><td class="num py-1.5 text-right text-emerald-500">-16.4%</td></tr>
+            <tr><td class="py-1.5 text-m">${isZh() ? 'V1 舊版（6 科技股）' : 'V1 Legacy (Tech)'}</td><td class="num py-1.5 text-right text-p">14.3%</td><td class="num py-1.5 text-right text-m">0.50</td><td class="num py-1.5 text-right text-m">0.56</td><td class="num py-1.5 text-right text-rose-500">-25.7%</td></tr>
+            <tr><td class="py-1.5 text-m">${isZh() ? '100% SPY 基準' : '100% SPY'}</td><td class="num py-1.5 text-right text-p">10.6%</td><td class="num py-1.5 text-right text-m">0.38</td><td class="num py-1.5 text-right text-m">0.43</td><td class="num py-1.5 text-right text-rose-500">-24.5%</td></tr>
           </tbody>
         </table>`;
     }
@@ -967,7 +968,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 <div class="gh-inset p-3 space-y-1">
                   <div class="font-semibold text-emerald-500">80% 穩健全天候核心倉 ($4,000)</div>
-                  <p class="text-m leading-relaxed">長期持有 <strong class="text-p">SPYM</strong> (45%)、<strong class="text-p">QQQM</strong> (30%)、<strong class="text-p">GLDM</strong> (15%)、<strong class="text-p">SGOV</strong> (10%)。永不恐慌止蝕；現金滿 $350 自動買 1 筆最低權重 ETF（目前：<strong class="num text-emerald-500">${nextC}</strong>）。</p>
+                  <p class="text-m leading-relaxed">長期持有 <strong class="text-p">SPYM</strong> (30%)、<strong class="text-p">QQQM</strong> (20%)、<strong class="text-p">GLDM</strong> (25%)、<strong class="text-p">SGOV</strong> (25%) 風險平價組合。永不恐慌止蝕；現金滿 $350 自動買 1 筆最低權重 ETF（目前：<strong class="num text-emerald-500">${nextC}</strong>）。</p>
                 </div>
                 <div class="gh-inset p-3 space-y-1">
                   <div class="font-semibold text-blue-400">20% 凸性動能進取倉 ($1,000 防火牆)</div>
