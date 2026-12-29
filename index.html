@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>APEX PRO — 80/20 反脆弱美股槓鈴終端 (V3)</title>
+  <title>APEX PRO V4 — 80/20 反脆弱美股槓鈴終端</title>
   <meta name="theme-color" content="#090C10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -28,16 +28,16 @@
   </script>
   <style>
     :root {
-      --canvas: #f2f5f9;
+      --canvas: #f1f5f9;
       --rail: #ffffff;
       --surface: #ffffff;
-      --elevated: #f6f8fb;
+      --elevated: #f8fafc;
       --border: rgba(15, 23, 42, 0.09);
       --border-hi: rgba(15, 23, 42, 0.16);
       --ink: #0f172a;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     }
     .dark {
       --canvas: #090c10;
@@ -51,6 +51,14 @@
       --accent: #58a6ff;
       --shadow: 0 1px 0 rgba(240, 246, 252, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.35);
     }
+    /* WCAG AA Semantic Contrast in Light Mode (Linear / Koyfin Clean) */
+    html:not(.dark) .text-emerald-400 { color: #059669 !important; }
+    html:not(.dark) .text-rose-400 { color: #e11d48 !important; }
+    html:not(.dark) .text-blue-400 { color: #1d4ed8 !important; }
+    html:not(.dark) .text-amber-400 { color: #b45309 !important; }
+    html:not(.dark) .text-purple-400 { color: #7c3aed !important; }
+    html:not(.dark) .bg-black\/15 { background-color: rgba(15, 23, 42, 0.06) !important; }
+
     html, body {
       background: var(--canvas);
       color: var(--ink);
@@ -78,9 +86,10 @@
       border: 1px solid var(--border);
       color: var(--ink);
       border-radius: 6px;
-      transition: border-color 120ms ease, background 120ms ease;
+      transition: border-color 120ms ease, background 120ms ease, transform 80ms ease;
     }
     .btn-ghost:hover { border-color: var(--accent); }
+    .btn-ghost:active { transform: scale(0.98); }
     .nav-btn {
       position: relative;
       display: flex;
@@ -115,7 +124,7 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      min-height: 44px;
+      min-height: 46px;
       flex: 1;
       color: var(--muted);
       font-size: 10px;
@@ -172,13 +181,9 @@
             <span id="rail-lbl-futu" class="text-[9px] leading-none">富途</span>
             <span id="rail-futu-dot" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-500"></span>
           </button>
-          <button type="button" data-tab="blueprint" class="nav-btn" title="30年藍圖與量化學院 / 30Y Blueprint & Labs">
+          <button type="button" data-tab="blueprint" class="nav-btn" title="30年藍圖與量化學院 / 30Y Blueprint & Guide">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             <span id="rail-lbl-blueprint" class="text-[9px] leading-none">藍圖</span>
-          </button>
-          <button type="button" data-tab="guide" class="nav-btn" title="使用指南 / Guide">
-            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>
-            <span id="rail-lbl-guide" class="text-[9px] leading-none">指南</span>
           </button>
         </nav>
       </div>
@@ -188,8 +193,8 @@
         <button id="btn-lang" type="button" class="btn-ghost w-10 h-7 text-[10px] font-semibold" title="切換繁體中文 / English">EN</button>
         <button id="btn-ccy" type="button" class="btn-ghost w-10 h-7 text-[10px] font-semibold num" title="切換 USD / HKD">USD</button>
         <button id="btn-theme" type="button" class="btn-ghost w-10 h-7 text-[11px]" title="切換深色 / 淺色">☀</button>
-        <button id="btn-refresh" type="button" class="btn-ghost w-10 h-7 text-[12px]" title="立即同步數據">↻</button>
-        <span class="num text-[9px] text-m font-semibold mt-0.5">V3.6</span>
+        <button id="btn-refresh" type="button" class="btn-ghost w-10 h-7 text-[12px]" title="立即同步數據 (R)">↻</button>
+        <span class="num text-[9px] text-m font-semibold mt-0.5">V4.0</span>
       </div>
     </aside>
 
@@ -212,9 +217,10 @@
             </div>
           </div>
 
-          <!-- Right: Macro Regime + Dual Clocks + Cmd+K Search + Mobile Quick Controls -->
+          <!-- Right: Macro Regime + Sync Date + Dual Clocks + Cmd+K Search + Mobile Quick Controls -->
           <div class="flex items-center gap-1.5 sm:gap-2">
             <span id="hdr-regime" class="num text-[11px] font-semibold px-2 py-0.5 rounded-full border border-gh text-m">載入中…</span>
+            <span id="hdr-sync-date" class="hidden md:inline num text-[10px] px-1.5 py-0.5 rounded border border-gh text-m" title="最新數據日期">--</span>
             <div class="hidden lg:flex items-center gap-1.5 text-[11px] text-m num border-l border-gh pl-2.5">
               <span>HKT <strong id="clk-hkt" class="text-p">--:--</strong></span>
               <span>·</span>
@@ -232,9 +238,9 @@
 
       <!-- Main Viewport Container -->
       <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto px-2.5 sm:px-3.5 py-2.5 pb-20 md:pb-3 flex flex-col lg:overflow-hidden">
-        <!-- TAB 1: OVERVIEW (Single-Page 100dvh Institutional Bento) -->
+        <!-- TAB 1: OVERVIEW (Single-Page 100dvh Institutional Bento — 3-Card Right Rail) -->
         <div id="view-overview" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-2.5">
-          <!-- Left Primary Stage (7 cols): Big Live Chart (+35% taller!) + 80% Risk-Parity Core -->
+          <!-- Left Primary Stage (7 cols): Big Live Chart + 80% Risk-Parity Core -->
           <div class="lg:col-span-7 flex flex-col gap-2.5 min-h-0">
             <section class="card p-2.5 flex-1 min-h-[290px] lg:min-h-[200px] flex flex-col gap-2 overflow-hidden">
               <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-gh shrink-0">
@@ -250,12 +256,11 @@
             <section id="sec-core" class="card p-2.5 shrink-0"></section>
           </div>
 
-          <!-- Right Decision Rail (5 cols): Next Action Banner + Booster + Cross-Sector Radar + Milestone -->
+          <!-- Right Decision Rail (5 cols): Unified Action+Booster + Cross-Sector Radar + Clickable North Star -->
           <div class="lg:col-span-5 flex flex-col gap-2.5 min-h-0">
-            <section id="sec-next-action" class="card p-2.5 shrink-0"></section>
             <section id="sec-booster" class="card p-2.5 shrink-0"></section>
-            <section id="sec-radar" class="card p-2.5 flex-1 min-h-[200px] lg:min-h-0 flex flex-col overflow-hidden"></section>
-            <section id="sec-milestone" class="card px-3 py-2 shrink-0"></section>
+            <section id="sec-radar" class="card p-2.5 flex-1 min-h-[220px] lg:min-h-0 flex flex-col overflow-hidden"></section>
+            <section id="sec-milestone" onclick="window.__openBlueprint && window.__openBlueprint('roadmap')" class="card px-3 py-2 shrink-0 cursor-pointer hover:border-blue-500/40 transition-colors"></section>
           </div>
         </div>
 
@@ -292,11 +297,12 @@
           <div class="card px-3 py-2 shrink-0 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5" id="bp-subnav">
               <button type="button" data-bp="roadmap" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-blue-400 border-blue-500/40 bg-blue-500/10">🗺️ 30年財富藍圖</button>
-              <button type="button" data-bp="mc" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-m">🎲 蒙地卡羅 1,000 次</button>
-              <button type="button" data-bp="ef" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-m">📐 效率前緣調倉</button>
-              <button type="button" data-bp="stress" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-m">🛡️ 極端劇本與富途費</button>
+              <button type="button" data-bp="mc" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-m">🎲 蒙地卡羅</button>
+              <button type="button" data-bp="ef" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-m">📐 效率前緣</button>
+              <button type="button" data-bp="stress" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-m">🛡️ 極端劇本與費</button>
+              <button type="button" data-bp="guide" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-m">📖 快速指南</button>
             </div>
-            <span class="num text-[10px] text-m">20% 進取倉硬止蝕 -12%（總資產上限 -2.4% · 絕不歸零）</span>
+            <span class="hidden xl:inline num text-[10px] text-m">20% 進取倉硬止蝕 -12%（總資產上限 -2.4% · 絕不歸零）</span>
           </div>
 
           <!-- SUB-VIEW A: 30-YEAR MILESTONE & PASSIVE INCOME ROADMAP -->
@@ -459,17 +465,16 @@
               <div id="bp-fee-out" class="inset p-3 text-[11px] space-y-2 flex-1"></div>
             </div>
           </div>
-        </div>
-
-        <!-- TAB 6: USER GUIDE -->
-        <div id="view-guide" class="flex-1 min-h-0 hidden">
-          <section id="sec-user-guide" class="h-full grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch"></section>
+          <!-- SUB-VIEW E: QUICK GUIDE (Merged from Tab 6 for Apple-HIG 5-Tab Cleanliness) -->
+          <div id="bp-panel-guide" class="flex-1 min-h-0 hidden overflow-y-auto">
+            <section id="sec-user-guide" class="h-full grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch"></section>
+          </div>
         </div>
       </main>
     </div>
   </div>
 
-  <!-- Native iOS/Mobile Bottom Tab Bar (< 768px ONLY) -->
+  <!-- Native iOS/Mobile Bottom Tab Bar (< 768px ONLY — Apple HIG 5-Tab Standard) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 rail-bg border-t flex items-center justify-around z-40 px-1" style="padding-bottom:env(safe-area-inset-bottom);">
     <button type="button" data-tab="overview" class="mob-btn active">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
@@ -491,11 +496,10 @@
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
       <span id="mob-lbl-blueprint">藍圖</span>
     </button>
-    <button type="button" data-tab="guide" class="mob-btn">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>
-      <span id="mob-lbl-guide">指南</span>
-    </button>
   </nav>
+
+  <!-- Subtle Floating Toast Notification -->
+  <div id="apex-toast" class="fixed bottom-16 md:bottom-4 right-4 z-50 hidden px-3 py-1.5 rounded-lg card num text-[11px] font-semibold text-p border-blue-500/40 shadow-lg"></div>
 
   <!-- Command Palette Modal (⌘K / Search) -->
   <div id="cmdk-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 px-4 bg-black/60">
@@ -552,11 +556,23 @@
     const root = document.documentElement;
     if (localStorage.getItem('apex_theme') === 'light') root.classList.remove('dark');
 
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('apex-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
     function switchTab(tab) {
+      if (tab === 'guide') { switchTab('blueprint'); if (window.__openBlueprint) window.__openBlueprint('guide'); return; }
       activeTab = tab;
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      ['overview', 'performance', 'ledger', 'futu', 'blueprint', 'guide'].forEach(v => {
-        document.getElementById('view-' + v).classList.toggle('hidden', v !== tab);
+      ['overview', 'performance', 'ledger', 'futu', 'blueprint'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== tab);
       });
     }
     document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -568,7 +584,7 @@
       document.getElementById('btn-ccy').textContent = ccy;
       document.getElementById('btn-mob-ccy').textContent = ccy;
       document.getElementById('btn-lang').textContent = isZh() ? 'EN' : '繁';
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#090C10' : '#F2F5F9');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#090C10' : '#F1F5F9');
 
       const map = {
         overview: [isZh() ? '總覽' : 'Home'],
@@ -576,11 +592,12 @@
         ledger: [isZh() ? '審計' : 'Audit'],
         futu: [isZh() ? '富途' : 'Futu'],
         blueprint: [isZh() ? '藍圖' : '30Y'],
-        guide: [isZh() ? '指南' : 'Guide'],
       };
       for (const [k, [lbl]] of Object.entries(map)) {
-        document.getElementById('rail-lbl-' + k).textContent = lbl;
-        document.getElementById('mob-lbl-' + k).textContent = lbl;
+        const r = document.getElementById('rail-lbl-' + k);
+        const m = document.getElementById('mob-lbl-' + k);
+        if (r) r.textContent = lbl;
+        if (m) m.textContent = lbl;
       }
       document.getElementById('lbl-top-core').textContent = isZh() ? '核心' : 'Core';
       document.getElementById('lbl-top-boost').textContent = isZh() ? '進取' : 'Boost';
@@ -591,15 +608,18 @@
 
     function toggleTheme() {
       root.classList.toggle('dark');
-      localStorage.setItem('apex_theme', root.classList.contains('dark') ? 'dark' : 'light');
+      const isDark = root.classList.contains('dark');
+      localStorage.setItem('apex_theme', isDark ? 'dark' : 'light');
       syncStaticChrome();
       if (activeChartSym) mountAdvancedChart(activeChartSym);
+      showToast(isDark ? (isZh() ? '已切換深色終端主題' : 'Dark theme') : (isZh() ? '已切換高對比淺色主題' : 'Light theme'));
     }
     function toggleCcy() {
       ccy = ccy === 'USD' ? 'HKD' : 'USD';
       localStorage.setItem('apex_ccy', ccy);
       syncStaticChrome();
       if (liveState) renderAll(liveState);
+      showToast(isZh() ? `貨幣已切換：${ccy}` : `Currency: ${ccy}`);
     }
     function toggleLang() {
       lang = isZh() ? 'en' : 'zh';
@@ -608,6 +628,7 @@
       if (liveState) renderAll(liveState);
       if (activeChartSym) mountAdvancedChart(activeChartSym);
       renderFutuPanel();
+      showToast(isZh() ? '語言：繁體中文' : 'Language: English');
     }
     document.getElementById('btn-theme').addEventListener('click', toggleTheme);
     document.getElementById('btn-ccy').addEventListener('click', toggleCcy);
@@ -659,38 +680,11 @@
         ? (regime === 'RISK_ON' ? `● 多頭 · VIX ${vix}` : `● 防守 · VIX ${vix}`)
         : (regime === 'RISK_ON' ? `● RISK_ON · VIX ${vix}` : `● DEFENSIVE · VIX ${vix}`);
       regEl.className = `num text-[11px] font-semibold px-2 py-0.5 rounded-full border ${regime === 'RISK_ON' ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400' : 'border-amber-500/30 bg-amber-500/10 text-amber-400'}`;
+      const sdEl = document.getElementById('hdr-sync-date');
+      if (sdEl) sdEl.textContent = st.last_run_date ? String(st.last_run_date).slice(5) : '--';
     }
 
-    function renderNextAction(st) {
-      const nc = st.next_core_target || {};
-      const nb = st.next_booster_target || {};
-      const coreCash = safeNum(st.core_cash_usd);
-      const coreReady = coreCash >= 350;
-      const coreMsg = nc.ticker
-        ? (coreReady
-            ? (isZh() ? `現金 ${fMoney(coreCash, 0)} ≥ $350 → 下次收盤自動買入 <strong class="num text-emerald-400">${escHtml(nc.ticker)}</strong>` : `Cash ${fMoney(coreCash, 0)} ≥ $350 → Auto-buy <strong class="num text-emerald-400">${escHtml(nc.ticker)}</strong>`)
-            : (isZh() ? `下個定投目標 <strong class="num text-emerald-400">${escHtml(nc.ticker)}</strong> (${safeNum(nc.actual_weight_pct).toFixed(1)}% / ${safeNum(nc.target_weight_pct).toFixed(0)}%)` : `Next DCA <strong class="num text-emerald-400">${escHtml(nc.ticker)}</strong> (${safeNum(nc.actual_weight_pct).toFixed(1)}% / ${safeNum(nc.target_weight_pct).toFixed(0)}%)`))
-        : '--';
-
-      const boostMsg = st.booster_ticker
-        ? (isZh() ? `持有 <strong class="num text-blue-400">${safeNum(st.booster_shares)} ${escHtml(st.booster_ticker)}</strong> · 監控 -12% 止蝕與 50 SMA` : `Holding <strong class="num text-blue-400">${safeNum(st.booster_shares)} ${escHtml(st.booster_ticker)}</strong> · Watching -12% stop`)
-        : (isZh() ? `現金 ${fMoney(st.booster_cash_usd, 0)} 待命 · 第一候補 <strong class="num text-amber-400">${escHtml(nb.ticker || '--')}</strong> (${fPct(nb.ret63_pct)})` : `Cash ${fMoney(st.booster_cash_usd, 0)} waiting · #1 on-deck <strong class="num text-amber-400">${escHtml(nb.ticker || '--')}</strong>`);
-
-      const mlReg = (st.ml_radar && st.ml_radar.regime) || null;
-      const mlTag = mlReg
-        ? `ML 危機 ${safeNum(mlReg.crisis_pct).toFixed(0)}% · ×${safeNum(mlReg.ml_sizing_multiplier, 1).toFixed(1)}`
-        : 'V2 效率前緣';
-
-      document.getElementById('sec-next-action').innerHTML = `
-        <div class="flex items-center justify-between pb-1.5 mb-1.5 border-b border-gh">
-          <span class="text-[11px] font-semibold text-p">${isZh() ? '系統下一步行動預告' : 'Next Engine Action'}</span>
-          <span class="num text-[10px] ${mlReg && mlReg.crisis_pct >= 40 ? 'text-rose-400 font-semibold' : 'text-m'}">${escHtml(mlTag)}</span>
-        </div>
-        <div class="space-y-1 text-[11px] text-m">
-          <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span><span class="truncate">${coreMsg}</span></div>
-          <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span><span class="truncate">${boostMsg}</span></div>
-        </div>`;
-    }
+    function renderNextAction() { /* Unified into renderBooster in V4.0 for 3-card Right Rail */ }
 
     function renderCore(st, snap) {
       const coreEq = Math.max(0.01, safeNum(snap.core_equity_usd, 4000));
@@ -800,12 +794,26 @@
           <span class="num text-xs font-bold text-blue-400 shrink-0">${fMoney(st.booster_cash_usd)}</span>
         </div>`;
 
+      const nc = st.next_core_target || {};
+      const nb = st.next_booster_target || {};
+      const mlReg = (st.ml_radar && st.ml_radar.regime) || null;
+      const mlTag = mlReg ? `ML ×${safeNum(mlReg.ml_sizing_multiplier, 1).toFixed(1)}` : 'V2';
+      const coreNextTxt = nc.ticker ? `${isZh() ? '下個核心' : 'Core'} <strong class="num text-emerald-400">${escHtml(nc.ticker)}</strong>` : '';
+      const boostNextTxt = st.booster_ticker ? `${isZh() ? '監控' : 'Watch'} -12%` : `${isZh() ? '候補' : 'Next'} <strong class="num text-amber-400">${escHtml(nb.ticker || '--')}</strong> (${fPct(nb.ret63_pct)})`;
+
       document.getElementById('sec-booster').innerHTML = `
         <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-gh">
-          <h2 class="text-xs font-semibold text-p">${isZh() ? '20% 跨板塊進取倉（硬防火牆）' : '20% Cross-Sector Booster'}</h2>
+          <div class="flex items-center gap-1.5">
+            <h2 class="text-xs font-semibold text-p">${isZh() ? '20% 跨板塊進取倉' : '20% Cross-Sector Booster'}</h2>
+            <span class="num text-[9px] px-1.5 py-0.5 rounded border border-gh ${mlReg && mlReg.crisis_pct >= 40 ? 'text-rose-400 font-semibold' : 'text-m'}">${escHtml(mlTag)}</span>
+          </div>
           <span class="num text-xs font-semibold text-blue-400">${fMoney(boostEq)}</span>
         </div>
-        ${body}`;
+        ${body}
+        <div class="flex items-center justify-between gap-2 text-[10px] text-m pt-1.5 mt-1.5 border-t border-gh">
+          <span class="truncate">${coreNextTxt}</span>
+          <span class="truncate">${boostNextTxt}</span>
+        </div>`;
     }
 
     function renderBoosterRadar(st) {
@@ -858,8 +866,8 @@
       const pctGoal = Math.min(100, eq / TARGET_GOAL_USD * 100);
       document.getElementById('sec-milestone').innerHTML = `
         <div class="flex items-center justify-between text-[11px] mb-1">
-          <span class="font-medium text-m">${isZh() ? '北極星 · 月收 HK$30,000 ($308k)' : 'North Star · HK$30k/mo ($308k)'}</span>
-          <span class="num font-semibold text-blue-400">${pctGoal.toFixed(2)}%</span>
+          <span class="font-medium text-m">${isZh() ? '30年藍圖 · 月收 HK$3萬/6萬' : '30Y Roadmap · HK$30k/60k'}</span>
+          <span class="num font-semibold text-blue-400">${pctGoal.toFixed(2)}% · ${isZh() ? '展開 →' : 'Open →'}</span>
         </div>
         <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
           <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-500" style="width:${Math.max(2, pctGoal).toFixed(2)}%"></div>
@@ -1333,7 +1341,7 @@
         document.getElementById('top-eq').textContent = 'ERR';
       }
     }
-    document.getElementById('btn-refresh').addEventListener('click', loadLive);
+    document.getElementById('btn-refresh').addEventListener('click', () => { loadLive(); showToast(isZh() ? '正在同步最新數據…' : 'Syncing live data…'); });
     window.__selectChartSymbol = (s) => { switchTab('overview'); mountAdvancedChart(s); };
     loadLive();
     setInterval(loadLive, 60000);
@@ -1376,8 +1384,13 @@
     cmdkModal.addEventListener('click', (e) => { if (e.target === cmdkModal) closeCmdk(); });
     cmdkInput.addEventListener('input', (e) => renderCmdk(e.target.value));
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdk(); }
-      if (e.key === 'Escape' && !cmdkModal.classList.contains('hidden')) closeCmdk();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdk(); return; }
+      if (e.key === 'Escape' && !cmdkModal.classList.contains('hidden')) { closeCmdk(); return; }
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tabKeys = { '1': 'overview', '2': 'performance', '3': 'ledger', '4': 'futu', '5': 'blueprint' };
+      if (tabKeys[e.key]) { switchTab(tabKeys[e.key]); return; }
+      if (e.key.toLowerCase() === 'r') { loadLive(); showToast(isZh() ? '正在同步最新數據…' : 'Syncing…'); }
     });
 
     // === TAB 4: FUTU OPEND CONTROL ===
@@ -1486,7 +1499,7 @@
           b.classList.toggle('bg-blue-500/10', on);
           b.classList.toggle('text-m', !on);
         });
-        ['roadmap', 'mc', 'ef', 'stress'].forEach(p => {
+        ['roadmap', 'mc', 'ef', 'stress', 'guide'].forEach(p => {
           const el = document.getElementById('bp-panel-' + p);
           if (el) el.classList.toggle('hidden', p !== key);
         });
