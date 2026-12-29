@@ -31,31 +31,31 @@
   "last_run_date": "2026-12-29",
   "live_quotes": {
     "SPYM": {
-      "price": 86.47,
+      "price": 86.51,
       "prev_close": 86.89,
-      "day_pct": -0.48,
+      "day_pct": -0.44,
       "ema20": 85.34,
       "sma50": 86.5,
-      "ret63_pct": -3.49
+      "ret63_pct": -3.45
     },
     "QQQM": {
-      "price": 277.75,
+      "price": 277.39,
       "prev_close": 279.49,
-      "day_pct": -0.62,
-      "ema20": 273.26,
-      "sma50": 275.95,
-      "ret63_pct": -8.42
+      "day_pct": -0.75,
+      "ema20": 273.23,
+      "sma50": 275.94,
+      "ret63_pct": -8.54
     },
     "GLDM": {
-      "price": 70.16,
+      "price": 69.96,
       "prev_close": 71.05,
-      "day_pct": -1.25,
-      "ema20": 72.54,
-      "sma50": 75.44,
-      "ret63_pct": -15.1
+      "day_pct": -1.53,
+      "ema20": 72.52,
+      "sma50": 75.43,
+      "ret63_pct": -15.34
     },
     "SGOV": {
-      "price": 100.38,
+      "price": 100.39,
       "prev_close": 100.37,
       "day_pct": 0.01,
       "ema20": 100.23,
@@ -63,60 +63,60 @@
       "ret63_pct": 0.99
     },
     "TQQQ": {
-      "price": 52.98,
+      "price": 52.77,
       "prev_close": 54.01,
-      "day_pct": -1.91,
-      "ema20": 51.3,
+      "day_pct": -2.3,
+      "ema20": 51.28,
       "sma50": 54.93,
-      "ret63_pct": -31.35
+      "ret63_pct": -31.62
     },
     "SMH": {
-      "price": 444.01,
+      "price": 443.23,
       "prev_close": 451.88,
-      "day_pct": -1.74,
-      "ema20": 447.54,
-      "sma50": 471.84,
-      "ret63_pct": -26.65
+      "day_pct": -1.91,
+      "ema20": 447.47,
+      "sma50": 471.82,
+      "ret63_pct": -26.77
     },
     "XLK": {
-      "price": 166.12,
+      "price": 165.99,
       "prev_close": 167.34,
-      "day_pct": -0.73,
-      "ema20": 163.72,
+      "day_pct": -0.81,
+      "ema20": 163.71,
       "sma50": 168.05,
-      "ret63_pct": -14.46
+      "ret63_pct": -14.53
     },
     "XLE": {
-      "price": 63.01,
+      "price": 63.1,
       "prev_close": 62.3,
-      "day_pct": 1.15,
+      "day_pct": 1.28,
       "ema20": 61.08,
       "sma50": 62.86,
-      "ret63_pct": 3.08
+      "ret63_pct": 3.21
     },
     "XLF": {
-      "price": 55.89,
+      "price": 55.9,
       "prev_close": 55.98,
-      "day_pct": -0.17,
+      "day_pct": -0.13,
       "ema20": 55.34,
       "sma50": 56.06,
-      "ret63_pct": 3.88
+      "ret63_pct": 3.91
     },
     "GLD": {
-      "price": 324.92,
+      "price": 324.03,
       "prev_close": 329.02,
-      "day_pct": -1.25,
-      "ema20": 335.95,
-      "sma50": 349.45,
-      "ret63_pct": -15.14
+      "day_pct": -1.52,
+      "ema20": 335.86,
+      "sma50": 349.43,
+      "ret63_pct": -15.37
     },
     "SPY": {
-      "price": 735.13,
+      "price": 735.33,
       "prev_close": 738.58,
-      "day_pct": -0.47,
-      "ema20": 725.47,
+      "day_pct": -0.44,
+      "ema20": 725.49,
       "sma50": 735.32,
-      "ret63_pct": -3.49
+      "ret63_pct": -3.46
     },
     "^VIX": {
       "price": 15.8,
@@ -132,13 +132,13 @@
     "actual_weight_pct": 22.8,
     "target_weight_pct": 25.0,
     "gap_pct": 2.2,
-    "price": 100.38,
+    "price": 100.39,
     "reason": "Most underweight Core ETF (22.8% vs 25% target)"
   },
   "next_booster_target": {
     "ticker": "XLF",
-    "price": 55.89,
-    "ret63_pct": 3.88,
+    "price": 55.9,
+    "ret63_pct": 3.91,
     "qualified": false,
     "trend_ok": false,
     "in_cooldown": false,
@@ -147,20 +147,20 @@
   "ml_radar": {
     "model_stack": "3-State Gaussian Regime EM + Walk-Forward Ridge (Qlib 6-Factor) + Student-t Fan Cone",
     "regime": {
-      "bull_pct": 10.8,
-      "chop_pct": 83.9,
-      "crisis_pct": 5.3,
+      "bull_pct": 11.0,
+      "chop_pct": 83.8,
+      "crisis_pct": 5.2,
       "regime_label": "CHOPPY_TRANSITION",
       "ml_sizing_multiplier": 1.0,
       "rationale": "ML Choppy Transition (84%) \u2014 stay selective on >+8% RS"
     },
     "spy_cone_10d": {
-      "price": 735.13,
+      "price": 735.33,
       "horizon_days": 10,
-      "p10_price": 686.86,
-      "p50_price": 733.06,
-      "p90_price": 782.37,
-      "p10_pct": -6.57,
+      "p10_price": 687.06,
+      "p50_price": 733.28,
+      "p90_price": 782.59,
+      "p10_pct": -6.56,
       "p50_pct": -0.28,
       "p90_pct": 6.43,
       "ann_vol_pct": 22.1,
@@ -169,52 +169,52 @@
     "booster_ml_scores": {
       "TQQQ": {
         "rank": 1,
-        "ml_pred_20d_pct": 13.65,
-        "p10_10d_pct": -27.36,
-        "p50_10d_pct": -2.94,
-        "p90_10d_pct": 29.69,
+        "ml_pred_20d_pct": 13.54,
+        "p10_10d_pct": -27.39,
+        "p50_10d_pct": -2.97,
+        "p90_10d_pct": 29.66,
         "ann_vol_pct": 98.6,
         "p10_breaches_stop": true
       },
       "SMH": {
         "rank": 2,
-        "ml_pred_20d_pct": 8.95,
-        "p10_10d_pct": -19.74,
-        "p50_10d_pct": -2.43,
-        "p90_10d_pct": 18.62,
-        "ann_vol_pct": 66.4,
+        "ml_pred_20d_pct": 8.9,
+        "p10_10d_pct": -19.76,
+        "p50_10d_pct": -2.44,
+        "p90_10d_pct": 18.61,
+        "ann_vol_pct": 66.5,
         "p10_breaches_stop": true
       },
       "XLK": {
         "rank": 3,
-        "ml_pred_20d_pct": 6.48,
-        "p10_10d_pct": -12.97,
-        "p50_10d_pct": -1.23,
-        "p90_10d_pct": 12.09,
+        "ml_pred_20d_pct": 6.46,
+        "p10_10d_pct": -12.98,
+        "p50_10d_pct": -1.24,
+        "p90_10d_pct": 12.08,
         "ann_vol_pct": 43.0,
         "p10_breaches_stop": true
       },
       "XLE": {
         "rank": 4,
-        "ml_pred_20d_pct": 3.75,
+        "ml_pred_20d_pct": 3.78,
         "p10_10d_pct": -7.4,
-        "p50_10d_pct": 0.24,
-        "p90_10d_pct": 8.52,
+        "p50_10d_pct": 0.25,
+        "p90_10d_pct": 8.53,
         "ann_vol_pct": 27.0,
         "p10_breaches_stop": false
       },
       "GLD": {
         "rank": 5,
-        "ml_pred_20d_pct": 3.36,
-        "p10_10d_pct": -8.53,
-        "p50_10d_pct": -1.29,
-        "p90_10d_pct": 6.51,
+        "ml_pred_20d_pct": 3.3,
+        "p10_10d_pct": -8.56,
+        "p50_10d_pct": -1.32,
+        "p90_10d_pct": 6.5,
         "ann_vol_pct": 25.9,
         "p10_breaches_stop": false
       },
       "XLF": {
         "rank": 6,
-        "ml_pred_20d_pct": 0.72,
+        "ml_pred_20d_pct": 0.73,
         "p10_10d_pct": -4.97,
         "p50_10d_pct": 0.3,
         "p90_10d_pct": 5.87,
@@ -223,7 +223,7 @@
       }
     },
     "top_ml_pick": "TQQQ",
-    "top_ml_pred_20d_pct": 13.65,
+    "top_ml_pred_20d_pct": 13.54,
     "macro_event": {
       "date": "2027-01-13",
       "name": "US CPI",
@@ -313,18 +313,18 @@
     },
     {
       "date": "2026-12-29",
-      "total_equity_usd": 4966.92,
-      "core_equity_usd": 3966.92,
+      "total_equity_usd": 4963.67,
+      "core_equity_usd": 3963.67,
       "booster_equity_usd": 1000.0,
       "contributed_usd": 5000.0,
-      "net_profit_usd": -33.08,
-      "net_pct": -0.66,
-      "spy_day_pct": -0.47,
+      "net_profit_usd": -36.33,
+      "net_pct": -0.73,
+      "spy_day_pct": -0.44,
       "vix": 15.8,
       "regime": "RISK_ON",
       "booster_position": "CASH",
       "total_fees_usd": 10.07
     }
   ],
-  "synced_at_utc": "2026-12-29T18:33:33.558640+00:00"
+  "synced_at_utc": "2026-12-29T19:40:28.471698+00:00"
 }
