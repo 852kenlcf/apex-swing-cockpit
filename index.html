@@ -189,7 +189,7 @@
         <button id="btn-ccy" type="button" class="btn-ghost w-10 h-7 text-[10px] font-semibold num" title="切換 USD / HKD">USD</button>
         <button id="btn-theme" type="button" class="btn-ghost w-10 h-7 text-[11px]" title="切換深色 / 淺色">☀</button>
         <button id="btn-refresh" type="button" class="btn-ghost w-10 h-7 text-[12px]" title="立即同步數據">↻</button>
-        <span class="num text-[9px] text-m font-semibold mt-0.5">V3.4</span>
+        <span class="num text-[9px] text-m font-semibold mt-0.5">V3.5</span>
       </div>
     </aside>
 
@@ -1183,6 +1183,7 @@
       renderMlRadarCard(st);
       renderLedgerViews(st);
       renderUserGuide(st);
+      if (window.__refreshBlueprint) window.__refreshBlueprint();
 
       const list = getPortfolioWatchlist(st);
       if (!activeChartSym || !list.some(x => x.sym === activeChartSym)) {
@@ -1374,6 +1375,25 @@
         30: '家族資產護城河（跨代複利引擎）',
       };
 
+      function getLiveBlueprintAnchor() {
+        const st = liveState || {};
+        const acc = (st.futu && st.futu.account_info && st.futu.account_info.connected) ? st.futu.account_info : null;
+        const futuEq = acc ? safeNum(acc.total_assets_usd, 0) : 0;
+        const stateEq = safeNum(st.total_equity_usd, 0);
+        const startEq = futuEq > 0 ? futuEq : (stateEq > 0 ? stateEq : 5000);
+        const isFutuLive = futuEq > 0;
+        const contribNow = safeNum(st.total_contributed_usd, startEq);
+        const hist = Array.isArray(st.equity_history) ? st.equity_history : [];
+        const daysLive = hist.length;
+        let realCagr = null;
+        if (daysLive >= 90 && contribNow > 0 && startEq > 0) {
+          const totalR = startEq / contribNow;
+          const yrs = Math.max(0.25, daysLive / 252);
+          realCagr = (Math.pow(totalR, 1 / yrs) - 1) * 100;
+        }
+        return { startEq, contribNow, isFutuLive, daysLive, realCagr, acc };
+      }
+
       function renderRoadmap30Y() {
         const dca0 = Number(document.getElementById('bp-inp-dca').value);
         const stepYr = Number(document.getElementById('bp-inp-step').value);
@@ -1382,11 +1402,12 @@
         document.getElementById('bp-lbl-step').textContent = `+$${stepYr}/年`;
         document.getElementById('bp-lbl-cagr').textContent = `${cagr.toFixed(1)}%`;
 
+        const anchor = getLiveBlueprintAnchor();
         const usdYrNeed = (bpGoalHkd / FX_HKD) * 12;
         const targetUsd = usdYrNeed / (bpSwr / 100);
         const rM = Math.pow(1 + cagr / 100, 1 / 12) - 1;
 
-        let eq = 5000, contrib = 5000, hitYr = null;
+        let eq = anchor.startEq, contrib = anchor.contribNow, hitYr = null;
         const pts = [{ y: 0, eq, contrib }];
         const milestones = [];
         for (let m = 1; m <= 360; m++) {
@@ -1405,12 +1426,29 @@
           }
         }
 
+        const progPct = Math.min(100, (anchor.startEq / Math.max(1, targetUsd)) * 100);
+        const srcBadge = anchor.isFutuLive
+          ? `<span class="text-emerald-400 font-semibold">● 富途實盤淨值 (Futu API)</span>`
+          : `<span class="text-blue-400 font-semibold">○ 雲端即時淨值（連富途後自動接管）</span>`;
+        const cagrNote = anchor.realCagr !== null
+          ? `<button id="bp-btn-apply-real" type="button" class="underline text-emerald-400 font-semibold">套用實盤年化 ${anchor.realCagr.toFixed(1)}%</button>`
+          : `已累積 ${anchor.daysLive} 交易日（滿 90 日開放套用實盤年化，現用 5 年實證基準）`;
         const survTxt = bpSwr === 6 ? '20年存活率 95.4%（需配2年SGOV桶）' : bpSwr === 5 ? '20年存活率 99.2%（最推薦黃金線）' : '20年存活率 99.8%（經典4%永動機）';
         document.getElementById('bp-target-box').innerHTML = `
-          <div class="flex justify-between"><span class="text-m">目標月被動收入</span><strong class="num text-blue-400">HK$${bpGoalHkd.toLocaleString()}/月</strong></div>
-          <div class="flex justify-between"><span class="text-m">所需本金 (${bpSwr}% SWR)</span><strong class="num text-p">$${Math.round(targetUsd).toLocaleString()} (HK$${(targetUsd * FX_HKD / 1e6).toFixed(1)}M)</strong></div>
-          <div class="flex justify-between"><span class="text-m">預計達標時間</span><strong class="num text-emerald-400">${hitYr ? hitYr + ' 年' : '>30 年'}</strong></div>
-          <div class="text-[10px] text-m pt-0.5">${survTxt}</div>`;
+          <div class="flex justify-between text-[10px] pb-1 border-b border-gh">${srcBadge}<strong class="num text-p">$${anchor.startEq.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div>
+          <div class="flex justify-between pt-0.5"><span class="text-m">目標月被動收入</span><strong class="num text-blue-400">HK$${bpGoalHkd.toLocaleString()}/月</strong></div>
+          <div class="flex justify-between"><span class="text-m">所需本金 (${bpSwr}% SWR)</span><strong class="num text-p">$${Math.round(targetUsd).toLocaleString()} (${progPct.toFixed(2)}%)</strong></div>
+          <div class="flex justify-between"><span class="text-m">從今日淨值起算達標</span><strong class="num text-emerald-400">${hitYr ? hitYr + ' 年' : '>30 年'}</strong></div>
+          <div class="text-[10px] text-m pt-0.5">${survTxt}</div>
+          <div class="text-[10px] text-m">${cagrNote}</div>`;
+        const applyBtn = document.getElementById('bp-btn-apply-real');
+        if (applyBtn && anchor.realCagr !== null) {
+          applyBtn.addEventListener('click', () => {
+            const clamped = Math.max(8, Math.min(18, Math.round(anchor.realCagr * 2) / 2));
+            document.getElementById('bp-inp-cagr').value = String(clamped);
+            renderRoadmap30Y();
+          });
+        }
 
         const maxV = Math.max(targetUsd * 1.15, pts[pts.length - 1].eq);
         const W = 640, H = 155, padL = 52, padR = 14, padT = 14, padB = 20;
@@ -1470,6 +1508,7 @@
         renderRoadmap30Y();
       }));
       ['bp-inp-dca', 'bp-inp-step', 'bp-inp-cagr'].forEach(id => document.getElementById(id).addEventListener('input', renderRoadmap30Y));
+      window.__refreshBlueprint = renderRoadmap30Y;
       renderRoadmap30Y();
 
       // --- B. MONTE CARLO 1,000 PARALLEL UNIVERSES ---
