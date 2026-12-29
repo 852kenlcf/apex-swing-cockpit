@@ -145,6 +145,28 @@
         </div>
       </section>
     </div>
+
+    <!-- Lab 5: 1,000-Path Parallel Universe Monte Carlo Stress Lab -->
+    <section class="card p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+        <div>
+          <h2 class="text-sm font-semibold">五、蒙地卡羅 1,000 次平行宇宙壓力測試（V2 ＋ ML 危機閘門）</h2>
+          <p class="text-[11px] text-slate-400">基於 2022–2026 真實週報酬波動率（年化 13.5%、期望 11.9%）即時生成 1,000 條未來 1 年平行路徑，驗證爆倉機率</p>
+        </div>
+        <button id="btn-mc-rerun" type="button" class="pill-btn px-3 py-1.5 text-xs font-semibold text-blue-400">🎲 重新模擬 1,000 個平行宇宙</button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <div class="lg:col-span-7 inset p-3">
+          <svg id="mc-svg" viewBox="0 0 520 170" class="w-full h-44"></svg>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-2.5 text-center num">
+          <div class="inset p-3"><div class="text-[10px] text-slate-400">首年正報酬機率</div><div id="mc-winprob" class="text-lg font-bold text-emerald-400">--</div></div>
+          <div class="inset p-3"><div class="text-[10px] text-slate-400">中位數 1 年報酬</div><div id="mc-med" class="text-lg font-bold text-blue-400">--</div></div>
+          <div class="inset p-3"><div class="text-[10px] text-slate-400">95% 極端最大回撤</div><div id="mc-dd95" class="text-lg font-bold text-amber-400">--</div></div>
+          <div class="inset p-3"><div class="text-[10px] text-slate-400">觸及 -12% 警戒機率</div><div id="mc-hit12" class="text-lg font-bold text-rose-400">--</div></div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -341,6 +363,86 @@
     document.getElementById('inp-dca-amt').addEventListener('input', renderDCA);
     document.getElementById('inp-dca-cagr').addEventListener('input', renderDCA);
     renderDCA();
+
+    // === LAB 5: 1,000-Path Monte Carlo Parallel Universe Stress Test ===
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function runMonteCarlo() {
+      const N = 1000, WKS = 52;
+      // Calibrated to verified 5-year V2+ML empirical parameters (CAGR 11.9%, Ann Vol 13.5%)
+      const muW = Math.log(1.119) / WKS;
+      const sigW = 0.135 / Math.sqrt(WKS);
+      const drift = muW - 0.5 * sigW * sigW;
+
+      const paths = [];
+      const finalRets = [];
+      const maxDds = [];
+      let wins = 0, hit12 = 0;
+
+      for (let i = 0; i < N; i++) {
+        let eq = 1.0, peak = 1.0, mdd = 0.0;
+        const pts = [1.0];
+        for (let w = 1; w <= WKS; w++) {
+          eq *= Math.exp(drift + sigW * randn());
+          if (eq > peak) peak = eq;
+          const dd = (eq - peak) / peak;
+          if (dd < mdd) mdd = dd;
+          pts.push(eq);
+        }
+        if (i < 36) paths.push(pts);
+        finalRets.push((eq - 1.0) * 100);
+        maxDds.push(mdd * 100);
+        if (eq > 1.0) wins++;
+        if (mdd <= -0.12) hit12++;
+      }
+
+      finalRets.sort((a, b) => a - b);
+      maxDds.sort((a, b) => a - b);
+      const medRet = finalRets[Math.floor(N * 0.5)];
+      const dd95 = maxDds[Math.floor(N * 0.05)]; // 5th percentile = 95% worst DD
+
+      // Compute median trajectory across sampled paths for crisp highlight curve
+      const medPath = [];
+      for (let w = 0; w <= WKS; w++) {
+        const col = paths.map(p => p[w]).sort((a, b) => a - b);
+        medPath.push(col[Math.floor(col.length / 2)]);
+      }
+
+      const W = 520, H = 170, padL = 38, padR = 14, padT = 14, padB = 18;
+      const minV = 0.78, maxV = 1.48;
+      const x = (w) => padL + (w / WKS) * (W - padL - padR);
+      const y = (v) => padT + (1 - (Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * (H - padT - padB);
+
+      const yBase = y(1.0);
+      const yWarn = y(0.88);
+      const sampleLines = paths.map(p => {
+        const col = p[WKS] >= 1.0 ? 'rgba(56,189,248,0.18)' : 'rgba(244,63,94,0.22)';
+        const pts = p.map((v, w) => `${x(w).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+        return `<polyline fill="none" stroke="${col}" stroke-width="1" points="${pts}"/>`;
+      }).join('');
+      const medPts = medPath.map((v, w) => `${x(w).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+
+      document.getElementById('mc-svg').innerHTML = `
+        <line x1="${padL}" y1="${yBase.toFixed(1)}" x2="${W - padR}" y2="${yBase.toFixed(1)}" stroke="#64748b" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+        <text x="${padL - 4}" y="${(yBase + 3).toFixed(1)}" fill="#94a3b8" font-size="9" text-anchor="end">$5.0k</text>
+        <line x1="${padL}" y1="${yWarn.toFixed(1)}" x2="${W - padR}" y2="${yWarn.toFixed(1)}" stroke="#f43f5e" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+        <text x="${padL - 4}" y="${(yWarn + 3).toFixed(1)}" fill="#f43f5e" font-size="9" text-anchor="end">-12%</text>
+        ${sampleLines}
+        <polyline fill="none" stroke="#22c55e" stroke-width="2.4" points="${medPts}"/>
+        <text x="${W - padR}" y="${H - 4}" fill="#94a3b8" font-size="9" text-anchor="end">52 週（1 年平行宇宙抽樣）</text>`;
+
+      document.getElementById('mc-winprob').textContent = `${((wins / N) * 100).toFixed(1)}%`;
+      document.getElementById('mc-med').textContent = `${medRet >= 0 ? '+' : ''}${medRet.toFixed(1)}%`;
+      document.getElementById('mc-dd95').textContent = `${dd95.toFixed(1)}%`;
+      document.getElementById('mc-hit12').textContent = `${((hit12 / N) * 100).toFixed(1)}%`;
+    }
+    document.getElementById('btn-mc-rerun').addEventListener('click', runMonteCarlo);
+    runMonteCarlo();
   })();
   </script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE = 'apex-swing-ghp-v19';
+const CACHE = 'apex-swing-ghp-v20';
 const SHELL = ['./', './index.html', './edu.html', './manifest.webmanifest', './favicon.ico', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
