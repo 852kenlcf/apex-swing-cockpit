@@ -189,7 +189,7 @@
         <button id="btn-ccy" type="button" class="btn-ghost w-10 h-7 text-[10px] font-semibold num" title="切換 USD / HKD">USD</button>
         <button id="btn-theme" type="button" class="btn-ghost w-10 h-7 text-[11px]" title="切換深色 / 淺色">☀</button>
         <button id="btn-refresh" type="button" class="btn-ghost w-10 h-7 text-[12px]" title="立即同步數據">↻</button>
-        <span class="num text-[9px] text-m font-semibold mt-0.5">V3.5</span>
+        <span class="num text-[9px] text-m font-semibold mt-0.5">V3.6</span>
       </div>
     </aside>
 
@@ -266,7 +266,10 @@
             <section id="sec-ml-radar" class="lg:col-span-4 card p-3 space-y-2"></section>
             <section id="sec-heatmap" class="lg:col-span-4 card p-3 space-y-2"></section>
           </div>
-          <section id="sec-perf-table" class="card p-3 flex-1 min-h-[200px] lg:min-h-0 flex flex-col overflow-hidden"></section>
+          <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-2.5">
+            <section id="sec-pnl-summary" class="lg:col-span-5 card p-3 flex flex-col gap-2 min-h-[220px] lg:min-h-0 overflow-y-auto"></section>
+            <section id="sec-perf-table" class="lg:col-span-7 card p-3 flex flex-col min-h-[200px] lg:min-h-0 overflow-hidden"></section>
+          </div>
         </div>
 
         <!-- TAB 3: AUDIT & V2 EFFICIENT FRONTIER -->
@@ -932,6 +935,133 @@
         const blob = new Blob([[hdr, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
         const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'apex_v2_barbell.csv'; a.click(); URL.revokeObjectURL(u);
       });
+
+      // === P&L ATTRIBUTION SUMMARY (Where did we win / lose?) ===
+      const quotes = st.live_quotes || {};
+      const holdings = st.core_holdings || {};
+      const avgCost = st.core_avg_cost || {};
+      const contribList = [];
+      let coreUnrealUsd = 0;
+      for (const [tk, shRaw] of Object.entries(holdings)) {
+        const sh = safeNum(shRaw, 0);
+        if (sh <= 0) continue;
+        const cost = safeNum(avgCost[tk], 0);
+        const px = safeNum(quotes[tk] && quotes[tk].price, cost);
+        const pnl = (px - cost) * sh;
+        const pct = cost > 0 ? ((px / cost) - 1) * 100 : 0;
+        coreUnrealUsd += pnl;
+        contribList.push({ tk, bucket: 'CORE', pnl, pct, val: px * sh });
+      }
+
+      // Booster realized P&L from closed SELL trades + open unrealized P&L
+      const allTrades = Array.isArray(st.trades) ? st.trades : [];
+      const bRealizedByTk = {};
+      let bClosedWins = 0, bClosedTotal = 0, bRealizedUsd = 0;
+      let lastBuyPrice = {};
+      for (const tr of allTrades) {
+        if (tr.bucket !== 'BOOSTER') continue;
+        if (tr.side === 'BUY') {
+          lastBuyPrice[tr.ticker] = safeNum(tr.price, 0);
+        } else if (tr.side === 'SELL') {
+          const buyP = safeNum(lastBuyPrice[tr.ticker], safeNum(tr.price, 0));
+          const pnl = (safeNum(tr.price, 0) - buyP) * safeNum(tr.shares, 0);
+          bRealizedUsd += pnl;
+          bRealizedByTk[tr.ticker] = (bRealizedByTk[tr.ticker] || 0) + pnl;
+          bClosedTotal++;
+          if (pnl > 0) bClosedWins++;
+        }
+      }
+      let bUnrealUsd = 0;
+      if (st.booster_ticker && safeNum(st.booster_shares, 0) > 0) {
+        const bTk = st.booster_ticker;
+        const bCost = safeNum(st.booster_entry_price, 0);
+        const bPx = safeNum(quotes[bTk] && quotes[bTk].price, bCost);
+        bUnrealUsd = (bPx - bCost) * safeNum(st.booster_shares, 0);
+        const totBTk = bUnrealUsd + (bRealizedByTk[bTk] || 0);
+        const bPct = bCost > 0 ? ((bPx / bCost) - 1) * 100 : 0;
+        contribList.push({ tk: bTk, bucket: 'BOOST', pnl: totBTk, pct: bPct, val: bPx * safeNum(st.booster_shares, 0) });
+        delete bRealizedByTk[bTk];
+      }
+      for (const [tk, pnl] of Object.entries(bRealizedByTk)) {
+        contribList.push({ tk, bucket: 'BOOST', pnl, pct: 0, val: 0 });
+      }
+
+      const boosterTotPnl = bRealizedUsd + bUnrealUsd;
+      const feesDrag = -Math.abs(safeNum(st.total_fees_usd, 0));
+      contribList.sort((a, b) => b.pnl - a.pnl);
+      const maxAbs = Math.max(1, ...contribList.map(x => Math.abs(x.pnl)));
+      const topWin = contribList.find(x => x.pnl > 0);
+      const topLose = [...contribList].reverse().find(x => x.pnl < 0);
+
+      let diagMsg = '';
+      if (isZh()) {
+        const parts = [];
+        if (topWin) parts.push(`最大功臣 <strong class="text-emerald-400">${escHtml(topWin.tk)} (${fSigned(topWin.pnl)})</strong>`);
+        if (topLose) parts.push(`主要拖累 <strong class="text-rose-400">${escHtml(topLose.tk)} (${fSigned(topLose.pnl)})</strong>`);
+        if (Math.abs(feesDrag) > Math.abs(coreUnrealUsd + boosterTotPnl) && Math.abs(feesDrag) > 0) {
+          parts.push(`目前損益主因為一次性建倉手續費 <strong class="text-amber-400">${fMoney(Math.abs(feesDrag))}</strong>，非策略失效`);
+        }
+        if (bClosedTotal > 0) {
+          parts.push(`進取倉已平倉勝率 <strong class="text-blue-400">${bClosedWins}/${bClosedTotal} (${((bClosedWins / bClosedTotal) * 100).toFixed(0)}%)</strong>`);
+        } else if (!st.booster_ticker) {
+          parts.push(`進取倉目前 <strong class="text-blue-400">100% 現金避險</strong>（零誤傷）`);
+        }
+        diagMsg = parts.join('；') + '。';
+      } else {
+        const parts = [];
+        if (topWin) parts.push(`Top winner <strong class="text-emerald-400">${escHtml(topWin.tk)} (${fSigned(topWin.pnl)})</strong>`);
+        if (topLose) parts.push(`Top drag <strong class="text-rose-400">${escHtml(topLose.tk)} (${fSigned(topLose.pnl)})</strong>`);
+        if (Math.abs(feesDrag) > Math.abs(coreUnrealUsd + boosterTotPnl) && Math.abs(feesDrag) > 0) {
+          parts.push(`initial entry fees (${fMoney(Math.abs(feesDrag))}) dominate short-term P&L`);
+        }
+        if (bClosedTotal > 0) parts.push(`Booster win rate ${bClosedWins}/${bClosedTotal}`);
+        diagMsg = parts.join('; ') + '.';
+      }
+
+      const barRows = contribList.map(item => {
+        const wPct = Math.max(4, Math.min(100, (Math.abs(item.pnl) / maxAbs) * 100));
+        const pos = item.pnl >= 0;
+        return `
+          <div class="space-y-0.5">
+            <div class="flex items-center justify-between text-[11px] num">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="window.__selectChartSymbol('${escHtml(item.tk)}')" class="font-bold text-p hover:text-blue-400">${escHtml(item.tk)}</button>
+                <span class="text-[9px] px-1 rounded border border-gh text-m">${item.bucket}</span>
+              </div>
+              <span class="font-semibold ${pos ? 'text-emerald-400' : 'text-rose-400'}">${fSigned(item.pnl)} <span class="text-[10px] text-m">(${fPct(item.pct)})</span></span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-black/15 overflow-hidden">
+              <div style="width:${wPct.toFixed(0)}%" class="h-full rounded-full ${pos ? 'bg-emerald-500' : 'bg-rose-500'}"></div>
+            </div>
+          </div>`;
+      }).join('') || `<div class="text-xs text-m py-3 text-center">—</div>`;
+
+      const sumEl = document.getElementById('sec-pnl-summary');
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <div class="flex items-center justify-between pb-1.5 border-b border-gh shrink-0">
+            <h2 class="text-xs font-semibold text-p">${isZh() ? '盈虧歸因摘要（哪裡賺 / 哪裡輸）' : 'P&L Attribution Summary'}</h2>
+            <span class="num text-[10px] text-m">${isZh() ? '點擊標的看圖' : 'Click ticker'}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center num shrink-0">
+            <div class="inset p-2">
+              <div class="text-[10px] text-m">${isZh() ? '80% 核心盈虧' : 'Core P&L'}</div>
+              <div class="text-xs font-bold ${coreUnrealUsd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fSigned(coreUnrealUsd)}</div>
+            </div>
+            <div class="inset p-2">
+              <div class="text-[10px] text-m">${isZh() ? '20% 進取盈虧' : 'Booster P&L'}</div>
+              <div class="text-xs font-bold ${boosterTotPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fSigned(boosterTotPnl)}</div>
+            </div>
+            <div class="inset p-2">
+              <div class="text-[10px] text-m">${isZh() ? '富途費用拖累' : 'Futu Fees'}</div>
+              <div class="text-xs font-bold text-amber-400">${fSigned(feesDrag)}</div>
+            </div>
+          </div>
+          <div class="space-y-1.5 flex-1 min-h-0 overflow-y-auto pr-0.5">${barRows}</div>
+          <div class="inset p-2 text-[11px] text-m leading-relaxed shrink-0">
+            <span class="font-semibold text-p">${isZh() ? '策略診斷：' : 'Diagnosis: '}</span>${diagMsg}
+          </div>`;
+      }
 
       const rows = rev.map(d => `
         <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03]">
