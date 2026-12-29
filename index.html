@@ -2,11 +2,11 @@
 <html lang="zh-Hant" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>APEX PRO — 80/20 反脆弱美股槓鈴終端 (V3)</title>
   <meta name="theme-color" content="#090C10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="APEX PRO" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
@@ -140,6 +140,10 @@
     @media (max-width: 1023px) {
       html, body { min-height: 100dvh; overflow-y: auto; }
     }
+    /* iPadOS 26 Windowed PWA Liquid Glass Top-Edge Protection */
+    @media (display-mode: standalone) and (min-width: 768px) and (pointer: coarse) {
+      body { padding-top: 28px; }
+    }
   </style>
   <script src="https://s3.tradingview.com/tv.js"></script>
 </head>
@@ -147,7 +151,7 @@
   <!-- App Shell: Left 58px Icon Rail (iPad/Desktop) + Main Workspace -->
   <div class="flex-1 min-h-0 flex w-full">
     <!-- Left Icon Navigation Rail (md+ / iPad & Desktop) -->
-    <aside class="hidden md:flex flex-col items-center justify-between w-[58px] shrink-0 rail-bg border-r py-2.5 z-30" style="padding-top:max(10px, env(safe-area-inset-top)); padding-bottom:max(10px, env(safe-area-inset-bottom));">
+    <aside class="hidden md:flex flex-col items-center justify-between w-[58px] shrink-0 rail-bg border-r py-2.5 z-30">
       <div class="flex flex-col items-center gap-2">
         <img src="./icons/icon-192.png" alt="APEX PRO" class="w-8 h-8 rounded-lg border border-gh mb-1" />
         <nav class="flex flex-col items-center gap-1.5" aria-label="Primary Navigation">
@@ -181,7 +185,7 @@
         <button id="btn-ccy" type="button" class="btn-ghost w-10 h-7 text-[10px] font-semibold num" title="切換 USD / HKD">USD</button>
         <button id="btn-theme" type="button" class="btn-ghost w-10 h-7 text-[11px]" title="切換深色 / 淺色">☀</button>
         <button id="btn-refresh" type="button" class="btn-ghost w-10 h-7 text-[12px]" title="立即同步數據">↻</button>
-        <span class="num text-[9px] text-m font-semibold mt-0.5">V3</span>
+        <span class="num text-[9px] text-m font-semibold mt-0.5">V3.1</span>
       </div>
     </aside>
 
