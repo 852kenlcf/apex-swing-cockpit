@@ -119,12 +119,12 @@
       "ret63_pct": -3.22
     },
     "^VIX": {
-      "price": 15.81,
+      "price": 15.87,
       "prev_close": 15.43,
-      "day_pct": 2.46,
-      "ema20": 19.48,
+      "day_pct": 2.85,
+      "ema20": 19.49,
       "sma50": 21.22,
-      "ret63_pct": -3.24
+      "ret63_pct": -2.88
     }
   },
   "next_core_target": {
@@ -224,6 +224,12 @@
     },
     "top_ml_pick": "TQQQ",
     "top_ml_pred_20d_pct": 17.75,
+    "macro_event": {
+      "date": "2027-01-13",
+      "name": "US CPI",
+      "days_away": 16,
+      "defer_new_entry": false
+    },
     "advisory_rule": "Size \u00d71.0 \u00b7 ML Choppy Transition (98%) \u2014 stay selective on >+8% RS"
   },
   "executed_order_keys": [
@@ -288,11 +294,11 @@
       "net_profit_usd": -8.08,
       "net_pct": -0.16,
       "spy_day_pct": -0.22,
-      "vix": 15.81,
+      "vix": 15.87,
       "regime": "RISK_ON",
       "booster_position": "CASH",
       "total_fees_usd": 8.07
     }
   ],
-  "synced_at_utc": "2026-12-29T09:37:07.244016+00:00"
+  "synced_at_utc": "2026-12-29T10:05:18.359639+00:00"
 }
