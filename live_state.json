@@ -119,12 +119,12 @@
       "ret63_pct": -3.22
     },
     "^VIX": {
-      "price": 15.87,
+      "price": 15.8,
       "prev_close": 15.43,
-      "day_pct": 2.85,
-      "ema20": 19.49,
+      "day_pct": 2.4,
+      "ema20": 19.48,
       "sma50": 21.22,
-      "ret63_pct": -2.88
+      "ret63_pct": -3.3
     }
   },
   "next_core_target": {
@@ -294,11 +294,11 @@
       "net_profit_usd": -8.08,
       "net_pct": -0.16,
       "spy_day_pct": -0.22,
-      "vix": 15.87,
+      "vix": 15.8,
       "regime": "RISK_ON",
       "booster_position": "CASH",
       "total_fees_usd": 8.07
     }
   ],
-  "synced_at_utc": "2026-12-29T10:05:18.359639+00:00"
+  "synced_at_utc": "2026-12-29T13:49:26.550164+00:00"
 }
