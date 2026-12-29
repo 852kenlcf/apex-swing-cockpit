@@ -185,7 +185,7 @@
         <button id="btn-ccy" type="button" class="btn-ghost w-10 h-7 text-[10px] font-semibold num" title="切換 USD / HKD">USD</button>
         <button id="btn-theme" type="button" class="btn-ghost w-10 h-7 text-[11px]" title="切換深色 / 淺色">☀</button>
         <button id="btn-refresh" type="button" class="btn-ghost w-10 h-7 text-[12px]" title="立即同步數據">↻</button>
-        <span class="num text-[9px] text-m font-semibold mt-0.5">V3.1</span>
+        <span class="num text-[9px] text-m font-semibold mt-0.5">V3.2</span>
       </div>
     </aside>
 
@@ -255,11 +255,12 @@
           </div>
         </div>
 
-        <!-- TAB 2: PERFORMANCE (Interactive Equity Curve + Heatmap + Attribution Table) -->
+        <!-- TAB 2: PERFORMANCE (Interactive Equity Curve + ML Quant Radar + Heatmap + Attribution Table) -->
         <div id="view-performance" class="flex-1 min-h-0 flex flex-col gap-2.5 hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 shrink-0">
-            <section id="sec-eq-chart" class="lg:col-span-6 card p-3 space-y-2"></section>
-            <section id="sec-heatmap" class="lg:col-span-6 card p-3 space-y-2"></section>
+            <section id="sec-eq-chart" class="lg:col-span-4 card p-3 space-y-2"></section>
+            <section id="sec-ml-radar" class="lg:col-span-4 card p-3 space-y-2"></section>
+            <section id="sec-heatmap" class="lg:col-span-4 card p-3 space-y-2"></section>
           </div>
           <section id="sec-perf-table" class="card p-3 flex-1 min-h-[200px] lg:min-h-0 flex flex-col overflow-hidden"></section>
         </div>
@@ -489,10 +490,15 @@
         ? (isZh() ? `持有 <strong class="num text-blue-400">${safeNum(st.booster_shares)} ${escHtml(st.booster_ticker)}</strong> · 監控 -12% 止蝕與 50 SMA` : `Holding <strong class="num text-blue-400">${safeNum(st.booster_shares)} ${escHtml(st.booster_ticker)}</strong> · Watching -12% stop`)
         : (isZh() ? `現金 ${fMoney(st.booster_cash_usd, 0)} 待命 · 第一候補 <strong class="num text-amber-400">${escHtml(nb.ticker || '--')}</strong> (${fPct(nb.ret63_pct)})` : `Cash ${fMoney(st.booster_cash_usd, 0)} waiting · #1 on-deck <strong class="num text-amber-400">${escHtml(nb.ticker || '--')}</strong>`);
 
+      const mlReg = (st.ml_radar && st.ml_radar.regime) || null;
+      const mlTag = mlReg
+        ? `ML 危機 ${safeNum(mlReg.crisis_pct).toFixed(0)}% · ×${safeNum(mlReg.ml_sizing_multiplier, 1).toFixed(1)}`
+        : 'V2 效率前緣';
+
       document.getElementById('sec-next-action').innerHTML = `
         <div class="flex items-center justify-between pb-1.5 mb-1.5 border-b border-gh">
           <span class="text-[11px] font-semibold text-p">${isZh() ? '系統下一步行動預告' : 'Next Engine Action'}</span>
-          <span class="num text-[10px] text-m">V2 效率前緣</span>
+          <span class="num text-[10px] ${mlReg && mlReg.crisis_pct >= 40 ? 'text-rose-400 font-semibold' : 'text-m'}">${escHtml(mlTag)}</span>
         </div>
         <div class="space-y-1 text-[11px] text-m">
           <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span><span class="truncate">${coreMsg}</span></div>
@@ -620,29 +626,33 @@
       const el = document.getElementById('sec-radar');
       if (!el) return;
       const qm = st.live_quotes || {};
+      const mlScores = (st.ml_radar && st.ml_radar.booster_ml_scores) || {};
       const nextBT = (st.next_booster_target && st.next_booster_target.ticker) || '';
-      const ranked = BOOSTER_POOL.map(t => ({ t, ...(qm[t] || {}) })).sort((a, b) => safeNum(b.ret63_pct, -999) - safeNum(a.ret63_pct, -999));
+      const ranked = BOOSTER_POOL.map(t => ({ t, ...(qm[t] || {}), ml: mlScores[t] || null })).sort((a, b) => safeNum(b.ret63_pct, -999) - safeNum(a.ret63_pct, -999));
       const rows = ranked.map(r => {
         const isHeld = st.booster_ticker === r.t;
         const isNext = !isHeld && nextBT === r.t;
         const okTrend = r.price && r.ema20 && r.sma50 && r.price > r.ema20 && r.price > r.sma50;
+        const tailWarn = r.ml && r.ml.p10_breaches_stop ? `<span title="10日 P10 下緣 ${r.ml.p10_10d_pct}% (高波動尾端風險)" class="text-[9px] text-amber-400 ml-0.5">⚠</span>` : '';
         const tag = isHeld
           ? `<span class="text-[9px] px-1 rounded border border-blue-500/40 bg-blue-500/15 text-blue-400 ml-1">${isZh() ? '持有' : 'OWNED'}</span>`
           : isNext
             ? `<span class="text-[9px] px-1 rounded border border-amber-500/35 bg-amber-500/10 text-amber-400 ml-1">${isZh() ? '候補' : 'NEXT'}</span>`
             : '';
+        const mlTxt = r.ml ? fPct(r.ml.ml_pred_20d_pct) : '—';
         return `<tr onclick="window.__selectChartSymbol('${escHtml(r.t)}')" class="cursor-pointer hover:bg-black/[0.03] dark:hover:bg-white/[0.04]">
-          <td class="num py-1.5 pr-1.5 font-semibold text-p">${escHtml(r.t)}${tag}</td>
-          <td class="num py-1.5 px-1.5 text-right text-p">${r.price ? fMoney(r.price) : '—'}</td>
-          <td class="num py-1.5 px-1.5 text-right ${safeNum(r.day_pct) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.day_pct != null ? fPct(r.day_pct) : '—'}</td>
-          <td class="num py-1.5 px-1.5 text-right font-semibold ${safeNum(r.ret63_pct) >= 8 ? 'text-emerald-400' : 'text-m'}">${r.ret63_pct != null ? fPct(r.ret63_pct) : '—'}</td>
-          <td class="py-1.5 pl-1.5 text-center num text-[10px] ${okTrend ? 'text-emerald-400' : 'text-m'}">${r.price ? (okTrend ? (isZh() ? '✓ 達標' : '✓ PASS') : (isZh() ? '觀望' : 'WAIT')) : '—'}</td>
+          <td class="num py-1.5 pr-1.5 font-semibold text-p">${escHtml(r.t)}${tag}${tailWarn}</td>
+          <td class="num py-1.5 px-1 text-right text-p">${r.price ? fMoney(r.price) : '—'}</td>
+          <td class="num py-1.5 px-1 text-right ${safeNum(r.day_pct) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.day_pct != null ? fPct(r.day_pct) : '—'}</td>
+          <td class="num py-1.5 px-1 text-right font-semibold ${safeNum(r.ret63_pct) >= 8 ? 'text-emerald-400' : 'text-m'}">${r.ret63_pct != null ? fPct(r.ret63_pct) : '—'}</td>
+          <td class="num py-1.5 px-1 text-right text-[10px] ${r.ml && r.ml.ml_pred_20d_pct >= 5 ? 'text-blue-400 font-semibold' : 'text-m'}">${mlTxt}</td>
+          <td class="py-1.5 pl-1 text-center num text-[10px] ${okTrend ? 'text-emerald-400' : 'text-m'}">${r.price ? (okTrend ? (isZh() ? '✓' : '✓') : '—') : '—'}</td>
         </tr>`;
       }).join('');
       el.innerHTML = `
         <div class="flex items-center justify-between pb-1.5 mb-1 border-b border-gh shrink-0">
-          <h2 class="text-xs font-semibold text-p">${isZh() ? '跨板塊 63 日動能雷達' : 'Cross-Sector 63d RS Radar'}</h2>
-          <span class="num text-[10px] text-m">${isZh() ? '門檻 > +8%' : 'Gate > +8%'}</span>
+          <h2 class="text-xs font-semibold text-p">${isZh() ? '跨板塊動能 ＋ ML 量化雷達' : 'Cross-Sector + ML Radar'}</h2>
+          <span class="num text-[10px] text-m">${isZh() ? '門檻 > +8% · ⚠ 高尾端風險' : 'Gate > +8% · ⚠ High Tail Risk'}</span>
         </div>
         <div class="flex-1 min-h-0 overflow-y-auto"><table class="w-full text-[11px]">
           <thead><tr class="border-b border-gh text-[10px] text-m">
@@ -650,7 +660,8 @@
             <th class="text-right py-1">${isZh() ? '現價' : 'Price'}</th>
             <th class="text-right py-1">${isZh() ? '單日' : '1D'}</th>
             <th class="text-right py-1">${isZh() ? '63日強度' : '63d RS'}</th>
-            <th class="text-center py-1">${isZh() ? '狀態' : 'State'}</th>
+            <th class="text-right py-1">ML 20d</th>
+            <th class="text-center py-1">${isZh() ? '趨勢' : 'Tr'}</th>
           </tr></thead>
           <tbody class="divide-y divide-black/[0.06] dark:divide-white/[0.06]">${rows}</tbody>
         </table></div>`;
@@ -907,6 +918,36 @@
       }
     }
 
+    function renderMlRadarCard(st) {
+      const el = document.getElementById('sec-ml-radar');
+      if (!el) return;
+      const ml = st.ml_radar || {};
+      const reg = ml.regime || {};
+      const cone = ml.spy_cone_10d || {};
+      const bPct = safeNum(reg.bull_pct, 50), chPct = safeNum(reg.chop_pct, 40), crPct = safeNum(reg.crisis_pct, 10);
+      el.innerHTML = `
+        <div class="flex items-center justify-between pb-1.5 border-b border-gh">
+          <h2 class="text-xs font-semibold text-p">${isZh() ? 'ML 3狀態體制 ＋ 10日預測區間' : 'ML Regime & 10d Forecast Cone'}</h2>
+          <span class="num text-[10px] font-semibold ${crPct >= 40 ? 'text-rose-400' : 'text-emerald-400'}">Size ×${safeNum(reg.ml_sizing_multiplier, 1).toFixed(1)}</span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="w-full h-2 rounded-full overflow-hidden flex gap-0.5 bg-black/15">
+            <div style="width:${bPct}%" class="bg-emerald-500"></div>
+            <div style="width:${chPct}%" class="bg-amber-400"></div>
+            <div style="width:${crPct}%" class="bg-rose-500"></div>
+          </div>
+          <div class="flex justify-between num text-[10px] text-m">
+            <span class="text-emerald-400">${isZh() ? '牛市' : 'Bull'} ${bPct.toFixed(0)}%</span>
+            <span class="text-amber-400">${isZh() ? '震盪' : 'Chop'} ${chPct.toFixed(0)}%</span>
+            <span class="text-rose-400">${isZh() ? '危機' : 'Crisis'} ${crPct.toFixed(0)}%</span>
+          </div>
+        </div>
+        <div class="inset p-2 num text-[10px] flex items-center justify-between">
+          <span class="text-m">SPY 10d P10/P50/P90</span>
+          <span><span class="text-rose-400">${fPct(cone.p10_pct)}</span> / <span class="text-p font-semibold">${fPct(cone.p50_pct)}</span> / <span class="text-emerald-400">${fPct(cone.p90_pct)}</span></span>
+        </div>`;
+    }
+
     function renderUserGuide(st) {
       const el = document.getElementById('sec-user-guide');
       if (!el) return;
@@ -915,15 +956,18 @@
       el.innerHTML = `
         <div class="lg:col-span-7 flex flex-col gap-2.5">
           <div class="card p-4 space-y-2">
-            <h2 class="text-xs font-semibold text-p pb-1.5 border-b border-gh">${isZh() ? '一、V2 效率前緣 80/20 槓鈴架構' : '1. V2 Efficient Frontier 80/20 Architecture'}</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-gh">
+              <h2 class="text-xs font-semibold text-p">${isZh() ? '一、V2+ML 效率前緣 80/20 槓鈴架構' : '1. V2+ML Efficient Frontier 80/20 Architecture'}</h2>
+              <a href="./edu.html" class="btn-ghost px-2.5 py-1 text-[11px] font-semibold text-blue-400 border-blue-500/40 hover:bg-blue-500/10">${isZh() ? '🎓 開啟互動量化教學與壓力測試實驗室 →' : '🎓 Open Interactive Education Lab →'}</a>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               <div class="inset p-3 space-y-1"><div class="font-semibold text-emerald-400">${isZh() ? '80% 風險平價核心 ($4,000)' : '80% Risk-Parity Core ($4,000)'}</div><p class="text-m leading-relaxed">${isZh() ? `SPYM 30% · QQQM 20% · GLDM 25% · SGOV 25%。現金 ≥ $350 自動買 1 筆最低權重 ETF（下個：${nextC}）。` : `30/20/25/25 SPYM/QQQM/GLDM/SGOV. Auto-buys most underweight ETF (${nextC}) when cash ≥ $350.`}</p></div>
-              <div class="inset p-3 space-y-1"><div class="font-semibold text-blue-400">${isZh() ? '20% 跨板塊進取倉 ($1,000)' : '20% Cross-Sector Booster ($1,000)'}</div><p class="text-m leading-relaxed">${isZh() ? `輪動 TQQQ/SMH/XLK/XLE/XLF/GLD（候補：${nextB}）。硬 -12% 盤中止蝕、3日VIX平滑、大賺 >25% 鎖利入核心。` : `Rotates TQQQ/SMH/XLK/XLE/XLF/GLD (next: ${nextB}). Hard -12% stop, 3d VIX smoothing, Profit Ratchet >25%.`}</p></div>
+              <div class="inset p-3 space-y-1"><div class="font-semibold text-blue-400">${isZh() ? '20% 跨板塊進取倉 + ML 危機閘門' : '20% Cross-Sector Booster + ML Gate'}</div><p class="text-m leading-relaxed">${isZh() ? `輪動 TQQQ/SMH/XLK/XLE/XLF/GLD（候補：${nextB}）。ML 危機機率 40–70% 自動降半倉、≥70% 暫緩開倉；硬 -12% 止蝕不可覆寫。` : `Rotates TQQQ/SMH/XLK/XLE/XLF/GLD (next: ${nextB}). ML crisis 40-70% halves sizing; hard -12% stop.`}</p></div>
             </div>
           </div>
           <div class="card p-4 space-y-1.5 flex-1 text-xs text-m">
             <h2 class="text-xs font-semibold text-p pb-1.5 border-b border-gh">${isZh() ? '二、V3 終端快捷操作' : '2. V3 Pro Terminal Shortcuts'}</h2>
-            <div>• <strong class="text-p">⌘K / 搜尋鍵</strong>：${isZh() ? '秒速切換任何標的 K 線、分頁或 USD/HKD。' : 'Instant jump to any chart, tab, or USD/HKD.'}</div>
+            <div>• <strong class="text-p">⌘K / 搜尋鍵</strong>：${isZh() ? '秒速切換任何標的 K 線、分頁、開啟教學實驗室或切換 USD/HKD。' : 'Instant jump to any chart, tab, Education Lab, or USD/HKD.'}</div>
             <div>• <strong class="text-p">${isZh() ? '點擊任何列或標籤' : 'Click any row/pill'}</strong>：${isZh() ? '左側 K 線主舞台立即切換該標的即時走勢。' : 'Immediately loads that symbol in the live chart.'}</div>
             <div>• <strong class="text-p">${isZh() ? '2027 年 2 月 1 日實盤' : 'Feb 1, 2027 Go-Live'}</strong>：${isZh() ? '1/3 首週審計 → 1/18–1/31 富途 SIMULATE 實測 2 週 → 2/1 實盤。' : 'Jan 3 Audit → Jan 18–31 Futu SIMULATE (2w) → Feb 1 REAL.'}</div>
           </div>
@@ -932,7 +976,7 @@
           <h2 class="text-xs font-semibold text-p pb-1.5 border-b border-gh">${isZh() ? '三、香港投資者每日時間軸 (HKT)' : '3. Daily HKT Schedule'}</h2>
           <div class="inset p-2.5"><div class="num font-semibold text-p">21:00 HKT</div><div>${isZh() ? '盤前 Telegram 簡報（平日通常 0 操作）。' : 'Pre-market Telegram brief.'}</div></div>
           <div class="inset p-2.5"><div class="num font-semibold text-p">23:00 – 03:00 HKT</div><div>${isZh() ? '每小時靜音同步即時市價；僅 -12% 崩盤會即時止蝕。' : 'Silent hourly live MTM sync; hard -12% crash stop active.'}</div></div>
-          <div class="inset p-2.5"><div class="num font-semibold text-p">03:45 HKT</div><div>${isZh() ? '美股收盤結算、確認趨勢/VIX 規則並鎖定熱力圖。' : 'US close settlement, trend/VIX confirmation & heatmap lock.'}</div></div>
+          <div class="inset p-2.5"><div class="num font-semibold text-p">03:45 HKT</div><div>${isZh() ? '美股收盤結算、更新 ML 體制機率與熱力圖。' : 'US close settlement, ML regime update & heatmap lock.'}</div></div>
         </div>`;
     }
 
@@ -946,6 +990,7 @@
       renderBoosterRadar(st);
       renderMilestone(st, snap);
       renderPerformanceViews(st);
+      renderMlRadarCard(st);
       renderLedgerViews(st);
       renderUserGuide(st);
 

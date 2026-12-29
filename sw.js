@@ -1,5 +1,5 @@
-const CACHE = 'apex-swing-ghp-v18';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.ico', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'apex-swing-ghp-v19';
+const SHELL = ['./', './index.html', './edu.html', './manifest.webmanifest', './favicon.ico', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
