@@ -140,7 +140,7 @@
           <div class="flex items-center gap-1.5">
             <h1 class="text-xs sm:text-sm font-semibold tracking-tight text-p truncate">APEX 80/20 Barbell</h1>
             <span id="hdr-plan-pill" class="num text-[10px] font-medium px-1.5 py-0.5 rounded-full border border-gh text-m">$5K 雲端實測</span>
-            <span class="num text-[9px] font-semibold px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400">v14</span>
+            <span class="num text-[9px] font-semibold px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400">v15</span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] text-m">
             <span>HKT <strong id="clk-hkt" class="num text-p">--:--:--</strong></span>
@@ -998,7 +998,7 @@
               <ul class="space-y-1 text-xs text-m">
                 <li><span class="text-emerald-500 font-bold mr-1">1.</span>絕不手動取消 -12% 硬止蝕，絕不挪用核心倉救進取倉。</li>
                 <li><span class="text-emerald-500 font-bold mr-1">2.</span>絕不在凌晨盤中衝動改倉，讓 03:45 HKT 收盤價決定趨勢。</li>
-                <li><span class="text-emerald-500 font-bold mr-1">3.</span>先看 1 月 3 日首週審計 → 接富途 SIMULATE 測 1 週 → 1 月中再上實盤。</li>
+                <li><span class="text-emerald-500 font-bold mr-1">3.</span>1 月 3 日首週審計 → 1 月 4–17 日 V2 效率前緣升級 → 1 月 18–31 日富途 SIMULATE 實測 2 週 → <strong class="text-p">2027 年 2 月 1 日正式實盤</strong>。</li>
               </ul>
             </div>
           </div>`;
@@ -1010,10 +1010,11 @@
             <p><strong class="text-blue-400">20% Booster ($1,000 Firewall):</strong> Holds 1 leader (<strong class="num text-p">${heldB}</strong>; next: <strong class="num text-amber-400">${nextB}</strong>). Hard -12% intraday stop; Profit Ratchet locks gains >25% permanently into Core.</p>
           </div>
           <div class="lg:col-span-5 gh-glass p-4 space-y-2 text-xs text-m">
-            <h2 class="text-sm font-semibold text-p pb-1.5 border-b border-gh">2. HKT Schedule</h2>
+            <h2 class="text-sm font-semibold text-p pb-1.5 border-b border-gh">2. HKT Schedule &amp; Feb 1 Go-Live</h2>
             <div><strong class="num text-p">21:00 HKT</strong> — Pre-market Telegram brief.</div>
             <div><strong class="num text-p">23:00–03:00 HKT</strong> — Silent hourly live MTM sync.</div>
             <div><strong class="num text-p">03:45 HKT</strong> — US close settlement &amp; Heatmap lock.</div>
+            <div><strong class="num text-emerald-500">Feb 1, 2027</strong> — Target Futu REAL go-live after 2w SIMULATE proof.</div>
           </div>`;
       }
     }
@@ -1137,14 +1138,14 @@
 
       guideEl.innerHTML = `
         <div class="flex items-center justify-between pb-2 border-b border-gh">
-          <h2 class="text-sm font-semibold text-p">${isZh() ? '2027 年 1 月中實盤路線圖' : 'Mid-Jan 2027 Go-Live'}</h2>
-          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">${isZh() ? '已就緒' : 'READY'}</span>
+          <h2 class="text-sm font-semibold text-p">${isZh() ? '2027 年 2 月 1 日實盤上線路線圖' : 'Feb 1, 2027 Go-Live Roadmap'}</h2>
+          <span class="num text-[10px] px-2 py-0.5 rounded-full border border-gh text-m">${isZh() ? '1 個月完整驗證' : '1-MO PROOF'}</span>
         </div>
         <ol class="space-y-2 text-xs text-m list-decimal list-inside">
-          <li><strong class="text-p">${isZh() ? '第 1 週雲端實測（→ 1/3）：' : 'Week 1 Cloud Proof:'}</strong> ${isZh() ? '每日收看 Telegram 與本頁，無需安裝軟件。' : 'Monitor Telegram + dashboard.'}</li>
-          <li><strong class="text-p">${isZh() ? '接通富途模擬盤（1 月初）：' : 'Connect SIMULATE:'}</strong> ${isZh() ? '電腦啟動 FutuOpenD (127.0.0.1:11111) + launch_cockpit.bat，按「測試並連線」。' : 'Start FutuOpenD + launch_cockpit.bat.'}</li>
-          <li><strong class="text-p">${isZh() ? 'iPad Pro 跨網遙控：' : 'iPad Pro Remote:'}</strong> ${isZh() ? '安裝免費 Tailscale，輸入電腦 Tailscale IP:8000。' : 'Use Tailscale IP:8000.'}</li>
-          <li><strong class="text-p">${isZh() ? '轉實盤（1 月中）：' : 'Go REAL:'}</strong> ${isZh() ? '模擬盤 100% 吻合後，.env 設 FUTU_TRD_ENV=REAL。' : 'Set FUTU_TRD_ENV=REAL in .env.'}</li>
+          <li><strong class="text-p">${isZh() ? '第 1 週雲端基線（→ 1/3）：' : 'Week 1 Baseline (→ Jan 3):'}</strong> ${isZh() ? '保持紀律不動參數，1/3 週六自動產出首週審計。' : 'Zero tinkering; automated Week-1 audit Sat Jan 3.'}</li>
+          <li><strong class="text-p">${isZh() ? '第 2–3 週 V2 升級（1/4–1/17）：' : 'Weeks 2–3 V2 Upgrade (Jan 4–17):'}</strong> ${isZh() ? '升級效率前緣風險平價核心 + 跨板塊進取池 + 3 道實盤防線。' : 'Upgrade to Risk-Parity Core + Cross-Sector Booster + 3 safety guards.'}</li>
+          <li><strong class="text-p">${isZh() ? '第 4–5 週富途模擬盤（1/18–1/31）：' : 'Weeks 4–5 Futu SIMULATE (Jan 18–31):'}</strong> ${isZh() ? '電腦啟動 FutuOpenD (SIMULATE) + Tailscale 遙控，連測 2 週核對滑價與費率。' : '2-week live FutuOpenD SIMULATE dry run via PC + iPad Tailscale.'}</li>
+          <li><strong class="text-p">${isZh() ? '正式實盤（2027 年 2 月 1 日）：' : 'Go REAL (Feb 1, 2027):'}</strong> ${isZh() ? '模擬盤 100% 吻合後，.env 設 FUTU_TRD_ENV=REAL 正式上線。' : 'Set FUTU_TRD_ENV=REAL after 100% clean SIMULATE proof.'}</li>
         </ol>`;
 
       document.getElementById('btn-probe-engine').addEventListener('click', () => {
