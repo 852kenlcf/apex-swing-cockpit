@@ -31,28 +31,28 @@
   "last_run_date": "2026-12-30",
   "live_quotes": {
     "SPYM": {
-      "price": 86.31,
+      "price": 86.1,
       "prev_close": 86.62,
-      "day_pct": -0.36,
-      "ema20": 85.45,
+      "day_pct": -0.61,
+      "ema20": 85.42,
       "sma50": 86.43,
-      "ret63_pct": -3.48
+      "ret63_pct": -3.72
     },
     "QQQM": {
-      "price": 276.96,
+      "price": 276.42,
       "prev_close": 277.83,
-      "day_pct": -0.31,
-      "ema20": 273.62,
-      "sma50": 275.59,
-      "ret63_pct": -8.92
+      "day_pct": -0.51,
+      "ema20": 273.57,
+      "sma50": 275.57,
+      "ret63_pct": -9.1
     },
     "GLDM": {
-      "price": 69.98,
+      "price": 69.76,
       "prev_close": 70.01,
-      "day_pct": -0.04,
-      "ema20": 72.28,
+      "day_pct": -0.36,
+      "ema20": 72.26,
       "sma50": 75.19,
-      "ret63_pct": -14.84
+      "ret63_pct": -15.11
     },
     "SGOV": {
       "price": 100.4,
@@ -63,174 +63,174 @@
       "ret63_pct": 1.01
     },
     "TQQQ": {
-      "price": 52.51,
+      "price": 52.18,
       "prev_close": 53.01,
-      "day_pct": -0.93,
-      "ema20": 51.42,
-      "sma50": 54.58,
-      "ret63_pct": -32.45
+      "day_pct": -1.57,
+      "ema20": 51.39,
+      "sma50": 54.57,
+      "ret63_pct": -32.88
     },
     "SMH": {
-      "price": 439.35,
+      "price": 438.99,
       "prev_close": 444.03,
-      "day_pct": -1.05,
-      "ema20": 446.62,
-      "sma50": 469.52,
-      "ret63_pct": -27.64
+      "day_pct": -1.14,
+      "ema20": 446.59,
+      "sma50": 469.51,
+      "ret63_pct": -27.7
     },
     "XLK": {
-      "price": 166.35,
+      "price": 165.96,
       "prev_close": 166.3,
-      "day_pct": 0.03,
-      "ema20": 163.99,
-      "sma50": 167.67,
-      "ret63_pct": -14.89
+      "day_pct": -0.2,
+      "ema20": 163.95,
+      "sma50": 167.66,
+      "ret63_pct": -15.09
     },
     "XLE": {
-      "price": 62.79,
+      "price": 62.65,
       "prev_close": 63.11,
-      "day_pct": -0.51,
-      "ema20": 61.25,
+      "day_pct": -0.72,
+      "ema20": 61.23,
       "sma50": 62.77,
-      "ret63_pct": 2.78
+      "ret63_pct": 2.56
     },
     "XLF": {
-      "price": 55.71,
+      "price": 55.59,
       "prev_close": 55.97,
-      "day_pct": -0.46,
-      "ema20": 55.38,
+      "day_pct": -0.68,
+      "ema20": 55.37,
       "sma50": 56.08,
-      "ret63_pct": 4.73
+      "ret63_pct": 4.51
     },
     "GLD": {
-      "price": 324.1,
+      "price": 322.96,
       "prev_close": 324.24,
-      "day_pct": -0.04,
-      "ema20": 334.76,
-      "sma50": 348.33,
-      "ret63_pct": -14.9
+      "day_pct": -0.39,
+      "ema20": 334.65,
+      "sma50": 348.3,
+      "ret63_pct": -15.2
     },
     "SPY": {
-      "price": 733.51,
+      "price": 731.89,
       "prev_close": 736.27,
-      "day_pct": -0.37,
-      "ema20": 726.34,
-      "sma50": 734.73,
-      "ret63_pct": -3.5
+      "day_pct": -0.59,
+      "ema20": 726.18,
+      "sma50": 734.7,
+      "ret63_pct": -3.72
     },
     "^VIX": {
-      "price": 15.35,
+      "price": 16.19,
       "prev_close": 15.55,
-      "day_pct": -1.29,
-      "ema20": 19.06,
-      "sma50": 21.18,
-      "ret63_pct": -6.35
+      "day_pct": 4.12,
+      "ema20": 19.14,
+      "sma50": 21.19,
+      "ret63_pct": -1.22
     }
   },
   "next_core_target": {
     "ticker": "SGOV",
-    "actual_weight_pct": 22.8,
+    "actual_weight_pct": 22.9,
     "target_weight_pct": 25.0,
-    "gap_pct": 2.2,
+    "gap_pct": 2.1,
     "price": 100.4,
-    "reason": "Most underweight Core ETF (22.8% vs 25% target)"
+    "reason": "Most underweight Core ETF (22.9% vs 25% target)"
   },
   "next_booster_target": {
     "ticker": "XLF",
-    "price": 55.71,
-    "ret63_pct": 4.73,
+    "price": 55.59,
+    "ret63_pct": 4.51,
     "qualified": false,
     "trend_ok": false,
     "in_cooldown": false,
-    "reason": "Top on-deck RS candidate (+4.7% 63d RS \u00b7 Waiting for trend/regime)"
+    "reason": "Top on-deck RS candidate (+4.5% 63d RS \u00b7 Waiting for trend/regime)"
   },
   "ml_radar": {
     "model_stack": "3-State Gaussian Regime EM + Walk-Forward Ridge (Qlib 6-Factor) + Student-t Fan Cone",
     "regime": {
-      "bull_pct": 39.8,
-      "chop_pct": 58.5,
-      "crisis_pct": 1.7,
-      "regime_label": "CHOPPY_TRANSITION",
+      "bull_pct": 89.8,
+      "chop_pct": 1.7,
+      "crisis_pct": 8.5,
+      "regime_label": "CALM_BULL",
       "ml_sizing_multiplier": 1.0,
-      "rationale": "ML Choppy Transition (58%) \u2014 stay selective on >+8% RS"
+      "rationale": "ML Calm Bull prob 90% \u2014 normal V2 execution"
     },
     "spy_cone_10d": {
-      "price": 733.51,
+      "price": 731.89,
       "horizon_days": 10,
-      "p10_price": 685.34,
-      "p50_price": 731.44,
-      "p90_price": 780.63,
-      "p10_pct": -6.57,
-      "p50_pct": -0.28,
-      "p90_pct": 6.42,
-      "ann_vol_pct": 22.1,
+      "p10_price": 683.67,
+      "p50_price": 729.69,
+      "p90_price": 778.81,
+      "p10_pct": -6.59,
+      "p50_pct": -0.3,
+      "p90_pct": 6.41,
+      "ann_vol_pct": 22.2,
       "p10_breaches_stop": false
     },
     "booster_ml_scores": {
       "TQQQ": {
         "rank": 1,
-        "ml_pred_20d_pct": 11.75,
-        "p10_10d_pct": -27.45,
-        "p50_10d_pct": -3.07,
-        "p90_10d_pct": 29.51,
-        "ann_vol_pct": 98.5,
+        "ml_pred_20d_pct": 11.59,
+        "p10_10d_pct": -27.49,
+        "p50_10d_pct": -3.12,
+        "p90_10d_pct": 29.45,
+        "ann_vol_pct": 98.6,
         "p10_breaches_stop": true
       },
       "SMH": {
         "rank": 2,
-        "ml_pred_20d_pct": 7.71,
+        "ml_pred_20d_pct": 7.69,
         "p10_10d_pct": -19.83,
-        "p50_10d_pct": -2.53,
-        "p90_10d_pct": 18.49,
+        "p50_10d_pct": -2.54,
+        "p90_10d_pct": 18.48,
         "ann_vol_pct": 66.4,
         "p10_breaches_stop": true
       },
       "XLK": {
         "rank": 3,
-        "ml_pred_20d_pct": 5.92,
-        "p10_10d_pct": -12.99,
-        "p50_10d_pct": -1.27,
-        "p90_10d_pct": 12.03,
+        "ml_pred_20d_pct": 5.87,
+        "p10_10d_pct": -13.01,
+        "p50_10d_pct": -1.29,
+        "p90_10d_pct": 12.01,
         "ann_vol_pct": 43.0,
         "p10_breaches_stop": true
       },
       "GLD": {
         "rank": 4,
-        "ml_pred_20d_pct": 3.49,
-        "p10_10d_pct": -8.52,
-        "p50_10d_pct": -1.27,
-        "p90_10d_pct": 6.55,
+        "ml_pred_20d_pct": 3.4,
+        "p10_10d_pct": -8.54,
+        "p50_10d_pct": -1.3,
+        "p90_10d_pct": 6.52,
         "ann_vol_pct": 25.9,
         "p10_breaches_stop": false
       },
       "XLE": {
         "rank": 5,
-        "ml_pred_20d_pct": 3.04,
-        "p10_10d_pct": -7.44,
-        "p50_10d_pct": 0.22,
-        "p90_10d_pct": 8.51,
+        "ml_pred_20d_pct": 2.99,
+        "p10_10d_pct": -7.46,
+        "p50_10d_pct": 0.2,
+        "p90_10d_pct": 8.49,
         "ann_vol_pct": 27.0,
         "p10_breaches_stop": false
       },
       "XLF": {
         "rank": 6,
-        "ml_pred_20d_pct": 0.73,
-        "p10_10d_pct": -4.87,
-        "p50_10d_pct": 0.37,
-        "p90_10d_pct": 5.89,
-        "ann_vol_pct": 18.2,
+        "ml_pred_20d_pct": 0.68,
+        "p10_10d_pct": -4.89,
+        "p50_10d_pct": 0.35,
+        "p90_10d_pct": 5.88,
+        "ann_vol_pct": 18.3,
         "p10_breaches_stop": false
       }
     },
     "top_ml_pick": "TQQQ",
-    "top_ml_pred_20d_pct": 11.75,
+    "top_ml_pred_20d_pct": 11.59,
     "macro_event": {
       "date": "2027-01-13",
       "name": "US CPI",
       "days_away": 14,
       "defer_new_entry": false
     },
-    "advisory_rule": "Size \u00d71.0 \u00b7 ML Choppy Transition (58%) \u2014 stay selective on >+8% RS"
+    "advisory_rule": "Size \u00d71.0 \u00b7 ML Calm Bull prob 90% \u2014 normal V2 execution"
   },
   "executed_order_keys": [
     "2026-12-28:CORE:BUY:SPYM",
@@ -327,18 +327,18 @@
     },
     {
       "date": "2026-12-30",
-      "total_equity_usd": 4960.21,
-      "core_equity_usd": 3960.21,
+      "total_equity_usd": 4952.68,
+      "core_equity_usd": 3952.68,
       "booster_equity_usd": 1000.0,
       "contributed_usd": 5000.0,
-      "net_profit_usd": -39.79,
-      "net_pct": -0.8,
-      "spy_day_pct": -0.37,
-      "vix": 15.35,
+      "net_profit_usd": -47.32,
+      "net_pct": -0.95,
+      "spy_day_pct": -0.59,
+      "vix": 16.19,
       "regime": "DEFENSIVE",
       "booster_position": "CASH",
       "total_fees_usd": 10.07
     }
   ],
-  "synced_at_utc": "2026-12-30T15:37:55.002575+00:00"
+  "synced_at_utc": "2026-12-30T16:33:05.099446+00:00"
 }
