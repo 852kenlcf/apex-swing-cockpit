@@ -194,7 +194,7 @@
         <button id="btn-ccy" type="button" class="btn-ghost w-10 h-7 text-[10px] font-semibold num" title="切換 USD / HKD">USD</button>
         <button id="btn-theme" type="button" class="btn-ghost w-10 h-7 text-[11px]" title="切換深色 / 淺色">☀</button>
         <button id="btn-refresh" type="button" class="btn-ghost w-10 h-7 text-[12px]" title="立即同步數據 (R)">↻</button>
-        <span class="num text-[9px] text-m font-semibold mt-0.5">V4.0</span>
+        <span class="num text-[9px] text-m font-semibold mt-0.5">V4.1</span>
       </div>
     </aside>
 
@@ -531,12 +531,14 @@
 
     const TV_EXCHANGE = {
       SPYM: 'AMEX:SPYM', QQQM: 'NASDAQ:QQQM', GLDM: 'AMEX:GLDM', SGOV: 'NYSE:SGOV',
-      TQQQ: 'NASDAQ:TQQQ', SMH: 'NASDAQ:SMH', XLK: 'AMEX:XLK', XLE: 'AMEX:XLE',
-      XLF: 'AMEX:XLF', GLD: 'AMEX:GLD', SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ',
-      AVGO: 'NASDAQ:AVGO', NVDA: 'NASDAQ:NVDA', PLTR: 'NASDAQ:PLTR', META: 'NASDAQ:META', SOXL: 'AMEX:SOXL',
+      TQQQ: 'NASDAQ:TQQQ', SMH: 'NASDAQ:SMH', XLK: 'AMEX:XLK', CIBR: 'NASDAQ:CIBR',
+      XLE: 'AMEX:XLE', XLF: 'AMEX:XLF', GLD: 'AMEX:GLD', SPY: 'AMEX:SPY', QQQ: 'NASDAQ:QQQ',
+      IGV: 'BATS:IGV', ITA: 'BATS:ITA', URA: 'AMEX:URA', BOTZ: 'NASDAQ:BOTZ',
+      FINX: 'NASDAQ:FINX', IBIT: 'NASDAQ:IBIT', XLV: 'AMEX:XLV', XLI: 'AMEX:XLI',
+      XLU: 'AMEX:XLU', SLV: 'AMEX:SLV', IWM: 'AMEX:IWM',
     };
 
-    const BOOSTER_POOL = ['TQQQ', 'SMH', 'XLK', 'XLE', 'XLF', 'GLD'];
+    const BOOSTER_POOL = ['TQQQ', 'SMH', 'XLK', 'CIBR', 'XLE', 'XLF', 'GLD'];
 
     let liveState = null;
     let activeTab = 'overview';
@@ -728,10 +730,14 @@
       }).join('');
       if (safeNum(st.core_cash_usd) > 0) segs.push({ pct: safeNum(st.core_cash_usd) / coreEq * 100, color: '#64748b', label: 'Cash' });
 
+      const shieldPill = st.gldm_shield_active
+        ? `<span class="num text-[9px] px-1.5 py-0.5 rounded border border-emerald-500/35 bg-emerald-500/10 text-emerald-400">🛡️ GLDM→SGOV</span>`
+        : '';
       document.getElementById('sec-core').innerHTML = `
         <div class="flex items-center justify-between pb-1.5 mb-1 border-b border-gh">
           <div class="flex items-center gap-2">
-            <h2 class="text-xs font-semibold text-p">${isZh() ? '80% 達里歐風險平價核心倉' : '80% Risk-Parity Core'}</h2>
+            <h2 class="text-xs font-semibold text-p">${isZh() ? '80% V3A 動態護盾核心倉' : '80% V3A Dynamic-Shield Core'}</h2>
+            ${shieldPill}
             <span class="text-[10px] text-m num">${isZh() ? '現金' : 'Cash'} <strong class="text-p">${fMoney(st.core_cash_usd)}</strong></span>
           </div>
           <span class="num text-xs font-semibold text-emerald-400">${fMoney(coreEq)}</span>
@@ -1252,12 +1258,30 @@
           <span class="text-m">${isZh() ? '宏觀護盾' : 'Macro Shield'} · ${escHtml(ev.name || 'FOMC/CPI')}</span>
           <span class="${ev.defer_new_entry ? 'text-amber-400 font-semibold' : 'text-p'}">${escHtml(ev.date)} (T-${safeNum(ev.days_away, 0)}d)</span>
         </div>` : '';
+      const mr = st.market_radar || {};
+      const topLdr = mr.top_leader || null;
+      const topNews = Array.isArray(mr.top_leader_news) && mr.top_leader_news.length ? mr.top_leader_news[0] : null;
+      const audit = st.self_audit || {};
+      const auditAlerts = Array.isArray(audit.alerts) ? audit.alerts : [];
+      const radarRow = topLdr ? `
+        <div class="inset p-2 text-[10px] space-y-0.5">
+          <div class="flex items-center justify-between num">
+            <button type="button" onclick="window.__selectChartSymbol('${escHtml(topLdr.ticker)}')" class="font-semibold text-blue-400 hover:underline">🔥 ${isZh() ? '全美異動#1' : 'Hot #1'}: ${escHtml(topLdr.ticker)} (${escHtml(isZh() ? topLdr.zh : topLdr.en)})</button>
+            <span class="text-emerald-400 font-semibold">${fPct(topLdr.ret63_pct)} · ${safeNum(topLdr.vol_surge_ratio, 1).toFixed(2)}x</span>
+          </div>
+          ${topNews ? `<div class="text-m truncate" title="${escHtml(topNews.title)}">📰 ${escHtml(topNews.title)}</div>` : ''}
+        </div>` : '';
+      const auditRow = audit.status ? `
+        <div class="inset p-2 text-[10px] flex items-center justify-between gap-2 ${audit.status === 'ALERT' ? 'border border-rose-500/40 bg-rose-500/10' : audit.status === 'WATCH' ? 'border border-amber-500/35 bg-amber-500/5' : ''}">
+          <span class="num font-semibold shrink-0 ${audit.status === 'ALERT' ? 'text-rose-400' : audit.status === 'WATCH' ? 'text-amber-400' : 'text-emerald-400'}">🛡️ ${isZh() ? '哨兵' : 'Audit'}: ${escHtml(audit.status)}</span>
+          <span class="text-m truncate">${auditAlerts.length ? escHtml(isZh() ? auditAlerts[0].zh : auditAlerts[0].en) : (isZh() ? '4條機構紅線全數正常' : 'All 4 institutional checks clear')}</span>
+        </div>` : '';
       el.innerHTML = `
         <div class="flex items-center justify-between pb-1.5 border-b border-gh">
-          <h2 class="text-xs font-semibold text-p">${isZh() ? 'ML 3狀態體制 ＋ 10日預測區間' : 'ML Regime & 10d Forecast Cone'}</h2>
+          <h2 class="text-xs font-semibold text-p">${isZh() ? 'ML 體制 ＋ 全美異動與哨兵' : 'ML Regime · Theme & Audit'}</h2>
           <span class="num text-[10px] font-semibold ${crPct >= 40 ? 'text-rose-400' : 'text-emerald-400'}">Size ×${safeNum(reg.ml_sizing_multiplier, 1).toFixed(1)}</span>
         </div>
-        <div class="space-y-1.5">
+        <div class="space-y-1">
           <div class="w-full h-2 rounded-full overflow-hidden flex gap-0.5 bg-black/15">
             <div style="width:${bPct}%" class="bg-emerald-500"></div>
             <div style="width:${chPct}%" class="bg-amber-400"></div>
@@ -1269,11 +1293,13 @@
             <span class="text-rose-400">${isZh() ? '危機' : 'Crisis'} ${crPct.toFixed(0)}%</span>
           </div>
         </div>
-        <div class="inset p-2 num text-[10px] flex items-center justify-between">
+        <div class="inset p-1.5 px-2 num text-[10px] flex items-center justify-between">
           <span class="text-m">SPY 10d P10/P50/P90</span>
           <span><span class="text-rose-400">${fPct(cone.p10_pct)}</span> / <span class="text-p font-semibold">${fPct(cone.p50_pct)}</span> / <span class="text-emerald-400">${fPct(cone.p90_pct)}</span></span>
         </div>
-        ${evRow}`;
+        ${evRow}
+        ${radarRow}
+        ${auditRow}`;
     }
 
     function renderUserGuide(st) {
