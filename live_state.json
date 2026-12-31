@@ -128,12 +128,12 @@
       "ret63_pct": -4.02
     },
     "^VIX": {
-      "price": 16.82,
-      "prev_close": 15.55,
-      "day_pct": 8.17,
-      "ema20": 19.2,
-      "sma50": 21.2,
-      "ret63_pct": 2.62
+      "price": 17.91,
+      "prev_close": 16.82,
+      "day_pct": 6.48,
+      "ema20": 19.08,
+      "sma50": 21.23,
+      "ret63_pct": 16.98
     }
   },
   "next_core_target": {
@@ -354,16 +354,16 @@
     },
     "top_leader_news": [
       {
+        "title": "Top cybersecurity stocks to watch for 2027: PANW, CRWD and FTNT",
+        "publisher": "Investing.com"
+      },
+      {
         "title": "Market Minute 12-30-26- Stocks Quiet, Dollar Rising as 2026 Winds Down",
         "publisher": "MoneyShow"
       },
       {
         "title": "Which ETFs Hold Palo Alto Networks As Software Stocks Slip?",
         "publisher": "Simply Wall St."
-      },
-      {
-        "title": "Cybersecurity stocks\u2019 2027 upside potential: Biggest names compared",
-        "publisher": "Investing.com"
       }
     ],
     "outside_breakouts": []
@@ -506,11 +506,11 @@
       "net_profit_usd": -59.12,
       "net_pct": -1.18,
       "spy_day_pct": -0.9,
-      "vix": 16.82,
+      "vix": 17.91,
       "regime": "DEFENSIVE",
       "booster_position": "CASH",
       "total_fees_usd": 14.12
     }
   ],
-  "synced_at_utc": "2026-12-31T07:00:00.800317+00:00"
+  "synced_at_utc": "2026-12-31T13:49:00.775851+00:00"
 }
