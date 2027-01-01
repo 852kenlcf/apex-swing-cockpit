@@ -32,108 +32,108 @@
   "last_run_date": "2026-12-31",
   "live_quotes": {
     "SPYM": {
-      "price": 85.11,
+      "price": 85.07,
       "prev_close": 85.84,
-      "day_pct": -0.85,
+      "day_pct": -0.9,
       "ema20": 85.37,
       "sma50": 86.32,
-      "ret63_pct": -4.99
+      "ret63_pct": -5.03
     },
     "QQQM": {
-      "price": 273.01,
+      "price": 272.84,
       "prev_close": 275.75,
-      "day_pct": -0.99,
-      "ema20": 273.46,
+      "day_pct": -1.06,
+      "ema20": 273.44,
       "sma50": 275.12,
-      "ret63_pct": -10.5
+      "ret63_pct": -10.55
     },
     "GLDM": {
-      "price": 70.75,
+      "price": 70.59,
       "prev_close": 69.59,
-      "day_pct": 1.66,
-      "ema20": 72.1,
+      "day_pct": 1.44,
+      "ema20": 72.09,
       "sma50": 74.97,
-      "ret63_pct": -14.36
+      "ret63_pct": -14.55
     },
     "SGOV": {
       "price": 100.46,
       "prev_close": 100.4,
-      "day_pct": 0.05,
+      "day_pct": 0.06,
       "ema20": 100.27,
       "sma50": 100.02,
-      "ret63_pct": 1.03
+      "ret63_pct": 1.04
     },
     "TQQQ": {
-      "price": 50.22,
+      "price": 50.05,
       "prev_close": 51.82,
-      "day_pct": -3.1,
-      "ema20": 51.25,
-      "sma50": 54.17,
-      "ret63_pct": -35.98
+      "day_pct": -3.42,
+      "ema20": 51.23,
+      "sma50": 54.16,
+      "ret63_pct": -36.19
     },
     "SMH": {
-      "price": 431.68,
+      "price": 431.04,
       "prev_close": 437.14,
-      "day_pct": -1.25,
-      "ema20": 445.01,
-      "sma50": 467.21,
-      "ret63_pct": -29.92
+      "day_pct": -1.4,
+      "ema20": 444.95,
+      "sma50": 467.2,
+      "ret63_pct": -30.02
     },
     "XLK": {
-      "price": 163.29,
+      "price": 162.99,
       "prev_close": 165.25,
-      "day_pct": -1.19,
-      "ema20": 163.83,
+      "day_pct": -1.37,
+      "ema20": 163.8,
       "sma50": 167.21,
-      "ret63_pct": -17.33
+      "ret63_pct": -17.48
     },
     "CIBR": {
-      "price": 122.78,
+      "price": 122.77,
       "prev_close": 124.3,
-      "day_pct": -1.22,
+      "day_pct": -1.23,
       "ema20": 113.91,
       "sma50": 104.39,
-      "ret63_pct": 18.38
+      "ret63_pct": 18.37
     },
     "XLE": {
-      "price": 62.72,
+      "price": 62.74,
       "prev_close": 62.67,
-      "day_pct": 0.09,
+      "day_pct": 0.11,
       "ema20": 61.38,
       "sma50": 62.67,
-      "ret63_pct": 0.71
+      "ret63_pct": 0.73
     },
     "XLF": {
-      "price": 54.95,
+      "price": 54.9,
       "prev_close": 55.43,
-      "day_pct": -0.87,
-      "ema20": 55.32,
-      "sma50": 56.07,
-      "ret63_pct": 3.19
+      "day_pct": -0.96,
+      "ema20": 55.31,
+      "sma50": 56.06,
+      "ret63_pct": 3.09
     },
     "GLD": {
-      "price": 327.57,
+      "price": 326.88,
       "prev_close": 322.23,
-      "day_pct": 1.66,
-      "ema20": 333.91,
-      "sma50": 347.29,
-      "ret63_pct": -14.42
+      "day_pct": 1.44,
+      "ema20": 333.85,
+      "sma50": 347.27,
+      "ret63_pct": -14.6
     },
     "SPY": {
-      "price": 723.61,
+      "price": 723.41,
       "prev_close": 729.61,
-      "day_pct": -0.82,
-      "ema20": 725.74,
-      "sma50": 733.8,
-      "ret63_pct": -4.98
+      "day_pct": -0.85,
+      "ema20": 725.72,
+      "sma50": 733.79,
+      "ret63_pct": -5.0
     },
     "^VIX": {
-      "price": 18.13,
+      "price": 17.69,
       "prev_close": 16.82,
-      "day_pct": 7.79,
-      "ema20": 19.1,
+      "day_pct": 5.17,
+      "ema20": 19.06,
       "sma50": 21.23,
-      "ret63_pct": 18.42
+      "ret63_pct": 15.55
     }
   },
   "next_core_target": {
@@ -141,13 +141,13 @@
     "actual_weight_pct": 28.2,
     "target_weight_pct": 30.0,
     "gap_pct": 1.8,
-    "price": 85.11,
+    "price": 85.07,
     "reason": "Most underweight Core ETF (28.2% vs 30% target)"
   },
   "next_booster_target": {
     "ticker": "CIBR",
-    "price": 122.78,
-    "ret63_pct": 18.38,
+    "price": 122.77,
+    "ret63_pct": 18.37,
     "qualified": false,
     "trend_ok": true,
     "in_cooldown": false,
@@ -157,20 +157,20 @@
     "model_stack": "3-State Gaussian Regime EM + Walk-Forward Ridge (Qlib 6-Factor) + Student-t Fan Cone",
     "regime": {
       "bull_pct": 25.0,
-      "chop_pct": 34.9,
-      "crisis_pct": 40.1,
-      "regime_label": "ELEVATED_RISK",
-      "ml_sizing_multiplier": 0.5,
-      "rationale": "ML Crisis prob 40% (40-70%) \u2014 halve new Booster sizing"
+      "chop_pct": 35.8,
+      "crisis_pct": 39.2,
+      "regime_label": "CHOPPY_TRANSITION",
+      "ml_sizing_multiplier": 1.0,
+      "rationale": "SPY < 200 SMA defensive transition (Chop 36%, Crisis 39%)"
     },
     "spy_cone_10d": {
-      "price": 723.61,
+      "price": 723.41,
       "horizon_days": 10,
-      "p10_price": 675.07,
-      "p50_price": 720.69,
-      "p90_price": 769.39,
+      "p10_price": 674.85,
+      "p50_price": 720.47,
+      "p90_price": 769.17,
       "p10_pct": -6.71,
-      "p50_pct": -0.4,
+      "p50_pct": -0.41,
       "p90_pct": 6.33,
       "ann_vol_pct": 22.2,
       "p10_breaches_stop": false
@@ -178,47 +178,47 @@
     "booster_ml_scores": {
       "TQQQ": {
         "rank": 1,
-        "ml_pred_20d_pct": 10.4,
-        "p10_10d_pct": -27.78,
-        "p50_10d_pct": -3.48,
-        "p90_10d_pct": 29.01,
+        "ml_pred_20d_pct": 10.35,
+        "p10_10d_pct": -27.81,
+        "p50_10d_pct": -3.5,
+        "p90_10d_pct": 28.99,
         "ann_vol_pct": 98.7,
         "p10_breaches_stop": true
       },
       "SMH": {
         "rank": 2,
-        "ml_pred_20d_pct": 7.52,
-        "p10_10d_pct": -20.01,
-        "p50_10d_pct": -2.78,
-        "p90_10d_pct": 18.16,
-        "ann_vol_pct": 66.3,
+        "ml_pred_20d_pct": 7.49,
+        "p10_10d_pct": -20.02,
+        "p50_10d_pct": -2.79,
+        "p90_10d_pct": 18.15,
+        "ann_vol_pct": 66.4,
         "p10_breaches_stop": true
       },
       "XLK": {
         "rank": 3,
-        "ml_pred_20d_pct": 5.49,
-        "p10_10d_pct": -13.18,
-        "p50_10d_pct": -1.5,
-        "p90_10d_pct": 11.76,
+        "ml_pred_20d_pct": 5.45,
+        "p10_10d_pct": -13.2,
+        "p50_10d_pct": -1.51,
+        "p90_10d_pct": 11.75,
         "ann_vol_pct": 43.0,
         "p10_breaches_stop": true
       },
       "CIBR": {
         "rank": 4,
-        "ml_pred_20d_pct": 5.27,
+        "ml_pred_20d_pct": 5.26,
         "p10_10d_pct": -10.54,
         "p50_10d_pct": 1.35,
-        "p90_10d_pct": 14.82,
+        "p90_10d_pct": 14.81,
         "ann_vol_pct": 42.4,
         "p10_breaches_stop": false
       },
       "GLD": {
         "rank": 5,
-        "ml_pred_20d_pct": 3.83,
+        "ml_pred_20d_pct": 3.75,
         "p10_10d_pct": -8.54,
-        "p50_10d_pct": -1.23,
-        "p90_10d_pct": 6.67,
-        "ann_vol_pct": 26.2,
+        "p50_10d_pct": -1.24,
+        "p90_10d_pct": 6.63,
+        "ann_vol_pct": 26.1,
         "p10_breaches_stop": false
       },
       "XLE": {
@@ -232,23 +232,23 @@
       },
       "XLF": {
         "rank": 7,
-        "ml_pred_20d_pct": 0.21,
-        "p10_10d_pct": -5.03,
-        "p50_10d_pct": 0.25,
-        "p90_10d_pct": 5.83,
+        "ml_pred_20d_pct": 0.19,
+        "p10_10d_pct": -5.05,
+        "p50_10d_pct": 0.24,
+        "p90_10d_pct": 5.82,
         "ann_vol_pct": 18.4,
         "p10_breaches_stop": false
       }
     },
     "top_ml_pick": "TQQQ",
-    "top_ml_pred_20d_pct": 10.4,
+    "top_ml_pred_20d_pct": 10.35,
     "macro_event": {
       "date": "2027-01-13",
       "name": "US CPI",
       "days_away": 13,
       "defer_new_entry": false
     },
-    "advisory_rule": "Size \u00d70.5 \u00b7 ML Crisis prob 40% (40-70%) \u2014 halve new Booster sizing"
+    "advisory_rule": "Size \u00d71.0 \u00b7 SPY < 200 SMA defensive transition (Chop 36%, Crisis 39%)"
   },
   "market_radar": {
     "scanned_count": 16,
@@ -257,13 +257,13 @@
         "ticker": "CIBR",
         "zh": "\u7db2\u8def\u5b89\u5168",
         "en": "Cybersecurity",
-        "price": 122.78,
-        "ret20_vs_spy_pct": 21.93,
-        "ret63_pct": 18.38,
+        "price": 122.77,
+        "ret20_vs_spy_pct": 21.95,
+        "ret63_pct": 18.37,
         "vs_ema20_pct": 7.78,
-        "vs_200sma_pct": 34.96,
-        "vol_surge_ratio": 0.93,
-        "activity_score": 29.8,
+        "vs_200sma_pct": 34.95,
+        "vol_surge_ratio": 0.95,
+        "activity_score": 29.9,
         "in_booster_pool": true,
         "extended": false
       },
@@ -271,13 +271,13 @@
         "ticker": "ITA",
         "zh": "\u8ecd\u5de5\u822a\u592a",
         "en": "Aerospace & Defense",
-        "price": 73.36,
-        "ret20_vs_spy_pct": 2.78,
-        "ret63_pct": 5.93,
-        "vs_ema20_pct": -0.02,
-        "vs_200sma_pct": -1.66,
-        "vol_surge_ratio": 0.64,
-        "activity_score": 5.8,
+        "price": 73.43,
+        "ret20_vs_spy_pct": 2.9,
+        "ret63_pct": 6.04,
+        "vs_ema20_pct": 0.07,
+        "vs_200sma_pct": -1.57,
+        "vol_surge_ratio": 0.7,
+        "activity_score": 5.9,
         "in_booster_pool": false,
         "extended": false
       },
@@ -285,13 +285,13 @@
         "ticker": "XLV",
         "zh": "\u91ab\u7642\u4fdd\u5065",
         "en": "Healthcare",
-        "price": 179.44,
-        "ret20_vs_spy_pct": -0.26,
-        "ret63_pct": 8.4,
-        "vs_ema20_pct": -0.37,
-        "vs_200sma_pct": 10.03,
-        "vol_surge_ratio": 0.53,
-        "activity_score": 4.4,
+        "price": 179.66,
+        "ret20_vs_spy_pct": -0.11,
+        "ret63_pct": 8.53,
+        "vs_ema20_pct": -0.25,
+        "vs_200sma_pct": 10.16,
+        "vol_surge_ratio": 0.59,
+        "activity_score": 4.6,
         "in_booster_pool": false,
         "extended": false
       },
@@ -299,12 +299,12 @@
         "ticker": "IGV",
         "zh": "\u96f2\u7aef\u8edf\u9ad4",
         "en": "Software",
-        "price": 104.79,
-        "ret20_vs_spy_pct": 6.11,
-        "ret63_pct": -3.18,
-        "vs_ema20_pct": 2.4,
-        "vs_200sma_pct": 8.32,
-        "vol_surge_ratio": 0.49,
+        "price": 104.72,
+        "ret20_vs_spy_pct": 6.07,
+        "ret63_pct": -3.24,
+        "vs_ema20_pct": 2.35,
+        "vs_200sma_pct": 8.26,
+        "vol_surge_ratio": 0.53,
         "activity_score": 3.7,
         "in_booster_pool": false,
         "extended": false
@@ -313,13 +313,13 @@
         "ticker": "XLU",
         "zh": "\u516c\u7528\u4e8b\u696d",
         "en": "Utilities",
-        "price": 42.6,
-        "ret20_vs_spy_pct": -1.73,
-        "ret63_pct": 8.25,
-        "vs_ema20_pct": -0.86,
-        "vs_200sma_pct": -1.56,
-        "vol_surge_ratio": 0.5,
-        "activity_score": 3.0,
+        "price": 42.62,
+        "ret20_vs_spy_pct": -1.67,
+        "ret63_pct": 8.29,
+        "vs_ema20_pct": -0.83,
+        "vs_200sma_pct": -1.52,
+        "vol_surge_ratio": 0.54,
+        "activity_score": 3.1,
         "in_booster_pool": false,
         "extended": false
       },
@@ -327,12 +327,12 @@
         "ticker": "XLE",
         "zh": "\u50b3\u7d71\u80fd\u6e90",
         "en": "Energy",
-        "price": 62.72,
-        "ret20_vs_spy_pct": 0.96,
-        "ret63_pct": 0.71,
-        "vs_ema20_pct": 2.19,
-        "vs_200sma_pct": 4.98,
-        "vol_surge_ratio": 0.63,
+        "price": 62.74,
+        "ret20_vs_spy_pct": 1.02,
+        "ret63_pct": 0.73,
+        "vs_ema20_pct": 2.22,
+        "vs_200sma_pct": 5.01,
+        "vol_surge_ratio": 0.67,
         "activity_score": 1.3,
         "in_booster_pool": true,
         "extended": false
@@ -342,13 +342,13 @@
       "ticker": "CIBR",
       "zh": "\u7db2\u8def\u5b89\u5168",
       "en": "Cybersecurity",
-      "price": 122.78,
-      "ret20_vs_spy_pct": 21.93,
-      "ret63_pct": 18.38,
+      "price": 122.77,
+      "ret20_vs_spy_pct": 21.95,
+      "ret63_pct": 18.37,
       "vs_ema20_pct": 7.78,
-      "vs_200sma_pct": 34.96,
-      "vol_surge_ratio": 0.93,
-      "activity_score": 29.8,
+      "vs_200sma_pct": 34.95,
+      "vol_surge_ratio": 0.95,
+      "activity_score": 29.9,
       "in_booster_pool": true,
       "extended": false
     },
@@ -513,18 +513,18 @@
     },
     {
       "date": "2026-12-31",
-      "total_equity_usd": 4924.22,
-      "core_equity_usd": 3924.22,
+      "total_equity_usd": 4923.28,
+      "core_equity_usd": 3923.28,
       "booster_equity_usd": 1000.0,
       "contributed_usd": 5000.0,
-      "net_profit_usd": -75.78,
-      "net_pct": -1.52,
-      "spy_day_pct": -0.82,
-      "vix": 18.13,
+      "net_profit_usd": -76.72,
+      "net_pct": -1.53,
+      "spy_day_pct": -0.85,
+      "vix": 17.69,
       "regime": "DEFENSIVE",
       "booster_position": "CASH",
       "total_fees_usd": 14.12
     }
   ],
-  "synced_at_utc": "2026-12-31T20:23:26.738812+00:00"
+  "synced_at_utc": "2027-01-01T13:46:36.887945+00:00"
 }
