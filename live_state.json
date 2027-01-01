@@ -352,7 +352,20 @@
       "in_booster_pool": true,
       "extended": false
     },
-    "top_leader_news": [],
+    "top_leader_news": [
+      {
+        "title": "Top cybersecurity stocks to watch for 2027: PANW, CRWD and FTNT",
+        "publisher": "Investing.com"
+      },
+      {
+        "title": "Market Minute 12-30-26- Stocks Quiet, Dollar Rising as 2026 Winds Down",
+        "publisher": "MoneyShow"
+      },
+      {
+        "title": "Which ETFs Hold Palo Alto Networks As Software Stocks Slip?",
+        "publisher": "Simply Wall St."
+      }
+    ],
     "outside_breakouts": []
   },
   "self_audit": {
@@ -513,5 +526,5 @@
       "total_fees_usd": 14.12
     }
   ],
-  "synced_at_utc": "2027-01-01T19:34:03.477877+00:00"
+  "synced_at_utc": "2027-01-01T20:22:08.074742+00:00"
 }
